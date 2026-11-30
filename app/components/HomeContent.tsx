@@ -2,11 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+
 import Footer from "@/app/components/Footer";
 import AutoplayVideo from "@/app/components/AutoplayVideo";
-
-const luxuryEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 interface FeaturedWork {
   slug: string;
@@ -49,7 +47,7 @@ const featuredWorks: FeaturedWork[] = [
     price: "£5,500.00",
     image: "/fibonacci-mirror-mantel.png",
     hoverImage: "/fibonacci-mirror-close.png",
-    tagline: "A spiralling study in proportion, drawn from nature's geometry.",
+    tagline: "Panes set out in the proportions of the Fibonacci sequence.",
     aspect: "aspect-[5/6]",
   },
   {
@@ -60,7 +58,7 @@ const featuredWorks: FeaturedWork[] = [
     image: "/aura-wall-light-interior.webp",
     hoverImage: "/aura-wall-light-interior.webp",
     desktopImage: "/aura-wall-light-interior-off.webp",
-    tagline: "A fragment of light held in the wall.",
+    tagline: "Copper and art glass, made to commission.",
     aspect: "aspect-[3/4]",
     href: "/product/aura-wall-light",
   },
@@ -79,7 +77,7 @@ const featuredWorks: FeaturedWork[] = [
 // Phone order: copper tone Rotation, Aura, Mondrian, Rotation, Fibonacci.
 const mobileOrder = [4, 3, 1, 0, 2];
 
-function WorkCard({ work, index }: { work: FeaturedWork; index?: number }) {
+function WorkCard({ work }: { work: FeaturedWork }) {
   return (
     <Link
       href={work.href ?? `/product/${work.slug}`}
@@ -132,14 +130,6 @@ function WorkCard({ work, index }: { work: FeaturedWork; index?: number }) {
       </div>
 
       <div className="pt-4 md:pt-5 flex items-start gap-3.5">
-        {index !== undefined && (
-          <span className="
-            font-[family-name:var(--font-newsreader),Georgia,serif]
-            text-[10px] italic text-black/22 tabular-nums leading-[1.9] shrink-0
-          ">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-        )}
         <div className="flex-1 min-w-0 border-t border-black/[0.09] pt-3.5">
           <div className="flex items-baseline justify-between gap-3">
             <h3 className="
@@ -152,7 +142,7 @@ function WorkCard({ work, index }: { work: FeaturedWork; index?: number }) {
             {work.price && (
               <span className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[11px] tabular-nums text-black/35 shrink-0
+                text-[13px] tabular-nums text-black/60 shrink-0
               ">
                 {work.price}
               </span>
@@ -161,7 +151,7 @@ function WorkCard({ work, index }: { work: FeaturedWork; index?: number }) {
           {work.tagline && (
             <p className="
               font-[family-name:var(--font-newsreader),Georgia,serif]
-              text-[11.5px] leading-[1.65] italic text-black/38 mt-1
+              text-[13px] leading-[1.6] text-black/60 mt-1
             ">
               {work.tagline}
             </p>
@@ -173,8 +163,6 @@ function WorkCard({ work, index }: { work: FeaturedWork; index?: number }) {
 }
 
 export default function HomeContent() {
-  const reduced = useReducedMotion();
-  const rise = (y: number) => (reduced ? { opacity: 0 } : { opacity: 0, y });
 
   return (
     <>
@@ -183,40 +171,21 @@ export default function HomeContent() {
           aria-label="The studio"
           className="px-5 sm:px-10 lg:px-16 xl:px-20 pt-28 md:pt-40 lg:pt-52 pb-20 md:pb-28 lg:pb-36"
         >
-          <motion.p
-            initial={rise(6)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-14% 0px" }}
-            transition={{ duration: 1.1, ease: luxuryEase }}
-            className="text-[7.5px] tracking-[0.38em] uppercase text-black/22 font-medium mb-14 md:mb-20"
-          >
-            Copa + Glas · East London
-          </motion.p>
 
           <div className="flex flex-col lg:flex-row lg:items-center lg:gap-x-16 xl:gap-x-24">
-            <motion.h1
-              initial={rise(24)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 1.4, ease: luxuryEase }}
+            <h1
               className="
                 lg:w-[55%] xl:w-[57%] shrink-0
                 font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[clamp(2.6rem,7vw,5rem)] lg:text-[clamp(2.6rem,5vw,5rem)] xl:text-[clamp(2.6rem,5.25vw,5rem)]
+                text-[clamp(2.2rem,7vw,5rem)] lg:text-[clamp(2.6rem,5vw,5rem)] xl:text-[clamp(2.6rem,5.25vw,5rem)]
                 leading-[1.04] -tracking-[0.016em] font-normal
               "
             >
-              Hand-cut glass.<br />
-              Hand-formed copper.<br />
-              <em>Made to order.</em>
-            </motion.h1>
+              Hand-cut glass and hand-formed copper, made to order
+            </h1>
 
             <div className="mt-12 lg:mt-0 flex flex-col items-start min-w-0">
-              <motion.div
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 1.6, delay: 0.1, ease: luxuryEase }}
+              <div
                 className="w-[44vw] sm:w-[32vw] lg:w-[88%] xl:w-[82%] max-w-[220px] lg:max-w-none ml-auto lg:ml-0"
               >
                 <div className="relative w-full aspect-[3/4] overflow-hidden bg-stone-50">
@@ -225,166 +194,102 @@ export default function HomeContent() {
                     aria-label="Annealing process in the C+G Workshop"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <div
-                    aria-hidden
-                    className="absolute inset-0 pointer-events-none opacity-[0.32] mix-blend-overlay"
-                    style={{
-                      backgroundImage: "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>\")",
-                      backgroundSize: "180px 180px",
-                    }}
-                  />
-                  <div aria-hidden className="absolute inset-0 pointer-events-none opacity-[0.12] mix-blend-multiply bg-amber-900" />
                 </div>
-                <p className="mt-3 text-[7.5px] tracking-[0.32em] uppercase text-black/22">
-                  Annealing · C+G Workshop
+                <p className="mt-3 text-[13px] text-black/60">
+                  Annealing in the workshop
                 </p>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={rise(14)}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 1.3, delay: 0.28, ease: luxuryEase }}
+              <div
                 className="mt-12 w-full"
               >
-                <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[14.5px] xl:text-[15.5px] leading-[2] text-black/52 max-w-[36ch]">
-                  Working in copper and hand-cut glass, Copa + Glas makes
-                  mirrors and lighting that gather and return the light around
-                  them. Each work is drawn, cut and assembled in our East
+                <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[14.5px] xl:text-[15.5px] leading-[1.75] text-black/70 max-w-[36ch]">
+                  Each mirror and light is drawn, cut and assembled in our East
                   London workshop.
                 </p>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
 
         <section aria-label="Selected works" className="pb-24 md:pb-32 lg:pb-44">
-          <motion.p
-            initial={rise(6)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-12% 0px" }}
-            transition={{ duration: 1.1, ease: luxuryEase }}
-            className="px-5 sm:px-10 lg:px-16 xl:px-20 text-[7.5px] tracking-[0.38em] uppercase text-black/22 font-medium mb-16 md:mb-20 lg:mb-24"
+          <p
+            className="px-5 sm:px-10 lg:px-16 xl:px-20 text-[13px] text-black/60 mb-16 md:mb-20 lg:mb-24"
           >
-            Selected Works
-          </motion.p>
+            Selected works
+          </p>
 
           {/* Phones: a single column in its own order */}
           <div className="sm:hidden px-5 space-y-20">
-            {mobileOrder.map((i, n) => (
-              <motion.div
+            {mobileOrder.map((i) => (
+              <div
                 key={featuredWorks[i].slug}
-                initial={rise(30)}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-6% 0px" }}
-                transition={{ duration: 1.1, ease: luxuryEase }}
               >
-                <WorkCard work={featuredWorks[i]} index={n} />
-              </motion.div>
+                <WorkCard work={featuredWorks[i]} />
+              </div>
             ))}
           </div>
 
           <div className="hidden sm:block">
-            <motion.div
-              initial={rise(30)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-6% 0px" }}
-              transition={{ duration: 1.1, ease: luxuryEase }}
+            <div
               className="px-5 sm:px-10 lg:px-16 xl:px-20"
             >
               <div className="flex flex-col lg:flex-row lg:items-start">
                 <div className="w-full sm:w-[72%] lg:w-[46%] xl:w-[36%] lg:max-w-[430px] lg:ml-[5%] shrink-0">
-                  <WorkCard work={featuredWorks[4]} index={0} />
+                  <WorkCard work={featuredWorks[4]} />
                 </div>
                 <div className="w-full sm:w-[52%] lg:w-[28%] xl:w-[22%] lg:max-w-[300px] sm:ml-auto lg:mr-[9%] shrink-0 mt-20 md:mt-28 lg:mt-48">
-                  <WorkCard work={featuredWorks[3]} index={1} />
+                  <WorkCard work={featuredWorks[3]} />
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             <div className="
               px-5 sm:px-10 lg:px-16 xl:px-20
               mt-20 md:mt-28 lg:mt-36
               flex flex-col sm:flex-row sm:items-start sm:gap-12
             ">
-              <motion.div
-                initial={rise(30)}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-6% 0px" }}
-                transition={{ duration: 1.1, ease: luxuryEase }}
+              <div
                 className="w-full sm:w-[44%] lg:w-[280px] xl:w-[300px] shrink-0 lg:mt-16"
               >
-                <WorkCard work={featuredWorks[1]} index={2} />
-              </motion.div>
-              <motion.div
-                initial={rise(30)}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-6% 0px" }}
-                transition={{ duration: 1.1, delay: 0.1, ease: luxuryEase }}
+                <WorkCard work={featuredWorks[1]} />
+              </div>
+              <div
                 className="mt-14 sm:mt-0 w-full sm:w-[52%] lg:w-[320px] xl:w-[340px] shrink-0 lg:ml-auto lg:mr-[8%]"
               >
-                <WorkCard work={featuredWorks[2]} index={3} />
-              </motion.div>
+                <WorkCard work={featuredWorks[2]} />
+              </div>
             </div>
 
-            <motion.div
-              initial={rise(30)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-6% 0px" }}
-              transition={{ duration: 1.1, ease: luxuryEase }}
+            <div
               className="px-5 sm:px-10 lg:px-16 xl:px-20 mt-20 md:mt-28 lg:mt-36"
             >
               <div className="w-full sm:w-[65%] lg:w-[38%] xl:w-[30%] lg:max-w-[380px] lg:ml-[20%]">
-                <WorkCard work={featuredWorks[0]} index={4} />
+                <WorkCard work={featuredWorks[0]} />
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            initial={rise(8)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 1, ease: luxuryEase }}
+          <div
             className="px-5 sm:px-10 lg:px-16 xl:px-20 mt-16 md:mt-20 lg:mt-24"
           >
             <Link
               href="/collection"
               className="
                 group inline-flex items-center gap-3
-                text-[8px] lg:text-[9.5px] tracking-[0.3em] uppercase text-black/35 no-underline
+                text-[13px] text-black/60 no-underline
                 transition-colors duration-700 hover:text-black/70
               "
             >
-              <span className="pb-px border-b border-current transition-colors duration-700">View the Collection</span>
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              <span className="pb-px border-b border-current transition-colors duration-700">View the collection</span>
             </Link>
-          </motion.div>
+          </div>
         </section>
 
         <section
           aria-label="Bespoke and commissions"
           className="relative bg-dark text-white overflow-hidden"
         >
-          <div
-            aria-hidden
-            className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_82%_12%,rgba(139,69,19,0.16),transparent_55%)]"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_15%_95%,rgba(255,255,255,0.045),transparent_55%)]"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 pointer-events-none opacity-[0.10] mix-blend-overlay"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")",
-              backgroundSize: "240px 240px",
-            }}
-          />
 
           <div
             className="
@@ -394,16 +299,9 @@ export default function HomeContent() {
             "
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-              <motion.div
-                initial={rise(20)}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-12% 0px" }}
-                transition={{ duration: 1.3, ease: luxuryEase }}
+              <div
                 className="lg:col-span-7 order-2 lg:order-1"
               >
-                <p className="text-[7.5px] tracking-[0.38em] uppercase text-white/38 font-medium mb-7 md:mb-10">
-                  Bespoke &amp; Commissions
-                </p>
                 <h2
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -412,20 +310,19 @@ export default function HomeContent() {
                     mb-9 md:mb-11 max-w-[18ch]
                   "
                 >
-                  Works, by <em>commission.</em>
+                  Works by commission
                 </h2>
 
                 <p
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
                     text-[14.5px] md:text-[15px] lg:text-[16px]
-                    leading-[2] text-white/55 max-w-[46ch] mb-10 md:mb-14
+                    leading-[1.75] text-white/70 max-w-[46ch] mb-10 md:mb-14
                   "
                 >
-                  Any work in the collection can be scaled, refinished, or
-                  wholly reconceived. Or we can begin with a blank page: for a
-                  private interior, an architectural brief, or a single work.
-                  We welcome collectors, designers, and architects.
+                  Any work in the collection can be made in another size or
+                  finish, or redesigned. We also design from scratch, for a
+                  private house or an architectural project.
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
@@ -433,21 +330,17 @@ export default function HomeContent() {
                     href="/bespoke"
                     className="
                       group inline-flex items-center gap-4
-                      text-[8px] lg:text-[9.5px] tracking-[0.3em] uppercase text-white/90 no-underline
+                      text-[13px] text-white/90 no-underline
                       pb-px border-b border-white/30
                       transition-colors duration-700 hover:text-white hover:border-white/70
                     "
                   >
-                    <span>Begin a Commission</span>
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
+                    <span>Begin a commission</span>
                   </Link>
                   <Link
                     href="/contact"
                     className="
-                      text-[8px] lg:text-[9.5px] tracking-[0.3em] uppercase text-white/35 hover:text-white/65
+                      text-[13px] text-white/65 hover:text-white/65
                       no-underline transition-colors duration-500
                       pb-px border-b border-white/15 hover:border-white/35 self-start sm:self-auto
                     "
@@ -455,13 +348,9 @@ export default function HomeContent() {
                     Contact the studio
                   </Link>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-12% 0px" }}
-                transition={{ duration: 1.4, delay: 0.12, ease: luxuryEase }}
+              <div
                 className="lg:col-span-4 lg:col-start-9 order-1 lg:order-2"
               >
                 <div className="w-full max-w-[300px] sm:max-w-[320px] lg:max-w-none mx-auto lg:ml-auto lg:mr-0">
@@ -475,11 +364,11 @@ export default function HomeContent() {
                     </AutoplayVideo>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
                   </div>
-                  <p className="mt-3 text-[7.5px] tracking-[0.32em] uppercase text-white/30 font-medium">
-                    Hand-cut glass · C+G Workshop
+                  <p className="mt-3 text-[13px] text-white/65">
+                    Cutting glass in the workshop
                   </p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -492,46 +381,24 @@ export default function HomeContent() {
           "
         >
           <div className="max-w-[1440px] mx-auto relative">
-            <span
-              aria-hidden
-              className="
-                hidden lg:block absolute -top-8 right-0 z-0 pointer-events-none select-none
-                font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[12rem] xl:text-[15rem] leading-none italic
-                text-accent/[0.18]
-              "
-            >
-              1897
-            </span>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-0 lg:gap-x-0 relative z-[1]">
-              <motion.div
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 1.3, ease: luxuryEase }}
+              <div
                 className="lg:col-span-7 lg:row-start-1 lg:col-start-1 relative z-0"
               >
                 <div className="relative w-full aspect-[4/5] lg:aspect-[5/6] overflow-hidden bg-faint border border-black/[0.06]">
                   <Image
                     src="/luxferdoors.jpeg"
-                    alt="Archival Luxfer prism glazing — copper sections holding hand-cut glass"
+                    alt="Archival Luxfer prism glazing, copper sections holding hand-cut glass"
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 md:bottom-5 md:left-5 text-[10px] tracking-[0.18em] uppercase text-white/95 px-2.5 py-1 bg-white/[0.12] backdrop-blur-xl border border-white/25">
-                    Luxfer · 1897
-                  </div>
                 </div>
-              </motion.div>
+                <p className="mt-3 text-[13px] text-black/60">Luxfer, 1897</p>
+              </div>
 
-              <motion.div
-                initial={rise(20)}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10% 0px" }}
-                transition={{ duration: 1.3, delay: 0.12, ease: luxuryEase }}
+              <div
                 className="
                   lg:col-span-6 lg:col-start-7 lg:row-start-1
                   relative z-10
@@ -541,9 +408,6 @@ export default function HomeContent() {
                   pt-8 lg:pt-10
                 "
               >
-                <p className="text-[7.5px] tracking-[0.38em] uppercase text-black/28 font-medium mb-7 md:mb-10">
-                  Origins · 1897
-                </p>
                 <h2
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -551,36 +415,31 @@ export default function HomeContent() {
                     leading-[1.1] -tracking-[0.008em] font-normal mb-7 md:mb-9
                   "
                 >
-                  A lineage over a century in the making.
+                  A technique from 1897
                 </h2>
                 <p
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
                     text-[14.5px] md:text-[15px] lg:text-[16px]
-                    leading-[2] text-black/52 max-w-[46ch] mb-9 md:mb-11
+                    leading-[1.75] text-black/70 max-w-[46ch] mb-9 md:mb-11
                   "
                 >
-                  Our glazing tradition begins with the Luxfer Prism Company and
-                  the copper-section technique later transformed by Frank Lloyd
-                  Wright. We carry that lineage forward by hand: the same
-                  materials, the same intention, made for the interiors of today.
+                  Copper-section glazing was introduced by the Luxfer Prism
+                  Company and later developed by Frank Lloyd Wright. We still
+                  make it by hand, in the same materials.
                 </p>
                 <Link
                   href="/origins"
                   className="
                     group inline-flex items-center gap-3
-                    text-[8px] lg:text-[9.5px] tracking-[0.3em] uppercase text-black/40
+                    text-[13px] text-black/60
                     no-underline pb-px border-b border-black/18
                     transition-colors duration-700 hover:text-black/75 hover:border-black/40
                   "
                 >
-                  <span>Read the Origins</span>
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
+                  <span>Read about our origins</span>
                 </Link>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>

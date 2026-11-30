@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       siteName: "Copa + Glas",
       locale: "en_GB",
-      title: `${product.name} — Copa + Glas`,
+      title: `${product.name} | Copa + Glas`,
       description,
       url: `/product/${slug}`,
       images: [{ url: ogImage, width: 1200, height: 1200, alt: product.name }],

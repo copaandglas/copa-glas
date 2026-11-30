@@ -5,7 +5,7 @@ import { breadcrumbSchema } from "@/app/lib/schema";
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   shareTitle: "Privacy Policy",
-  description: "Privacy Policy for Copa + Glas Studio — how we collect, use, and protect your personal information.",
+  description: "Privacy Policy for Copa + Glas Studio: how we collect, use, and protect your personal information.",
   path: "/privacy",
 });
 

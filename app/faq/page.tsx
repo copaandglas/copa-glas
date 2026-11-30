@@ -27,7 +27,7 @@ export default function FaqPage() {
         <div className="max-w-[1400px] 3xl:max-w-[1680px] mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.18em] uppercase mb-14 md:mb-20"
+            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-14 md:mb-20"
           >
             <Link
               href="/"
@@ -41,9 +41,6 @@ export default function FaqPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
             <header className="lg:col-span-5 lg:sticky lg:top-28">
-              <p className="text-[9px] tracking-[0.28em] uppercase text-black/62 font-medium mb-7">
-                Information
-              </p>
 
               <h1
                 className="
@@ -53,16 +50,13 @@ export default function FaqPage() {
                   mb-8 md:mb-10
                 "
               >
-                Matters of detail.
+                Questions
               </h1>
 
-              <div className="w-10 h-px bg-black/15 mb-8" />
 
               <p className={`max-w-[32rem] ${BODY}`}>
-                A few notes for collectors, designers, and those acquiring a
-                work for the first time: how the work is made, how it is
-                acquired, and how it is cared for. For anything further, write
-                to the studio at{" "}
+                How the work is made, acquired and cared for. For anything further,
+                write to the studio at{" "}
                 <a href={`mailto:${CONTACT.email}`} className={LINK}>
                   {CONTACT.email}
                 </a>
@@ -78,7 +72,7 @@ export default function FaqPage() {
                     id={section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
                     className="py-10 md:py-12 first:pt-0"
                   >
-                    <h2 className="text-[10px] tracking-[0.22em] uppercase font-medium text-black/55 mb-8">
+                    <h2 className="text-[13px] text-black/60 mb-8">
                       {section.title}
                     </h2>
 
@@ -101,8 +95,8 @@ export default function FaqPage() {
                               <Link
                                 href={faq.link.href}
                                 className="
-                                  text-[10px] tracking-[0.22em] uppercase font-medium no-underline
-                                  text-black/45 hover:text-black/80
+                                  text-[13px] no-underline
+                                  text-black/60 hover:text-black/80
                                   border-b border-black/15 hover:border-black/40 pb-1
                                   transition-colors duration-300
                                 "

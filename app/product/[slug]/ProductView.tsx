@@ -9,13 +9,12 @@ import Footer from "@/app/components/Footer";
 import EnquiryDrawer from "@/app/components/EnquiryDrawer";
 import type { ProductData } from "@/app/lib/products";
 import { absoluteUrl } from "@/app/lib/site";
-import { riseStyle } from "@/app/lib/motion";
 
 const luxuryEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 function ShareMenu({ name, url }: { name: string; url: string }) {
   const [open, setOpen] = useState(false);
-  const text = `${name} — Copa + Glas`;
+  const text = `${name}, Copa + Glas`;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -39,10 +38,10 @@ function ShareMenu({ name, url }: { name: string; url: string }) {
     <div className="relative">
       <button
         onClick={() => setOpen(o => !o)}
-        aria-label="Share this piece"
+        aria-label="Share this work"
         aria-expanded={open}
         aria-haspopup="true"
-        className="inline-flex items-center gap-1.5 text-inherit opacity-70 hover:opacity-100 transition-opacity text-[10px] md:text-[11px] tracking-[0.12em] uppercase"
+        className="inline-flex items-center gap-1.5 text-inherit opacity-70 hover:opacity-100 transition-opacity text-[13px]"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
@@ -58,14 +57,14 @@ function ShareMenu({ name, url }: { name: string; url: string }) {
           <div className="absolute bottom-full mb-2 left-0 z-50 bg-white border border-black/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.1)] min-w-[160px]">
             <button
               onClick={shareWhatsApp}
-              className="w-full text-left px-4 py-3 text-[11px] tracking-[0.08em] uppercase text-black/70 hover:text-black hover:bg-black/[0.03] transition-colors flex items-center gap-2.5"
+              className="w-full text-left px-4 py-3 text-[13px] text-black/70 hover:text-black hover:bg-black/[0.03] transition-colors flex items-center gap-2.5"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
               WhatsApp
             </button>
             <button
               onClick={shareEmail}
-              className="w-full text-left px-4 py-3 text-[11px] tracking-[0.08em] uppercase text-black/70 hover:text-black hover:bg-black/[0.03] transition-colors flex items-center gap-2.5 border-t border-black/[0.06]"
+              className="w-full text-left px-4 py-3 text-[13px] text-black/70 hover:text-black hover:bg-black/[0.03] transition-colors flex items-center gap-2.5 border-t border-black/[0.06]"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               Email
@@ -136,9 +135,7 @@ export default function ProductView({ product }: { product: ProductData }) {
         ">
           {/* ---- LEFT: Images ---- */}
           <div
-            style={riseStyle(24, 0.7, 0.1)}
-            className="rise
-              w-full md:w-[48%] lg:w-1/2 3xl:w-1/2
+            className="w-full md:w-[48%] lg:w-1/2 3xl:w-1/2
               md:flex-none relative md:sticky md:top-6 self-start
             "
           >
@@ -196,34 +193,30 @@ export default function ProductView({ product }: { product: ProductData }) {
               {/* Desktop arrows */}
               {product.images.length > 1 && (
                 <div className="hidden md:flex absolute inset-0 items-center justify-between px-5 pointer-events-none">
-                  <motion.button
+                  <button
                     onClick={goToPreviousImage}
                     aria-label="Previous image"
-                    whileHover={{ backgroundColor: "rgba(255,255,255,0.3)", scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
                     className="
                       w-12 h-12 flex items-center justify-center
-                      bg-white/[0.18] backdrop-blur-2xl border border-white/30 rounded-xl
-                      cursor-pointer text-white/95 shadow-[0_8px_32px_rgba(0,0,0,0.12)]
+                      bg-white/85
+                      border-none cursor-pointer text-black/80 hover:bg-white transition-colors duration-200
                       pointer-events-auto text-[0px]
                     "
                   >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                  </motion.button>
-                  <motion.button
+                  </button>
+                  <button
                     onClick={goToNextImage}
                     aria-label="Next image"
-                    whileHover={{ backgroundColor: "rgba(255,255,255,0.3)", scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
                     className="
                       w-12 h-12 flex items-center justify-center
-                      bg-white/[0.18] backdrop-blur-2xl border border-white/30 rounded-xl
-                      cursor-pointer text-white/95 shadow-[0_8px_32px_rgba(0,0,0,0.12)]
+                      bg-white/85
+                      border-none cursor-pointer text-black/80 hover:bg-white transition-colors duration-200
                       pointer-events-auto text-[0px]
                     "
                   >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                  </motion.button>
+                  </button>
                 </div>
               )}
 
@@ -246,9 +239,8 @@ export default function ProductView({ product }: { product: ProductData }) {
               {/* Desktop counter */}
               <div className="
                 hidden md:block absolute bottom-4 right-4
-                text-[11px] font-medium tracking-[0.15em] text-white/95
-                bg-white/[0.18] backdrop-blur-2xl border border-white/30
-                rounded-lg py-2 px-3.5 shadow-[0_4px_20px_rgba(0,0,0,0.1)]
+                text-[12px] tabular-nums text-black/80
+                bg-white/85 py-1.5 px-3
               ">
                 {selectedImage + 1} <span className="opacity-50">/</span> {product.images.length}
               </div>
@@ -293,13 +285,12 @@ export default function ProductView({ product }: { product: ProductData }) {
 
           {/* ---- RIGHT: Details ---- */}
           <div
-            style={riseStyle(24, 0.7, 0.2)}
-            className="rise flex-1 min-w-0 max-w-full md:max-w-[540px] 3xl:max-w-[640px]"
+            className="flex-1 min-w-0 max-w-full md:max-w-[540px] 3xl:max-w-[640px]"
           >
             {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.12em] uppercase mb-4 md:mb-5 lg:mb-7"
+              className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-4 md:mb-5 lg:mb-7"
             >
               <Link href="/" className="text-inherit no-underline opacity-50 hover:opacity-90 transition-opacity">Home</Link>
               <span className="opacity-25 mx-2">/</span>
@@ -311,7 +302,7 @@ export default function ProductView({ product }: { product: ProductData }) {
             </nav>
 
             {/* Designer */}
-            <p className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase mb-2 md:mb-3 opacity-75">
+            <p className="text-[13px] mb-2 md:mb-3 opacity-75">
               {product.designer}
             </p>
 
@@ -319,7 +310,7 @@ export default function ProductView({ product }: { product: ProductData }) {
             <h1 className="
               font-[family-name:var(--font-newsreader),Georgia,serif]
               text-[1.75rem] md:text-[2.125rem] lg:text-[2.375rem] 3xl:text-[2.75rem]
-              font-normal leading-[1.12] uppercase tracking-[0.02em]
+              font-normal leading-[1.12]
               mb-6 md:mb-7 lg:mb-9 3xl:mb-10
             ">
               {product.name}
@@ -328,11 +319,8 @@ export default function ProductView({ product }: { product: ProductData }) {
               )}
             </h1>
 
-            {/* The Narrative */}
+            {/* Description */}
             <section className="mb-6 md:mb-7 lg:mb-9 3xl:mb-10 pb-6 md:pb-7 lg:pb-9 3xl:pb-10 border-b border-black/[0.08]">
-              <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] lg:text-base 3xl:text-lg italic font-normal mb-3.5 lg:mb-4 3xl:mb-5">
-                The Narrative
-              </h2>
               <div className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] lg:text-base 3xl:text-[17px] leading-[1.85] opacity-[0.90]">
                 {product.description.split("\n\n").map((para, i, arr) => (
                   <p
@@ -347,15 +335,15 @@ export default function ProductView({ product }: { product: ProductData }) {
 
             {/* Provenance & Spec */}
             <section className="mb-6 md:mb-7 lg:mb-9 3xl:mb-10">
-              <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] lg:text-base 3xl:text-lg italic font-normal mb-3.5 lg:mb-4 3xl:mb-5">
-                Provenance &amp; Specification
+              <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] lg:text-base 3xl:text-lg font-normal mb-3.5 lg:mb-4 3xl:mb-5">
+                Details
               </h2>
               <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] 3xl:text-base leading-[1.8] opacity-[0.90] mb-5 lg:mb-6">
                 {product.provenance}
               </p>
 
               {product.onView && (
-                <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] 3xl:text-base leading-[1.8] italic opacity-[0.90] mb-5 lg:mb-6">
+                <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] 3xl:text-base leading-[1.8] opacity-[0.90] mb-5 lg:mb-6">
                   Currently on view at{" "}
                   <a
                     href={product.onView.url}
@@ -378,7 +366,7 @@ export default function ProductView({ product }: { product: ProductData }) {
                     { label: "Weight", value: `${product.spec.weightKg}kg` },
                   ] : []),
                   { label: "Finish", value: product.finish },
-                  { label: "Lead Time", value: product.leadTime },
+                  { label: "Lead time", value: product.leadTime },
                   ...(product.collectionCategory.href === "/limited-editions" ? [
                     { label: "Provenance plate", value: "Numbered copper plate, fixed to the backing board" },
                     { label: "Authentication", value: "Certificate of authenticity issued by the studio" },
@@ -405,8 +393,8 @@ export default function ProductView({ product }: { product: ProductData }) {
                   rel="noopener"
                   className="
                     inline-block mt-5 lg:mt-6 pb-1
-                    text-[10px] md:text-[11px] tracking-[0.15em] uppercase font-medium no-underline
-                    text-black/50 hover:text-black/85
+                    text-[13px] no-underline
+                    text-black/60 hover:text-black/85
                     border-b border-black/15 hover:border-black/40
                     transition-colors duration-300
                   "
@@ -418,9 +406,7 @@ export default function ProductView({ product }: { product: ProductData }) {
 
             {/* Price & CTA */}
             <div className="
-              bg-faint p-7 md:p-8 lg:p-9 3xl:p-10
-              -mx-5 md:mx-0 border-none md:border md:border-black/[0.06]
-              border-b border-b-black/[0.06]
+              border-t border-black/[0.08] pt-7 md:pt-8
             ">
               <div className="mb-6 lg:mb-7 3xl:mb-8">
                 <p className="
@@ -430,7 +416,7 @@ export default function ProductView({ product }: { product: ProductData }) {
                 ">
                   {product.price}
                 </p>
-                <p className="text-[11px] md:text-xs opacity-62 italic tracking-[0.02em]">
+                <p className="text-[11px] md:text-xs opacity-62 tracking-[0.02em]">
                   Shipping quoted upon enquiry.
                 </p>
               </div>
@@ -441,14 +427,14 @@ export default function ProductView({ product }: { product: ProductData }) {
                 className="
                   w-full py-[1.125rem] md:py-[1.1875rem] 3xl:py-5 px-6 md:px-8 3xl:px-9
                   bg-black text-white border-none cursor-pointer
-                  text-[11px] md:text-xs tracking-[0.18em] uppercase font-medium
+                  text-[13px] md:text-xs
                   mb-[1.125rem] md:mb-[1.375rem]
                 "
                 whileHover={{ backgroundColor: "#1a1a1a" }}
                 whileTap={{ scale: 0.995 }}
                 transition={{ duration: 0.15 }}
               >
-                Enquire About This Piece
+                Enquire about this work
               </motion.button>
 
               <ShareMenu name={product.name} url={absoluteUrl(`/product/${slug}`)} />

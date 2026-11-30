@@ -4,7 +4,7 @@ import { productsInCategory } from "@/app/lib/products";
 import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/app/lib/schema";
 
 const description =
-  "Limited edition mirrors by Copa + Glas Studio — each work limited to ten worldwide, numbered and certificated.";
+  "Limited edition mirrors by Copa + Glas Studio. Each work limited to ten worldwide, numbered and certificated.";
 
 export const metadata = pageMetadata({
   title: "Limited Edition Mirrors in Copper & Art Glass",

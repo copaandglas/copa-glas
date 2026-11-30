@@ -3,11 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import { getReferral } from "@/app/lib/referral";
-import { riseStyle } from "@/app/lib/motion";
 
 const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -38,10 +37,10 @@ const initialForm: BespokeFormState = {
 };
 
 const COMMISSION_TYPES: { id: CommissionType; label: string; hint: string }[] = [
-  { id: "private",       label: "Private commission", hint: "A piece for your home or personal space" },
+  { id: "private",       label: "Private commission", hint: "A work for your home" },
   { id: "architectural", label: "Architectural",      hint: "Hospitality, retail, or large-scale installation" },
   { id: "trade",         label: "Interior / Trade",   hint: "Architects, designers, and specifiers" },
-  { id: "other",         label: "Something else",     hint: "A conversation about a possibility" },
+  { id: "other",         label: "Something else",     hint: "Anything else you have in mind" },
 ];
 
 const TIMELINE_OPTIONS: { id: Timeline; label: string }[] = [
@@ -63,15 +62,12 @@ type FieldErrors = Partial<Record<FieldKey, string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* Light form styling */
-const LABEL    = "block text-[10px] tracking-[0.22em] uppercase font-medium mb-2.5 text-black/70";
-const OPTIONAL = "text-black/30 normal-case tracking-normal ml-2 text-[10px] italic";
+const LABEL    = "block text-[13px] mb-2.5 text-black/70";
+const OPTIONAL = "text-black/55 ml-2 text-[13px]";
 const INPUT    = "w-full py-3.5 px-4 bg-white border border-black/[0.16] text-[15px] leading-[1.4] font-[family-name:var(--font-newsreader),Georgia,serif] text-black placeholder:text-black/30 focus:border-black focus:shadow-[0_0_0_1px_rgb(0_0_0)] transition-[border-color,box-shadow] duration-200 box-border outline-none";
 const INPUT_ERR = "border-[#8a1f1f]/60 focus:border-[#8a1f1f] focus:shadow-[0_0_0_1px_rgb(138_31_31)]";
 
 export default function BespokePage() {
-  const reduced = useReducedMotion();
-  const from = (y: number) =>
-    reduced ? { opacity: 0 } : { opacity: 0, y };
 
   /* ── Form state ──────────────────────────────────────────────────────── */
   const [form, setForm] = useState<BespokeFormState>(initialForm);
@@ -158,9 +154,8 @@ export default function BespokePage() {
       >
         {/* Breadcrumb */}
         <nav
-          style={riseStyle(8, 1.1)}
           aria-label="Breadcrumb"
-          className="rise flex items-center text-[10px] tracking-[0.18em] uppercase mb-14 md:mb-20"
+          className="flex items-center text-[13px] mb-14 md:mb-20"
         >
           <Link
             href="/"
@@ -172,39 +167,23 @@ export default function BespokePage() {
           <span className="opacity-85">Bespoke</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_38%] gap-12 lg:gap-20 xl:gap-28 items-start">
-          {/* Left: eyebrow + headline + body */}
+        <div>
+          {/* Headline + body */}
           <div>
-            <p
-              style={riseStyle(8, 1.1, 0.06)}
-              className="rise text-[9px] tracking-[0.28em] uppercase text-black/62 font-medium mb-6"
-            >
-              Bespoke
-            </p>
 
             <h1
-              style={riseStyle(20, 1.3, 0.14)}
-              className="rise
-                font-[family-name:var(--font-newsreader),Georgia,serif]
+              className="font-[family-name:var(--font-newsreader),Georgia,serif]
                 text-[clamp(2.5rem,6.4vw,5.25rem)]
                 leading-[1.03] -tracking-[0.01em] font-normal
                 mb-10 md:mb-12
               "
             >
-              Commissioned
-              <br />
-              <em>works.</em>
+              Commissioned works
             </h1>
 
-            <div
-              style={riseStyle(0, 1, 0.34)}
-              className="rise-line w-10 h-px bg-accent/40 mb-10"
-            />
 
             <div
-              style={riseStyle(14, 1.3, 0.28)}
-              className="rise
-                max-w-[34rem]
+              className="max-w-[34rem]
                 space-y-5
                 font-[family-name:var(--font-newsreader),Georgia,serif]
                 text-[15px] md:text-base lg:text-[17px]
@@ -212,59 +191,22 @@ export default function BespokePage() {
               "
             >
               <p>
-                Every Copa + Glas commission begins with a conversation — about
-                the space, the light, and what you are hoping to achieve.
+                Every commission begins with a conversation about the space, its
+                light and what you have in mind.
               </p>
               <p>
-                We work with interior designers, architects, and private
-                clients to design and make work that could not exist anywhere
-                else. Each commission is led by Anthony McCarty, our Master
-                Craftsman, who brings four decades of architectural glazing
-                experience to every project.
+                We work with private clients, interior designers and architects.
+                Each commission is led by Anthony McCarty, our Master Craftsman,
+                who has four decades of experience in architectural glazing.
               </p>
               <p>
-                We can begin from your specification or develop a design
-                entirely in the studio. Detailed drawings and material
-                samples are provided throughout. Everything is made by hand
-                in our East London workshop.
+                We can begin from your specification or develop a design in the
+                studio. Drawings and material samples are provided throughout,
+                and everything is made by hand in our East London workshop. A
+                standard commission takes six to eight weeks.
               </p>
             </div>
           </div>
-
-          {/* Right: 3 stats */}
-          <aside
-            style={riseStyle(20, 1.3, 0.36)}
-            className="rise lg:pt-2"
-          >
-            <ul className="flex flex-col divide-y divide-black/10">
-              {[
-                { figure: "40+", label: "Years of craft experience" },
-                { figure: "6–8", label: "Week lead time, standard commission" },
-                { figure: "London", label: "Made in East London" },
-              ].map((stat, i) => (
-                <li
-                  key={stat.figure}
-                  className={`py-7 md:py-8 last:pb-0 ${
-                    i === 0 ? "pt-0 lg:pt-8 lg:border-t lg:border-black/10" : ""
-                  }`}
-                >
-                  <p
-                    className="
-                      font-[family-name:var(--font-newsreader),Georgia,serif]
-                      text-[clamp(2rem,3.5vw,2.75rem)]
-                      leading-[1] font-normal text-black/90
-                      mb-3
-                    "
-                  >
-                    {stat.figure}
-                  </p>
-                  <p className="text-[9px] tracking-[0.22em] uppercase text-black/62 font-medium leading-[1.6]">
-                    {stat.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </aside>
         </div>
       </section>
 
@@ -277,17 +219,11 @@ export default function BespokePage() {
           max-w-[1440px] mx-auto
         "
       >
-        <motion.div
-          initial={from(12)}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-8% 0px" }}
-          transition={{ duration: 1.1, ease }}
+        <div
           className="mb-10 md:mb-14"
         >
-          <p className="text-[9px] tracking-[0.22em] uppercase text-black/55 font-medium mb-4">
-            Architectural Commission
-            <span className="text-accent/50 mx-2">·</span>
-            2012
+          <p className="text-[13px] text-black/60 mb-4">
+            Architectural commission, 2012
           </p>
           <p
             className="
@@ -297,19 +233,15 @@ export default function BespokePage() {
           >
             Hotel Café Royal, London
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 lg:gap-8">
           {[
             { id: "lightwell-i",  title: "Café Royal Lightwell I",  src: "/cafe-royal-lightwell-1.jpg" },
             { id: "lightwell-ii", title: "Café Royal Lightwell II", src: "/cafe-royal-lightwell-2.jpg" },
           ].map((item, i) => (
-            <motion.figure
+            <figure
               key={item.id}
-              initial={from(28)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 1.3, delay: 0.06 + i * 0.1, ease }}
               className="flex flex-col"
             >
               <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
@@ -322,33 +254,27 @@ export default function BespokePage() {
                   priority={i === 0}
                 />
               </div>
-            </motion.figure>
+            </figure>
           ))}
         </div>
 
-        <motion.div
-          initial={from(12)}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-8% 0px" }}
-          transition={{ duration: 1.2, delay: 0.18, ease }}
+        <div
           className="mt-10 md:mt-14"
         >
           <p
             className="
               max-w-xl
               font-[family-name:var(--font-newsreader),Georgia,serif]
-              italic text-[13px] md:text-sm leading-[1.8] text-black/70
+              text-[13px] md:text-sm leading-[1.8] text-black/70
               mb-8 md:mb-10
             "
           >
-            More than one thousand handmade copper and glass screens, each produced
-            in our London studio and installed across four floors of the lightwell
-            at Hotel Café Royal. Commissioned by David Chipperfield Architects —
-            one of the capital&rsquo;s most storied addresses, and one of our most
-            demanding commissions to date.
+            More than one thousand handmade copper and glass screens, installed
+            across the four floors of the lightwell and commissioned by David
+            Chipperfield Architects.
           </p>
 
-        </motion.div>
+        </div>
       </section>
 
       {/* ── Private Residential Commissions ──────────────────────────── */}
@@ -360,34 +286,21 @@ export default function BespokePage() {
           max-w-[1440px] mx-auto
         "
       >
-        <motion.div
-          initial={from(12)}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-8% 0px" }}
-          transition={{ duration: 1.1, ease }}
+        <div
           className="mb-12 md:mb-16"
         >
-          <p className="text-[9px] tracking-[0.22em] uppercase text-black/55 font-medium mb-4">
-            Private Commission
-            <span className="text-accent/50 mx-2">·</span>
-            Residential
-          </p>
           <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90">
-            Shaped by the room.
+            Private commissions
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 lg:gap-10 items-start">
-          <motion.div
-            initial={from(28)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 1.3, delay: 0.06, ease }}
+          <div
           >
             <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
               <Image
                 src="/art-mirror-commission.png"
-                alt="Art Mirror — Copa + Glas private residential commission, London"
+                alt="Art Mirror, a Copa + Glas private residential commission, London"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -397,23 +310,19 @@ export default function BespokePage() {
               <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.1rem] font-normal text-black/88 mb-2">
                 Art Mirror, private residence
               </p>
-              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[13px] italic leading-[1.75] text-black/60 max-w-[38ch]">
-                A bespoke copper-framed mirror shaped around the room and the art already within it.
+              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[13px] leading-[1.75] text-black/60 max-w-[38ch]">
+                A copper-framed mirror, made for the room and the art already in it.
               </p>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={from(28)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 1.3, delay: 0.14, ease }}
+          <div
             className="md:mt-16"
           >
             <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
               <Image
                 src="/aureole-mirror-commission.png"
-                alt="Aureole Mirror — Copa + Glas private residential commission"
+                alt="Aureole Mirror, a Copa + Glas private residential commission"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -423,11 +332,11 @@ export default function BespokePage() {
               <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.1rem] font-normal text-black/88 mb-2">
                 Aureole Mirror, private residence
               </p>
-              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[13px] italic leading-[1.75] text-black/60 max-w-[38ch]">
-                A refined copper edge embracing softly tinted glass — a study in subtle warmth.
+              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[13px] leading-[1.75] text-black/60 max-w-[38ch]">
+                A copper-edged mirror in softly tinted glass.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -444,11 +353,7 @@ export default function BespokePage() {
           "
         >
           {/* Left: media placeholder */}
-          <motion.div
-            initial={from(28)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 1.3, ease }}
+          <div
           >
             <div className="relative w-full aspect-[1/1] overflow-hidden">
               <Image
@@ -459,23 +364,16 @@ export default function BespokePage() {
                 className="object-cover"
               />
             </div>
-            <p className="mt-4 text-[9px] tracking-[0.22em] uppercase text-white/55 font-medium leading-[1.7]">
+            <p className="mt-4 text-[13px] text-white/65 leading-[1.7]">
               Anthony McCarty installing stained glass dome in a private residence,
               Riyadh, Saudi Arabia. 1983
             </p>
-          </motion.div>
+          </div>
 
           {/* Right: text */}
-          <motion.div
-            initial={from(20)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 1.3, delay: 0.12, ease }}
+          <div
             className="flex flex-col justify-center"
           >
-            <p className="text-[9px] tracking-[0.28em] uppercase text-white/60 font-medium mb-8">
-              The Craft
-            </p>
 
             <h2
               className="
@@ -485,12 +383,9 @@ export default function BespokePage() {
                 mb-9 text-white/95
               "
             >
-              Four decades
-              <br />
-              <em>in copper and glass.</em>
+              Four decades in copper and glass
             </h2>
 
-            <div className="w-10 h-px bg-accent/60 mb-9" />
 
             <div
               className="
@@ -507,17 +402,16 @@ export default function BespokePage() {
                 the Natural History Museum, and a glass dome in Saudi Arabia.
               </p>
               <p>
-                He leads every Copa + Glas commission from the first sketch
-                through to final installation, working alongside our studio
-                team of skilled craftspeople.
+                He leads every Copa + Glas commission, from the first sketch to the
+                installation, with our team of skilled craftspeople.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── Private Commission (cream) ──────────────────────────────── */}
-      <section className="bg-[#ede9e2]">
+      {/* ── Private commission ──────────────────────────────── */}
+      <section className="border-t border-black/[0.06]">
         <div
           className="
             max-w-[1440px] mx-auto
@@ -529,38 +423,27 @@ export default function BespokePage() {
           "
         >
           {/* Left: white-card placeholder */}
-          <motion.div
-            initial={from(28)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
-            transition={{ duration: 1.3, ease }}
+          <div
           >
-            <div className="bg-white p-3 md:p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.18)]">
+            <div>
               <div className="relative w-full aspect-[4/3] overflow-hidden">
                 <Image
                   src="/anthony-cutting-glass.jpg"
-                  alt="Anthony cutting glass for a commissioned piece"
+                  alt="Anthony cutting glass for a commission"
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-cover"
                 />
               </div>
             </div>
-            <p className="mt-4 text-[9px] tracking-[0.22em] uppercase text-black/60 font-medium">
+            <p className="mt-4 text-[13px] text-black/60">
               Hand-cutting glass for a private commission
             </p>
-          </motion.div>
+          </div>
 
           {/* Right: text */}
-          <motion.div
-            initial={from(20)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 1.3, delay: 0.12, ease }}
+          <div
           >
-            <p className="text-[9px] tracking-[0.28em] uppercase text-black/62 font-medium mb-8">
-              Private Commission
-            </p>
 
             <h2
               className="
@@ -570,12 +453,9 @@ export default function BespokePage() {
                 mb-9 text-black/90
               "
             >
-              Made for one
-              <br />
-              <em>client, one space.</em>
+              Working with a private client
             </h2>
 
-            <div className="w-10 h-px bg-accent/50 mb-9" />
 
             <div
               className="
@@ -587,22 +467,17 @@ export default function BespokePage() {
               "
             >
               <p>
-                Our private commissions begin with a conversation. You tell us
-                about the space — the light, the room, what you want it to feel
-                like. Anthony sends material samples and drawings. Most clients
-                know exactly what they want after a single exchange.
+                You tell us about the space, and Anthony sends material samples and
+                drawings. Most clients know what they want after a single
+                exchange.
               </p>
               <p>
-                The Aura Wall Light was developed for a private client who
-                wanted something that did not yet exist: a wall light in copper
-                and glass that changed the quality of light in a room rather
-                than simply adding to it. That is the kind of brief we welcome.
-              </p>
-              <p className="italic text-black/85">
-                The Aura has since joined the Studio Collection.
+                The Aura Wall Light was developed for a private client who wanted a
+                wall light in copper and glass that would change the quality of
+                light in the room. It has since joined the Studio Collection.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -615,52 +490,29 @@ export default function BespokePage() {
           max-w-[1440px] mx-auto
         "
       >
-        <motion.p
-          initial={from(8)}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-8% 0px" }}
-          transition={{ duration: 1.1, ease }}
-          className="text-[9px] tracking-[0.28em] uppercase text-black/62 font-medium mb-12 md:mb-16"
-        >
+        <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90 mb-12 md:mb-16">
           How a commission begins
-        </motion.p>
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 lg:gap-16">
           {[
             {
-              num: "01",
-              title: "Begin a conversation",
-              body: "Tell us about the project, the space, and what you are hoping to achieve. We respond to every enquiry personally, usually within two working days.",
+              title: "Enquiry",
+              body: "Tell us about the project and the space. We reply to every enquiry personally, usually within two working days.",
             },
             {
-              num: "02",
-              title: "See the work",
-              body: "Material samples and drawings are prepared specific to your project. Anthony walks you through each decision — glass, copper finish, scale, proportion. Most briefs are resolved in a single exchange.",
+              title: "Samples and drawings",
+              body: "Material samples and drawings are prepared for your project, and Anthony takes you through the glass, the copper finish, the scale and the proportions.",
             },
             {
-              num: "03",
-              title: "We make it",
-              body: "Once the brief is agreed, the studio begins making under Anthony's direction. We share progress at the midpoint, and the work is delivered or installed on completion. Terms are confirmed in writing before any work begins.",
+              title: "Making",
+              body: "Once the design is agreed, the work is made under Anthony's direction. We share progress at the midpoint, and deliver or install the work on completion. Terms are confirmed in writing before any work begins.",
             },
-          ].map((step, i) => (
-            <motion.div
-              key={step.num}
-              initial={from(22)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-8% 0px" }}
-              transition={{ duration: 1.2, delay: i * 0.1, ease }}
+          ].map((step) => (
+            <div
+              key={step.title}
               className="flex flex-col"
             >
-              <p
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[clamp(1.5rem,2vw,1.75rem)]
-                  text-accent/80 italic font-normal mb-5
-                "
-              >
-                {step.num}
-              </p>
-
               <h3
                 className="
                   font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -671,7 +523,6 @@ export default function BespokePage() {
                 {step.title}
               </h3>
 
-              <div className="w-7 h-px bg-black/15 mb-5" />
 
               <p
                 className="
@@ -682,7 +533,7 @@ export default function BespokePage() {
               >
                 {step.body}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
@@ -690,15 +541,6 @@ export default function BespokePage() {
       {/* ── CTA (dark) ──────────────────────────────────────────────── */}
       <section className="relative bg-dark text-white overflow-hidden">
         {/* Subtle film grain */}
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-[0.08] mix-blend-overlay pointer-events-none"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")",
-            backgroundSize: "240px 240px",
-          }}
-        />
 
         <div
           className="
@@ -710,21 +552,8 @@ export default function BespokePage() {
         >
           {/* Headline */}
           <div className="max-w-[640px] mx-auto text-center">
-            <motion.p
-              initial={from(8)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-8% 0px" }}
-              transition={{ duration: 1.1, ease }}
-              className="text-[9px] tracking-[0.28em] uppercase text-white/65 font-medium mb-6"
-            >
-              Begin a conversation
-            </motion.p>
 
-            <motion.h2
-              initial={from(20)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-8% 0px" }}
-              transition={{ duration: 1.3, delay: 0.08, ease }}
+            <h2
               className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
                 text-[clamp(2.25rem,5vw,3.75rem)]
@@ -732,16 +561,10 @@ export default function BespokePage() {
                 mb-8 text-white/95
               "
             >
-              Tell us about
-              <br />
-              <em>your project.</em>
-            </motion.h2>
+              Tell us about your project
+            </h2>
 
-            <motion.p
-              initial={from(14)}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-8% 0px" }}
-              transition={{ duration: 1.2, delay: 0.16, ease }}
+            <p
               className="
                 max-w-[480px] mx-auto
                 font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -749,10 +572,8 @@ export default function BespokePage() {
                 leading-[1.85] text-white/85
               "
             >
-              We respond to every bespoke enquiry personally. There is no
-              automated reply, no standard rate card. Just a conversation about
-              what you have in mind.
-            </motion.p>
+              We reply to every enquiry personally.
+            </p>
           </div>
         </div>
       </section>
@@ -765,11 +586,7 @@ export default function BespokePage() {
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
         "
       >
-        <motion.div
-          initial={from(18)}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-6% 0px" }}
-          transition={{ duration: 1.3, ease }}
+        <div
           className="max-w-[680px] mx-auto"
         >
           <AnimatePresence mode="wait">
@@ -782,7 +599,7 @@ export default function BespokePage() {
                 transition={{ duration: 0.9, ease }}
                 className="text-center py-10"
               >
-                <p className="text-[10px] tracking-[0.28em] uppercase text-accent mb-5">Received</p>
+                <p className="text-[13px] text-accent mb-5">Received</p>
                 <h3 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[2rem] md:text-[2.5rem] leading-[1.1] -tracking-[0.005em] font-normal mb-6 text-black/90">
                   Thank you, {firstName}.
                 </h3>
@@ -797,7 +614,7 @@ export default function BespokePage() {
                     setFieldErrors({});
                     setSubmitError(null);
                   }}
-                  className="text-[10px] tracking-[0.22em] uppercase bg-transparent border-none cursor-pointer border-b border-black/40 pb-0.5 text-black hover:border-black transition-colors duration-300"
+                  className="text-[13px] bg-transparent border-none cursor-pointer border-b border-black/40 pb-0.5 text-black hover:border-black transition-colors duration-300"
                 >
                   Send another
                 </button>
@@ -1001,30 +818,16 @@ export default function BespokePage() {
                       group inline-flex items-center justify-between gap-6
                       py-4 px-9 md:py-[1.125rem] md:px-12
                       min-w-[18rem]
-                      text-[10px] tracking-[0.28em] uppercase
+                      text-[13px]
                       text-white no-underline bg-dark border-none cursor-pointer
                       hover:bg-dark/90 transition-colors duration-300
                       disabled:opacity-60 disabled:cursor-not-allowed
                     "
                   >
                     <span>{submitState === "sending" ? "Sending…" : "Send enquiry"}</span>
-                    <svg
-                      width="14"
-                      height="10"
-                      viewBox="0 0 14 10"
-                      fill="none"
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      <path
-                        d="M1 5h12m0 0L9 1m4 4L9 9"
-                        stroke="currentColor"
-                        strokeWidth="1"
-                        strokeLinecap="square"
-                      />
-                    </svg>
                   </button>
 
-                  <p className="text-[9px] tracking-[0.24em] uppercase text-black/60 font-medium leading-[1.7]">
+                  <p className="text-[13px] text-black/60 leading-[1.7]">
                     We respond within 2 working days
                     <span className="block mt-1">
                       <a
@@ -1039,7 +842,7 @@ export default function BespokePage() {
               </motion.form>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </section>
 
       <Footer />

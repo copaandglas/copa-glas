@@ -4,14 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { riseStyle } from "@/app/lib/motion";
 
 interface CollectionCategory {
   slug: string;
   name: string;
   tagline: string;
   description: string;
-  count: string;
   image: string;
   hoverImage?: string;
   desktopImage?: string;
@@ -24,10 +22,9 @@ const categories: CollectionCategory[] = [
   {
     slug: "mirrors",
     name: "Mirrors",
-    tagline: "Refraction, framed in copper.",
+    tagline: "In silvered glass and copper.",
     description:
-      "Hand-cut silvered glass held within solid, hand-formed copper, objects designed to articulate the light within a room.",
-    count: "Studio Collection · Four works",
+      "Hand-cut silvered glass held in solid, hand-formed copper.",
     image: "/mondrian-mirror.png",
     hoverImage: "/mondrian-mirror-close.png",
   },
@@ -36,8 +33,7 @@ const categories: CollectionCategory[] = [
     name: "Editions",
     tagline: "Editions of ten.",
     description:
-      "Each work is made in a single edition of ten, numbered and signed by hand. Once an edition is complete, it is never remade.",
-    count: "Editions of ten · Two works",
+      "Each work is made in a single edition of ten, numbered and signed by hand. Once an edition is complete, it is closed.",
     image: "/mirror-thumbnail.png",
   },
   {
@@ -47,17 +43,15 @@ const categories: CollectionCategory[] = [
     tagline: "By commission.",
     description:
       "For private collectors, designers, and architects. Each is drawn for its client and made by hand in the studio.",
-    count: "Bespoke · Commissions",
     image: "/aureole-mirror-commission.png",
-    cta: "Begin a Commission",
+    cta: "Begin a commission",
   },
   {
     slug: "lighting",
     name: "Lighting",
-    tagline: "Copper and glass, quietly lit.",
+    tagline: "In copper and art glass.",
     description:
-      "Sculptural wall lights made in the studio, carrying the copper and glass of our mirrors into the glow of a room.",
-    count: "Studio Collection · One work",
+      "Wall lights in copper and art glass, made in the studio.",
     image: "/aura-wall-light-interior.webp",
     desktopImage: "/aura-wall-light-interior-off.webp",
   },
@@ -81,9 +75,8 @@ export default function CollectionPage() {
         "
       >
         <nav
-          style={riseStyle(8, 0.5)}
           aria-label="Breadcrumb"
-          className="rise flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.12em] uppercase mb-6 md:mb-8"
+          className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-6 md:mb-8"
         >
           <Link
             href="/"
@@ -95,29 +88,18 @@ export default function CollectionPage() {
           <span className="opacity-90">Collection</span>
         </nav>
 
-        <p
-          style={riseStyle(12, 0.6, 0.05)}
-          className="rise text-[10px] md:text-[11px] tracking-[0.15em] uppercase mb-3 md:mb-4"
-        >
-          Collection
-        </p>
-
         <h1
-          style={riseStyle(16, 0.7, 0.1)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] 3xl:text-[3.75rem]
             font-normal leading-[1.08] -tracking-[0.005em]
             max-w-3xl mb-5 md:mb-7 lg:mb-8
           "
         >
-          Copper, glass, and the light between them.
+          The collection
         </h1>
 
         <p
-          style={riseStyle(16, 0.7, 0.18)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[15px] md:text-base lg:text-lg 3xl:text-[19px]
             leading-[1.75] max-w-xl
           "
@@ -150,8 +132,7 @@ export default function CollectionPage() {
           {categories.map((category, i) => (
             <div
               key={category.slug}
-              className="rise h-full"
-              style={riseStyle(24, 0.7, 0.2 + i * 0.1)}
+              className="h-full"
             >
               <Link
                 href={category.href ?? `/${category.slug}`}
@@ -212,17 +193,6 @@ export default function CollectionPage() {
                       group-hover:duration-[700ms]
                     "
                   />
-                  <div
-                    className="
-                      absolute bottom-4 left-4 md:bottom-5 md:left-5
-                      text-[10px] tracking-[0.15em] uppercase
-                      text-white px-2.5 py-1
-                      bg-black/[0.32] backdrop-blur-xl
-                      border border-white/20
-                    "
-                  >
-                    {category.count}
-                  </div>
                 </div>
 
                 <div className="pt-6 md:pt-7 lg:pt-8 flex flex-col flex-1 min-h-0">
@@ -241,7 +211,7 @@ export default function CollectionPage() {
                     className="
                       font-[family-name:var(--font-newsreader),Georgia,serif]
                       text-[15px] md:text-base lg:text-[17px]
-                      italic leading-[1.55] opacity-[0.88]
+                      leading-[1.55] opacity-[0.88]
                       mb-3 md:mb-4 max-w-[38ch]
                     "
                   >
@@ -264,26 +234,12 @@ export default function CollectionPage() {
                       inline-flex items-center gap-2 self-start
                       whitespace-nowrap
                       pb-1 border-b border-black/25
-                      text-[9px] sm:text-[10px] lg:text-[9px] xl:text-[10px] 2xl:text-[11px] tracking-[0.12em] md:tracking-[0.15em] uppercase
+                      text-[13px] 2 md:
                       transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
                       group-hover:border-black/80
                     "
                   >
                     <span>{category.cta ?? `Browse ${category.name}`}</span>
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-                    >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
                   </div>
                 </div>
               </Link>

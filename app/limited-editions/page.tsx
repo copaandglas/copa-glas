@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { riseStyle } from "@/app/lib/motion";
 
 interface Edition {
   slug: string;
@@ -22,10 +21,10 @@ interface Edition {
 }
 
 const principles = [
-  { title: "Numbered", text: "Each piece carries its number within the edition, from 1/10 to 10/10, engraved on its copper plate." },
+  { title: "Numbered", text: "Each work carries its number within the edition, from 1/10 to 10/10, engraved on its copper plate." },
   { title: "Signed", text: "Signed by Anthony McCarty, Master Craftsman, and recorded in the studio register before it leaves the workshop." },
   { title: "Certificated", text: "Accompanied by a certificate of authenticity on cotton rag paper, bearing the same number as the plate." },
-  { title: "Never remade", text: "Once complete, an edition is closed. It is not made again in any size, colour, or finish." },
+  { title: "Closed", text: "Once complete, an edition is not made again in any size, colour or finish." },
 ];
 
 const editions: Edition[] = [
@@ -38,7 +37,7 @@ const editions: Edition[] = [
     image: "/prairie-mirror-wallpaper.webp",
     aspectRatio: "1027/1532",
     tagline:
-      "An architectural homage, prairie geometries in silvered glass and copper.",
+      "After the Prairie School windows of Frank Lloyd Wright.",
     leadTime: "Made to order",
     edition: "Edition of ten",
   },
@@ -50,7 +49,7 @@ const editions: Edition[] = [
     price: "Price on request",
     image: "/rotation-confetti-mirror.png",
     tagline:
-      "A celebratory reimagining of the Rotation, scattered, refracted colour.",
+      "The Rotation, in coloured art glass.",
     leadTime: "Made to order",
     edition: "Edition of ten",
   },
@@ -74,9 +73,8 @@ export default function LimitedEditionsPage() {
         "
       >
         <nav
-          style={riseStyle(8, 0.5)}
           aria-label="Breadcrumb"
-          className="rise flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.12em] uppercase mb-6 md:mb-8"
+          className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-6 md:mb-8"
         >
           <Link
             href="/"
@@ -95,34 +93,23 @@ export default function LimitedEditionsPage() {
           <span className="opacity-90">Editions</span>
         </nav>
 
-        <p
-          style={riseStyle(12, 0.6, 0.05)}
-          className="rise text-[10px] md:text-[11px] tracking-[0.15em] uppercase mb-3 md:mb-4"
-        >
-          Editions
-        </p>
-
         <h1
-          style={riseStyle(16, 0.7, 0.1)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] 3xl:text-[3.75rem]
             font-normal leading-[1.08] -tracking-[0.005em]
             max-w-3xl mb-5 md:mb-7 lg:mb-8
           "
         >
-          Editions of ten.
+          Editions of ten
         </h1>
 
         <p
-          style={riseStyle(16, 0.7, 0.18)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[15px] md:text-base lg:text-lg 3xl:text-[19px]
             leading-[1.75] max-w-xl
           "
         >
-          Each work is made in a single edition of ten, numbered and signed by hand, with a certificate on cotton rag paper and a copper provenance plate. When the tenth piece is placed, the edition is closed and the work is never made again.
+          Each work is made in a single edition of ten, numbered and signed by hand, with a certificate on cotton rag paper and a copper provenance plate. Once complete, an edition is closed.
         </p>
       </div>
 
@@ -145,9 +132,8 @@ export default function LimitedEditionsPage() {
           "
         >
           {editions.map((piece, i) => (
-            <div className="rise"
+            <div className=""
               key={piece.slug}
-              style={riseStyle(24, 0.55, Math.min(i * 0.05, 0.3))}
             >
               <Link
                 href={`/product/${piece.slug}`}
@@ -199,18 +185,6 @@ export default function LimitedEditionsPage() {
                     "
                   />
 
-                  <div
-                    className="
-                      absolute top-3 left-3 md:top-4 md:left-4
-                      text-[10px] tracking-[0.15em] uppercase
-                      text-white px-2.5 py-1
-                      bg-black/[0.32] backdrop-blur-xl
-                      border border-white/20
-                    "
-                  >
-                    {piece.edition}
-                  </div>
-
                   {/* Desktop hover overlay - tagline + cue */}
                   <div
                     className="
@@ -228,35 +202,12 @@ export default function LimitedEditionsPage() {
                       className="
                         font-[family-name:var(--font-newsreader),Georgia,serif]
                         text-[13px] md:text-[14px] leading-[1.45]
-                        italic text-white/95 max-w-[24ch]
+                        text-white/95 max-w-[24ch]
                         [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]
                       "
                     >
                       {piece.tagline}
                     </p>
-                    <span
-                      className="
-                        shrink-0 w-9 h-9 md:w-10 md:h-10
-                        flex items-center justify-center
-                        bg-white/[0.14] backdrop-blur-xl
-                        border border-white/25 text-white
-                      "
-                      aria-hidden
-                    >
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </span>
                   </div>
                 </div>
 
@@ -277,7 +228,7 @@ export default function LimitedEditionsPage() {
                     className="
                       sm:hidden
                       font-[family-name:var(--font-newsreader),Georgia,serif]
-                      text-[15px] leading-[1.6] italic
+                      text-[15px] leading-[1.6]
                       opacity-[0.85] mb-3.5
                       max-w-[36ch]
                     "
@@ -292,7 +243,7 @@ export default function LimitedEditionsPage() {
                       pt-3 sm:pt-0 border-t sm:border-t-0 border-black/[0.08]
                     "
                   >
-                    <span className="tracking-[0.08em] uppercase opacity-75">
+                    <span className="opacity-75">
                       {piece.dimension}
                     </span>
                     <span
@@ -308,23 +259,10 @@ export default function LimitedEditionsPage() {
                   <div
                     className="
                       sm:hidden mt-3.5 flex items-center gap-2
-                      text-[11px] tracking-[0.15em] uppercase opacity-85
+                      text-[13px] opacity-85
                     "
                   >
-                    <span>View Piece</span>
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
+                    <span>View the work</span>
                   </div>
                 </div>
               </Link>
@@ -350,9 +288,6 @@ export default function LimitedEditionsPage() {
             3xl:px-[max(5rem,env(safe-area-inset-left))]
           "
         >
-          <p className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase opacity-75 mb-3">
-            The edition
-          </p>
           <h2
             id="edition-heading"
             className="
@@ -362,12 +297,12 @@ export default function LimitedEditionsPage() {
               max-w-2xl mb-10 md:mb-14
             "
           >
-            Ten pieces, <em>and no more.</em>
+            How the editions are made
           </h2>
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-10 gap-y-8 md:gap-y-10">
             {principles.map((item) => (
               <div key={item.title} className="border-t border-black/[0.1] pt-5">
-                <dt className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase opacity-75 mb-3">
+                <dt className="text-[13px] opacity-75 mb-3">
                   {item.title}
                 </dt>
                 <dd
@@ -388,7 +323,7 @@ export default function LimitedEditionsPage() {
       {/* ---- Enquiry prompt ---- */}
       <section
         className="
-          bg-faint border-t border-black/[0.06]
+          border-t border-black/[0.06]
           py-16 md:py-20 lg:py-24
         "
       >
@@ -403,9 +338,6 @@ export default function LimitedEditionsPage() {
           "
         >
           <div className="max-w-xl">
-            <p className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase opacity-75 mb-3">
-              Enquiries
-            </p>
             <h2
               className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -413,7 +345,7 @@ export default function LimitedEditionsPage() {
                 font-normal leading-[1.12] -tracking-[0.005em] mb-5 md:mb-6
               "
             >
-              Acquiring <em>an edition.</em>
+              Acquiring an edition
             </h2>
             <p
               className="
@@ -422,16 +354,15 @@ export default function LimitedEditionsPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Editions are released quietly, and collectors on our{" "}
+              Collectors on our{" "}
               <Link
                 href="/private-list"
                 className="text-inherit underline underline-offset-[3px] decoration-black/25 hover:decoration-black/60 transition-colors duration-300"
               >
                 private list
               </Link>{" "}
-              hear of new works first. To enquire about a work within an open
-              edition, or to be introduced to a forthcoming work, please write
-              to us directly.
+              hear of new works first. To enquire about a work in an open
+              edition, or a forthcoming one, please write to us.
             </p>
           </div>
 
@@ -439,7 +370,7 @@ export default function LimitedEditionsPage() {
             href="/contact"
             className="
               inline-flex items-center gap-2
-              text-[10px] md:text-[11px] tracking-[0.18em] uppercase
+              text-[13px]
               text-inherit no-underline
               py-4 px-6 md:py-[1.125rem] md:px-8
               bg-black text-white
@@ -449,20 +380,7 @@ export default function LimitedEditionsPage() {
             "
             style={{ color: "#fff" }}
           >
-            <span>Enquire About an Edition</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            <span>Enquire about an edition</span>
           </Link>
         </div>
       </section>

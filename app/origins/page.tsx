@@ -3,33 +3,22 @@
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import AutoplayVideo from "@/app/components/AutoplayVideo";
-import { riseStyle } from "@/app/lib/motion";
-
-const luxuryEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /* -------------------------------------------------------------------------- */
 /*  Data                                                                      */
 /* -------------------------------------------------------------------------- */
 
 interface TimelineChapter {
-  imageSrc?: string;
+  imageSrc: string;
   id: string;
   yearDisplay: string;
-  eyebrow: string;
   title: string;
   body: string;
-  plateLetter: string;
-  plateCaption: string;
   align: "left" | "right";
 }
 
@@ -37,48 +26,36 @@ const chapters: TimelineChapter[] = [
   {
     id: "beginning",
     yearDisplay: "1897",
-    eyebrow: "The Beginning",
     title: "Luxfer Prism Company formed",
     body:
-      "In 1897, the Luxfer Prism Company introduced a new approach to architectural glazing. Decorative, multi-paned fireproof windows held together using slim copper sections: a technique as precise as it was beautiful. For the first time, buildings could be designed around the controlled movement of light through structured glass.",
-    plateLetter: "A",
-    plateCaption: "",
+      "The Luxfer Prism Company introduced a new approach to architectural glazing: decorative, multi-paned fireproof windows held together by slim copper sections. Buildings could be designed around the control of light through glass.",
     imageSrc: "/luxferdoors.jpeg",
     align: "right",
   },
   {
     id: "process",
     yearDisplay: "1897",
-    eyebrow: "The Process",
     title: "A patented manufacturing process",
     body:
-      "Luxfer's manufacturing process was protected by patent in the same year as the company's founding. The method, copper sections holding individual glass panes in precise geometric formations, was both technically innovative and visually refined. It became the foundation upon which an entire tradition of architectural glazing would be built.",
-    plateLetter: "B",
-    plateCaption: "",
+      "Luxfer patented its manufacturing process in the year the company was founded. Copper sections held individual panes of glass in precise geometric arrangements.",
     imageSrc: "/luxferprocess.webp",
     align: "left",
   },
   {
     id: "reach",
     yearDisplay: "Early 1900s",
-    eyebrow: "Global Reach",
     title: "Specified around the world",
     body:
-      "The Luxfer technique spread with remarkable speed. From Shanghai to ocean liners crossing the Atlantic, architects and designers specified this glazing method for its structural elegance and its capacity to transform how light moved through built space. A technique born in one workshop became the language of a global architectural movement.",
-    plateLetter: "C",
-    plateCaption: "",
+      "The technique spread quickly. Architects and designers specified it from Shanghai to the ocean liners crossing the Atlantic, for its structure and for the way it carried light through a building.",
     imageSrc: "/shanghai.webp",
     align: "right",
   },
   {
     id: "vision",
     yearDisplay: "1904 onwards",
-    eyebrow: "A New Vision",
     title: "Frank Lloyd Wright",
     body:
-      "Frank Lloyd Wright saw something in the Luxfer technique that others had not. He understood the copper-section glazing method as an architectural language in its own right, developing entirely new geometric compositions and introducing art glass as a chromatic element. His Prairie Style windows, most notably at the Cheney House, Oak Park, 1903, remain among the most significant examples of the technique ever realised.",
-    plateLetter: "D",
-    plateCaption: "",
+      "Frank Lloyd Wright treated copper-section glazing as an architectural language in its own right. He developed new geometric compositions and introduced art glass for its colour. His Prairie Style windows, most notably at the Cheney House, Oak Park, 1903, remain among the most significant examples of the technique.",
     imageSrc: "/flwartglass.webp",
     align: "left",
   },
@@ -92,7 +69,6 @@ export default function OriginsPage() {
   const trackRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const [headerVariant, setHeaderVariant] = useState<"light" | "dark">("light");
-  const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -100,8 +76,6 @@ export default function OriginsPage() {
   });
   const railScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  const { scrollY } = useScroll();
-  const scrollIndicatorOpacity = useTransform(scrollY, [0, 180], [1, 0]);
 
   /* Header swap based on hero visibility */
   useEffect(() => {
@@ -130,38 +104,10 @@ export default function OriginsPage() {
         "
       >
         {/* Soft ambient backdrop */}
-        <div
-          aria-hidden
-          className="
-            absolute inset-0
-            bg-[radial-gradient(ellipse_at_30%_40%,rgba(255,255,255,0.05),transparent_60%)]
-            pointer-events-none
-          "
-        />
 
         {/* Distant copper warmth, top-right */}
-        <div
-          aria-hidden
-          className="
-            absolute inset-0
-            bg-[radial-gradient(circle_at_85%_-10%,rgba(139,69,19,0.10),transparent_45%)]
-            pointer-events-none
-          "
-        />
 
         {/* Film grain (SVG noise, blended over the hero) */}
-        <div
-          aria-hidden
-          className="
-            absolute inset-0 pointer-events-none
-            opacity-[0.10] mix-blend-overlay
-          "
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")",
-            backgroundSize: "240px 240px",
-          }}
-        />
 
         {/* Hero content — two columns on desktop */}
         <div className="relative z-10 flex-1 flex flex-col lg:flex-row">
@@ -183,12 +129,10 @@ export default function OriginsPage() {
           >
             {/* Breadcrumb */}
             <nav
-              style={riseStyle(8, 1.1)}
               aria-label="Breadcrumb"
-              className="rise
-                flex flex-wrap items-center gap-y-1.5
-                text-[10px] md:text-[11px] tracking-[0.18em] uppercase
-                text-white/55 mb-14 md:mb-20 lg:mb-24
+              className="flex flex-wrap items-center gap-y-1.5
+                text-[13px]
+                text-white/65 mb-14 md:mb-20 lg:mb-24
               "
             >
               <Link
@@ -201,56 +145,36 @@ export default function OriginsPage() {
               <span className="text-white/90">Origins</span>
             </nav>
 
-            {/* Eyebrow */}
-            <p
-              style={riseStyle(8, 1.1, 0.1)}
-              className="rise text-[9px] tracking-[0.24em] uppercase text-white/62 font-medium mb-5 md:mb-6"
-            >
-              1897 — Present
-            </p>
 
             {/* Headline */}
             <h1
-              style={riseStyle(18, 1.3, 0.2)}
-              className="rise
-                font-[family-name:var(--font-newsreader),Georgia,serif]
+              className="font-[family-name:var(--font-newsreader),Georgia,serif]
                 text-[clamp(2.6rem,6.5vw,5.5rem)]
                 leading-[1.02] -tracking-[0.012em] font-normal
                 mb-8 md:mb-10 lg:mb-12
               "
             >
-              A lineage over{" "}
-              <em className="italic">a century</em>
-              <br />in the making.
+              A technique from 1897
             </h1>
 
             {/* Thin copper rule */}
-            <div
-              style={riseStyle(0, 1.1, 0.38)}
-              className="rise-line w-10 h-px bg-white/25 mb-8 md:mb-10"
-            />
 
             {/* Intro paragraph */}
             <p
-              style={riseStyle(14, 1.3, 0.42)}
-              className="rise
-                font-[family-name:var(--font-newsreader),Georgia,serif]
+              className="font-[family-name:var(--font-newsreader),Georgia,serif]
                 text-[15px] md:text-[16px] lg:text-[17px]
                 leading-[1.75] text-white/82 max-w-[48ch]
               "
             >
-              The glazing tradition behind Copa + Glas did not begin in our
-              East London studio. It began in 1897, in the workshops of a
-              company that changed how buildings related to light — a
-              technique later transformed by one of architecture&apos;s great
-              visionaries.
+              The copper-section glazing behind our work was introduced by the
+              Luxfer Prism Company in 1897, and later developed by Frank Lloyd
+              Wright.
             </p>
           </div>
 
           {/* Right: archival image — desktop only */}
           <div
-            className="rise hidden lg:block flex-1 relative overflow-hidden"
-            style={riseStyle(0, 1.8, 0.3)}
+            className="hidden lg:block flex-1 relative overflow-hidden"
           >
             <AutoplayVideo
               aria-label="Copper and glass craft work in the Copa + Glas studio"
@@ -268,36 +192,6 @@ export default function OriginsPage() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          aria-hidden
-          className="absolute bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2.5 pointer-events-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8, duration: 1.2, ease: luxuryEase }}
-          style={{ opacity: scrollIndicatorOpacity }}
-        >
-          <span className="text-[8px] tracking-[0.22em] uppercase text-white/60 font-medium">
-            Scroll
-          </span>
-          <motion.div
-            animate={prefersReducedMotion ? {} : { y: [0, 5, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              className="text-white/60"
-            >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </motion.div>
-        </motion.div>
       </section>
 
       {/* ========== TIMELINE ========== */}
@@ -317,7 +211,7 @@ export default function OriginsPage() {
             <div className="relative h-[60vh] w-px bg-black/[0.08] overflow-hidden">
               <motion.div
                 style={{ scaleY: railScaleY, originY: 0 }}
-                className="absolute inset-0 bg-accent"
+                className="absolute inset-0 bg-black/60"
               />
             </div>
           </div>
@@ -338,7 +232,6 @@ export default function OriginsPage() {
               chapter={chapter}
               index={index}
               isLast={index === chapters.length - 1}
-              prefersReducedMotion={!!prefersReducedMotion}
             />
           ))}
         </div>
@@ -347,7 +240,7 @@ export default function OriginsPage() {
       {/* ========== PRESENT DAY (2024) ========== */}
       <section
         id="present"
-        className="relative bg-white border-t border-accent/25"
+        className="relative bg-white border-t border-black/10"
       >
         <div
           className="
@@ -361,41 +254,22 @@ export default function OriginsPage() {
             py-20 md:py-28 lg:py-36 3xl:py-44
           "
         >
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-15% 0px -15% 0px" }}
-            transition={{ duration: 1.3, ease: luxuryEase }}
+          <div
             className="lg:col-span-6 order-2 lg:order-1"
           >
             <div className="relative w-full aspect-[4/5] bg-muted overflow-hidden">
               <Image
                 src="/rotation-mirror-copper-tone.webp"
-                alt="Studio piece, Rotation Mirror in Copper Tone"
+                alt="Rotation Mirror in Copper Tone"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none" />
-              <div
-                className="
-                  absolute bottom-4 left-4 md:bottom-6 md:left-6
-                  text-[10px] tracking-[0.22em]
-                  text-white/95 px-2.5 py-1
-                  bg-white/[0.12] backdrop-blur-xl
-                  border border-white/25
-                "
-              >
-                ROTATION MIRROR IN COPPER TONE
-              </div>
             </div>
-          </motion.div>
+            <p className="mt-3 text-[13px] text-black/60">Rotation Mirror in Copper Tone</p>
+          </div>
 
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-15% 0px -15% 0px" }}
-            transition={{ duration: 1.2, ease: luxuryEase }}
+          <div
             className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center"
           >
             <div className="flex items-baseline flex-wrap gap-x-5 gap-y-2 mb-8 md:mb-10">
@@ -403,14 +277,10 @@ export default function OriginsPage() {
                 className="
                   font-[family-name:var(--font-newsreader),Georgia,serif]
                   text-[clamp(3.5rem,8vw,6rem)]
-                  leading-none tracking-[-0.01em] font-normal text-accent
+                  leading-none tracking-[-0.01em] font-normal text-black
                 "
               >
                 2021
-              </span>
-              <span aria-hidden className="block h-px flex-1 max-w-14 bg-black/25" />
-              <span className="text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-accent">
-                The Lineage Continues
               </span>
             </div>
 
@@ -434,19 +304,13 @@ export default function OriginsPage() {
               "
             >
               <p>
-                Honouring more than a century of glass innovation, Copa + Glas
-                carries this lineage forward through hand-cut and ground
-                mirrored panes. The original purpose of the glass has shifted:
-                from bringing daylight into buildings, to reflecting,
-                amplifying, and redistributing light within contemporary
-                interiors.
+                Copa + Glas works in the same technique, with hand-cut and ground
+                mirror. Where the glass once brought daylight into a building,
+                it now reflects light within a room.
               </p>
               <p>
-                Every piece is made by hand in our East London studio using
+                Every work is made by hand in our East London studio, using the
                 slim, solid copper sections first used by Luxfer in 1897.
-                The tradition is unchanged. The materials are the same.
-                The intention to create something of lasting beauty and
-                significance has never wavered.
               </p>
             </div>
 
@@ -455,7 +319,7 @@ export default function OriginsPage() {
                 href="/collection"
                 className="
                   group inline-flex items-center gap-3
-                  text-[10px] md:text-[11px] tracking-[0.22em] uppercase
+                  text-[13px]
                   text-white no-underline
                   py-4 px-7 md:py-[1.125rem] md:px-9
                   bg-dark
@@ -463,24 +327,10 @@ export default function OriginsPage() {
                   hover:bg-black
                 "
               >
-                <span>View the Collection</span>
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                <span>View the collection</span>
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -497,12 +347,10 @@ function ChapterBlock({
   chapter,
   index,
   isLast,
-  prefersReducedMotion,
 }: {
   chapter: TimelineChapter;
   index: number;
   isLast: boolean;
-  prefersReducedMotion: boolean;
 }) {
   const isRight = chapter.align === "right";
 
@@ -519,63 +367,47 @@ function ChapterBlock({
       aria-labelledby={`chapter-${chapter.id}-title`}
     >
       {/* Image plate */}
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-        transition={{ duration: 1.4, ease: luxuryEase }}
+      <div
         className={`
           lg:col-span-6
           ${isRight ? "lg:order-2" : "lg:order-1"}
         `}
       >
         <ImagePlate
-          letter={chapter.plateLetter}
-          caption={chapter.plateCaption}
+          alt={chapter.title}
           src={chapter.imageSrc}
           priority={index === 0}
         />
-      </motion.div>
+      </div>
 
       {/* Text content */}
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-        transition={{ duration: 1.3, delay: 0.1, ease: luxuryEase }}
+      <div
         className={`
           lg:col-span-6 flex flex-col justify-center
           ${isRight ? "lg:order-1" : "lg:order-2"}
         `}
       >
-        {/* Eyebrow */}
-        <div className="flex items-center gap-4 mb-5 md:mb-7">
-          <span aria-hidden className="block h-px w-10 md:w-14 bg-black/25" />
-          <span className="text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-accent">
-            {chapter.eyebrow}
-          </span>
-        </div>
 
-        {/* Oversized year */}
+        {/* Year */}
         <h3
           className="
             font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[clamp(3.5rem,9vw,7rem)]
             leading-[0.92] -tracking-[0.015em] font-normal
             mb-6 md:mb-8 lg:mb-10
-            text-accent
+            text-black
           "
         >
           {chapter.yearDisplay}
         </h3>
 
-        {/* Italic subtitle (title) */}
+        {/* Title */}
         <h2
           id={`chapter-${chapter.id}-title`}
           className="
             font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[clamp(1.5rem,3.2vw,2.125rem)]
-            leading-[1.18] -tracking-[0.003em] font-normal italic
+            leading-[1.18] -tracking-[0.003em] font-normal
             opacity-[0.92]
             mb-7 md:mb-9
             max-w-[26ch]
@@ -595,7 +427,7 @@ function ChapterBlock({
         >
           {chapter.body}
         </p>
-      </motion.div>
+      </div>
     </article>
   );
 }
@@ -605,14 +437,12 @@ function ChapterBlock({
 /* -------------------------------------------------------------------------- */
 
 function ImagePlate({
-  letter,
-  caption,
+  alt,
   src,
   priority = false,
 }: {
-  letter: string;
-  caption: string;
-  src?: string;
+  alt: string;
+  src: string;
   priority?: boolean;
 }) {
   return (
@@ -623,65 +453,15 @@ function ImagePlate({
         overflow-hidden select-none
       "
     >
-      {src ? (
-        <Image
-          src={src}
-          alt={caption || `Archive plate ${letter}`}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          priority={priority}
-          quality={82}
-          className="object-contain"
-        />
-      ) : (
-        <>
-          {/* Large letter watermark */}
-          <span
-            className="
-              absolute inset-0 flex items-center justify-center
-              font-[family-name:var(--font-newsreader),Georgia,serif]
-              text-[clamp(8rem,22vw,14rem)] leading-none
-              text-black/[0.06] font-normal italic select-none
-            "
-            aria-hidden
-          >
-            {letter}
-          </span>
-        </>
-      )}
-
-      {/* Vignette */}
-      <div
-        aria-hidden
-        className="
-          absolute inset-0
-          bg-[radial-gradient(ellipse_at_50%_55%,transparent,rgba(0,0,0,0.04)_85%)]
-        "
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        priority={priority}
+        quality={82}
+        className="object-contain"
       />
-
-      {/* Letter identifier */}
-      <span
-        className="
-          absolute top-5 left-5 md:top-7 md:left-7
-          font-[family-name:var(--font-newsreader),Georgia,serif]
-          text-[14px] md:text-[15px] tracking-[0.04em] opacity-70
-        "
-        aria-hidden
-      >
-        {letter}
-      </span>
-
-      {/* Caption */}
-      {caption && (
-        <figcaption
-          className="
-            absolute bottom-5 left-5 right-5 md:bottom-7 md:left-7 md:right-7
-            text-[10px] md:text-[11px] tracking-[0.22em] opacity-72
-          "
-        >
-          {caption}
-        </figcaption>
-      )}
     </figure>
   );
 }

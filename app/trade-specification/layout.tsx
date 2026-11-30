@@ -3,7 +3,7 @@ import { pageMetadata } from "@/app/lib/metadata";
 import { breadcrumbSchema, serviceSchema } from "@/app/lib/schema";
 
 const description =
-  "The Copa + Glas trade programme for interior designers, architects, and hospitality practices — preferential pricing, a named studio contact, and bespoke specification support.";
+  "The Copa + Glas trade programme for interior designers, architects, and hospitality practices: preferential pricing, a named studio contact, and bespoke specification support.";
 
 export const metadata = pageMetadata({
   title: "Trade Programme for Designers & Architects",

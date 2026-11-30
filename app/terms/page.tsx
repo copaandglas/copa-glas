@@ -203,7 +203,7 @@ export default function TermsPage() {
         <div className="max-w-[1400px] 3xl:max-w-[1680px] mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.18em] uppercase mb-14 md:mb-20"
+            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-14 md:mb-20"
           >
             <Link
               href="/"
@@ -217,9 +217,6 @@ export default function TermsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
             <header className="lg:col-span-5 lg:sticky lg:top-28">
-              <p className="text-[9px] tracking-[0.28em] uppercase text-black/62 font-medium mb-7">
-                Information
-              </p>
 
               <h1
                 className="
@@ -232,7 +229,6 @@ export default function TermsPage() {
                 Terms of Sale
               </h1>
 
-              <div className="w-10 h-px bg-black/15 mb-8" />
 
               <p className={`max-w-[32rem] ${BODY}`}>
                 Every Copa + Glas piece is made to order by hand in our East London
@@ -260,7 +256,7 @@ export default function TermsPage() {
                       className="
                         font-[family-name:var(--font-newsreader),Georgia,serif]
                         text-[clamp(1.35rem,2vw,1.6rem)]
-                        text-accent/70 italic font-normal mb-4
+                        text-black/50 font-normal mb-4
                       "
                     >
                       {section.num}
@@ -285,7 +281,7 @@ export default function TermsPage() {
                       <div className="space-y-8 mt-8">
                         {section.subsections.map((sub) => (
                           <div key={sub.title}>
-                            <h3 className="text-[10px] tracking-[0.22em] uppercase font-medium text-black/55 mb-4">
+                            <h3 className="text-[13px] text-black/60 mb-4">
                               {sub.title}
                             </h3>
                             <TermsParagraphs paragraphs={sub.paragraphs} />
@@ -298,7 +294,7 @@ export default function TermsPage() {
                       <div className="space-y-8 mt-8">
                         {section.lists.map((list) => (
                           <div key={list.title}>
-                            <h3 className="text-[10px] tracking-[0.22em] uppercase font-medium text-black/55 mb-4">
+                            <h3 className="text-[13px] text-black/60 mb-4">
                               {list.title}
                             </h3>
                             <ul

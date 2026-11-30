@@ -2,18 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { riseStyle } from "@/app/lib/motion";
-
-const ease: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
 
 export default function CollaborativePage() {
-  const reduced = useReducedMotion();
-  const from = (y: number) =>
-    reduced ? { opacity: 0 } : { opacity: 0, y };
 
   return (
     <div className="min-h-screen bg-white text-dark">
@@ -29,9 +22,8 @@ export default function CollaborativePage() {
         "
       >
         <nav
-          style={riseStyle(8, 1.1)}
           aria-label="Breadcrumb"
-          className="rise flex items-center gap-y-1.5 text-[10px] tracking-[0.18em] uppercase mb-14 md:mb-20"
+          className="flex items-center gap-y-1.5 text-[13px] mb-14 md:mb-20"
         >
           <Link
             href="/"
@@ -43,36 +35,19 @@ export default function CollaborativePage() {
           <span className="opacity-85">Collaborations</span>
         </nav>
 
-        <p
-          style={riseStyle(8, 1.1, 0.06)}
-          className="rise text-[9px] tracking-[0.24em] uppercase text-black/60 font-medium mb-6"
-        >
-          Collaborations
-        </p>
-
         <h1
-          style={riseStyle(18, 1.3, 0.14)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[clamp(2.6rem,6vw,5rem)]
             leading-[1.03] -tracking-[0.01em] font-normal
             mb-8 max-w-[18ch]
           "
         >
-          Made in
-          <br />
-          <em>partnership.</em>
+          Collaborations
         </h1>
 
-        <div
-          style={riseStyle(0, 1, 0.36)}
-          className="rise-line w-10 h-px bg-black/15 mb-8"
-        />
 
         <div
-          style={riseStyle(14, 1.3, 0.28)}
-          className="rise
-            max-w-[640px] space-y-5
+          className="max-w-[640px] space-y-5
             font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[15px] md:text-base lg:text-[17px]
             leading-[1.85] text-black/80
@@ -80,12 +55,10 @@ export default function CollaborativePage() {
         >
           <p>
             Beyond the collection, the studio works selectively with artists and
-            designers whose vision and material sensibility align with our own.
+            designers.
           </p>
           <p>
-            These collaborations are not production runs. Each is a considered
-            dialogue: a shared brief, a shared standard, and a piece that could
-            only exist because of who made it together.
+            Each collaboration starts from a shared brief.
           </p>
         </div>
       </section>
@@ -99,15 +72,8 @@ export default function CollaborativePage() {
         "
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-28 items-start">
-          <motion.div
-            initial={from(16)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 1.2, ease }}
+          <div
           >
-            <p className="text-[9px] tracking-[0.24em] uppercase text-black/55 font-medium mb-6">
-              Artists &amp; Designers
-            </p>
             <h2
               className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -116,7 +82,7 @@ export default function CollaborativePage() {
                 mb-6 text-black/92
               "
             >
-              Selected artists, shared making.
+              Artists and designers
             </h2>
             <div
               className="
@@ -126,37 +92,30 @@ export default function CollaborativePage() {
               "
             >
               <p>
-                The studio invites a small number of artists and designers
-                whose work resonates with copper, glass, and the discipline of
-                handcraft. Together we develop pieces that sit between
-                disciplines — neither purely theirs nor purely ours, but
-                something new.
+                The studio invites a small number of artists and designers whose
+                work suits copper and glass.
               </p>
               <p>
-                New collaborations are announced as they are confirmed. If you
-                are an artist or designer with a project in mind, we welcome
-                a conversation.
+                New collaborations are announced as they are confirmed. If you are
+                an artist or designer with a project in mind, please write to
+                us.
               </p>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={from(20)}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 1.2, delay: 0.08, ease }}
+          <div
           >
             <div className="relative aspect-[4/5] bg-[#e8e3db] overflow-hidden">
               <Image
                 src="/copaxlucywilliams.jpg"
-                alt="Three Geishas — Copa + Glas in collaboration with Lucy Williams"
+                alt="Three Geishas, by Copa + Glas in collaboration with Lucy Williams"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
-            <p className="mt-3 text-[8px] tracking-[0.16em] uppercase text-black/45 font-medium">
+            <p className="mt-3 text-[13px] text-black/60">
               <span className="block">Three Geishas</span>
               <span className="block mt-1">In collaboration with Lucy Williams</span>
               <span className="block mt-1">Limited-edition photographic print</span>
@@ -165,50 +124,28 @@ export default function CollaborativePage() {
               href="/product/three-geishas"
               className="
                 group mt-4 inline-flex items-center gap-2
-                text-[10px] tracking-[0.22em] uppercase
-                text-black/55 no-underline
+                text-[13px]
+                text-black/60 no-underline
                 transition-colors duration-400 hover:text-black/90
               "
             >
-              <span>View Piece</span>
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5"
-              >
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              <span>View the work</span>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
 
 
       {/* CTA */}
-      <motion.section
-        initial={from(16)}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-8% 0px" }}
-        transition={{ duration: 1.2, ease }}
+      <section
         className="
           border-t border-black/[0.06]
-          bg-[#ede9e2]
           py-20 md:py-28 lg:py-36
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
         "
       >
         <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
           <div className="max-w-[560px]">
-            <p className="text-[9px] tracking-[0.24em] uppercase text-black/55 font-medium mb-6">
-              Enquire
-            </p>
             <h2
               className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -217,7 +154,7 @@ export default function CollaborativePage() {
                 mb-6 text-black/92
               "
             >
-              Exploring a collaboration?
+              Propose a collaboration
             </h2>
             <p
               className="
@@ -225,40 +162,25 @@ export default function CollaborativePage() {
                 text-[15px] leading-[1.8] text-black/72
               "
             >
-              We welcome enquiries from artists and designers with a brief
-              worth making together.
+              We welcome enquiries from artists and designers.
             </p>
           </div>
 
           <Link
             href="/contact"
             className="
-              group inline-flex items-center justify-between gap-6
+              group inline-flex items-center justify-center
               py-4 px-8 md:py-[1.125rem] md:px-10
-              min-w-[16rem] shrink-0
-              text-[10px] tracking-[0.22em] uppercase
+              min-w-[16rem] shrink-0 self-start
+              text-[13px]
               text-white no-underline bg-dark
               transition-colors duration-500 hover:bg-black
             "
           >
-            <span>Contact the Studio</span>
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            <span>Contact the studio</span>
           </Link>
         </div>
-      </motion.section>
+      </section>
 
       <Footer />
     </div>

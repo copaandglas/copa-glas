@@ -39,7 +39,7 @@ const LOGO_LINK_CLASS = `
 `;
 
 const NAV_TEXT_CLASS = `
-  text-[10px] md:text-[11px] tracking-[0.15em] uppercase whitespace-nowrap
+  text-[13px] md:text-[11px] whitespace-nowrap
 `;
 
 const MENU_LINKS = [
@@ -112,7 +112,7 @@ export default function Header({ variant = "light" }: HeaderProps) {
             aria-controls="site-nav"
             className="
               bg-transparent border-none cursor-pointer
-              text-inherit tracking-inherit uppercase font-inherit
+              text-inherit tracking-inherit font-inherit
               p-2.5 -m-2.5 min-h-11 min-w-11
               inline-flex items-center justify-center
             "

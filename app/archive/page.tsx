@@ -3,10 +3,9 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { riseStyle } from "@/app/lib/motion";
 
 /* ─── Types ─── */
 interface ArchiveItem {
@@ -22,7 +21,7 @@ interface ArchiveItem {
 const row1Left: ArchiveItem = {
   id: "bigben",
   src: "/bigben.jpg",
-  alt: "Big Ben Clock tower — architectural glazing commission",
+  alt: "Big Ben Clock tower, architectural glazing commission",
   caption: "Big Ben Clock tower",
   category: "Historic Commissions",
   year: "2010",
@@ -30,7 +29,7 @@ const row1Left: ArchiveItem = {
 const row1Right: ArchiveItem = {
   id: "naturalhistory",
   src: "/naturalhistory.jpg",
-  alt: "Natural History Museum — architectural glazing commission",
+  alt: "Natural History Museum, architectural glazing commission",
   caption: "Natural History Museum",
   category: "Historic Commissions",
   year: "1994",
@@ -127,7 +126,7 @@ function CategoryLabel({ category, lightMode = false }: { category: string; ligh
         <span key={i}>
           {part}
           {i < parts.length - 1 && (
-            <span className={lightMode ? "text-accent/40" : "text-accent/50"}> / </span>
+            <span className={lightMode ? "text-white/50" : "text-black/40"}> / </span>
           )}
         </span>
       ))}
@@ -135,13 +134,12 @@ function CategoryLabel({ category, lightMode = false }: { category: string; ligh
   );
 }
 
-/* ─── Image card with scroll animation + hover overlay ─── */
+/* ─── Image card ─── */
 function ImageCard({
   item,
   imageClassName,
   className = "",
   sizes = "(max-width: 768px) 50vw, 33vw",
-  delay = 0,
   priority = false,
   onOpen,
 }: {
@@ -149,21 +147,14 @@ function ImageCard({
   imageClassName: string;
   className?: string;
   sizes?: string;
-  delay?: number;
   priority?: boolean;
   onOpen: () => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
   const captionWithYear = `${item.caption}, ${item.year}`;
 
   return (
-    <motion.div
-      ref={ref}
+    <div
       className={`group cursor-pointer ${className}`}
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay }}
       onClick={onOpen}
     >
       <div className={`relative overflow-hidden bg-[#d5cfc6] shimmer ${imageClassName}`}>
@@ -179,32 +170,23 @@ function ImageCard({
         {/* Gradient overlay + caption on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-4 md:p-5">
           <div className="translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
-            <p className="text-white text-[12px] md:text-[13px] font-[family-name:var(--font-newsreader),Georgia,serif] leading-snug italic">
+            <p className="text-white text-[12px] md:text-[13px] font-[family-name:var(--font-newsreader),Georgia,serif] leading-snug">
               {captionWithYear}
             </p>
-          </div>
-        </div>
-
-        {/* Expand icon */}
-        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-all duration-400 translate-y-[-4px] group-hover:translate-y-0">
-          <div className="w-[26px] h-[26px] rounded-full bg-white/12 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-            </svg>
           </div>
         </div>
       </div>
 
       {/* Caption below */}
       <div className="pt-[9px] pb-4">
-        <p className="text-[8px] tracking-[0.18em] uppercase text-black/52 font-medium leading-[2.2]">
+        <p className="text-[13px] text-black/60 leading-[2.2]">
           <CategoryLabel category={item.category} />
         </p>
         <p className="text-[11px] tracking-[0.025em] text-black/75 font-[family-name:var(--font-newsreader),Georgia,serif] mt-[2px]">
           {captionWithYear}
         </p>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -249,7 +231,7 @@ function Lightbox({
       onTouchEnd={handleTouchEnd}
     >
       {/* Counter */}
-      <span className="absolute top-5 left-1/2 -translate-x-1/2 text-[8px] tracking-[0.2em] text-white/45 font-medium tabular-nums pointer-events-none">
+      <span className="absolute top-5 left-1/2 -translate-x-1/2 text-[13px] text-white/60 font-medium tabular-nums pointer-events-none">
         {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
       </span>
 
@@ -257,7 +239,7 @@ function Lightbox({
       <button
         onClick={onClose}
         aria-label="Close lightbox"
-        className="absolute top-4 right-5 text-[8px] tracking-[0.22em] uppercase text-white/60 hover:text-white transition-colors duration-200 font-medium py-2 px-1"
+        className="absolute top-4 right-5 text-[13px] text-white/60 hover:text-white transition-colors duration-200 py-2 px-1"
       >
         Close
       </button>
@@ -297,10 +279,10 @@ function Lightbox({
             transition={{ duration: 0.3, delay: 0.18 }}
             className="shrink-0 text-center w-full px-4 pointer-events-none"
           >
-            <p className="text-white/80 text-[12px] md:text-[13px] font-[family-name:var(--font-newsreader),Georgia,serif] italic">
+            <p className="text-white/80 text-[12px] md:text-[13px] font-[family-name:var(--font-newsreader),Georgia,serif]">
               {item.caption}, {item.year}
             </p>
-            <p className="text-white/45 text-[7px] tracking-[0.2em] uppercase mt-2">
+            <p className="text-white/65 text-[13px] mt-2">
               <CategoryLabel category={item.category} lightMode />
             </p>
           </motion.div>
@@ -377,7 +359,7 @@ export default function ArchivePage() {
   }, [lightboxIndex]);
 
   return (
-    <div className="min-h-screen bg-[#ede9e2]">
+    <div className="min-h-screen bg-white">
       <Header variant="dark" />
 
       {/* ── Header ──────────────────────────────────── */}
@@ -389,40 +371,32 @@ export default function ArchivePage() {
           max-w-[1440px] mx-auto
         "
       >
-        <nav aria-label="Breadcrumb" className="flex items-center text-[9px] tracking-[0.22em] uppercase font-medium mb-9 sm:mb-11">
+        <nav aria-label="Breadcrumb" className="flex items-center text-[13px] mb-9 sm:mb-11">
           <Link href="/" className="text-black/50 hover:text-black/85 transition-opacity duration-400 no-underline">
             Home
           </Link>
-          <span className="text-accent/60 mx-2">/</span>
+          <span className="text-black/40 mx-2">/</span>
           <span className="text-black/50">Archive</span>
         </nav>
 
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10 md:gap-20 lg:gap-36">
           <h1
-            className="rise
-              font-[family-name:var(--font-newsreader),Georgia,serif]
+            className="font-[family-name:var(--font-newsreader),Georgia,serif]
               text-[clamp(2.6rem,7.5vw,5.25rem)]
-              font-normal leading-[1.04] text-black
+              font-normal leading-[1.04] text-black md:whitespace-nowrap
             "
-            style={riseStyle(22, 0.9)}
           >
-            Four decades
-            <br />
-            <em>of making.</em>
+            Four decades of making
           </h1>
 
           <p
-            className="rise
-              font-[family-name:var(--font-newsreader),Georgia,serif]
+            className="font-[family-name:var(--font-newsreader),Georgia,serif]
               text-[13px] sm:text-sm leading-[1.85] text-black/65
               max-w-[310px] md:text-right md:pb-0.5
             "
-            style={riseStyle(16, 0.9, 0.18)}
           >
-            A visual record of the studio. Workshop processes,
-            historical commissions, and the craft language that has
-            shaped our practice since the beginning — led by master
-            craftsman Anthony McCarty.
+            Workshop photographs and historic commissions from the career of
+            our master craftsman, Anthony McCarty.
           </p>
         </div>
       </section>
@@ -444,7 +418,6 @@ export default function ArchivePage() {
               className="flex-[2]"
               imageClassName="h-[38vw] max-h-[545px]"
               sizes="(max-width: 1440px) 66vw, 960px"
-              delay={0}
               priority
               onOpen={() => openLightbox(0)}
             />
@@ -453,7 +426,6 @@ export default function ArchivePage() {
               className="flex-[1]"
               imageClassName="h-[38vw] max-h-[545px]"
               sizes="(max-width: 1440px) 33vw, 480px"
-              delay={0.07}
               priority
               onOpen={() => openLightbox(1)}
             />
@@ -468,7 +440,6 @@ export default function ArchivePage() {
                 className="flex-1"
                 imageClassName="h-[30vw] max-h-[430px]"
                 sizes="(max-width: 1440px) 33vw, 480px"
-                delay={i * 0.07}
                 onOpen={() => openLightbox(2 + i)}
               />
             ))}
@@ -483,7 +454,6 @@ export default function ArchivePage() {
                 className="flex-1"
                 imageClassName="h-[34vw] max-h-[490px]"
                 sizes="(max-width: 1440px) 50vw, 720px"
-                delay={i * 0.07}
                 onOpen={() => openLightbox(5 + i)}
               />
             ))}
@@ -496,7 +466,6 @@ export default function ArchivePage() {
               className="flex-[1]"
               imageClassName="h-[34vw] max-h-[490px]"
               sizes="(max-width: 1440px) 33vw, 480px"
-              delay={0.04}
               onOpen={() => openLightbox(7)}
             />
             <ImageCard
@@ -504,7 +473,6 @@ export default function ArchivePage() {
               className="flex-[2]"
               imageClassName="h-[34vw] max-h-[490px]"
               sizes="(max-width: 1440px) 66vw, 960px"
-              delay={0.1}
               onOpen={() => openLightbox(8)}
             />
           </div>
@@ -516,7 +484,6 @@ export default function ArchivePage() {
               className="flex-1"
               imageClassName="h-[30vw] max-h-[430px]"
               sizes="(max-width: 1440px) 100vw, 1440px"
-              delay={0.06}
               onOpen={() => openLightbox(9)}
             />
           </div>
@@ -533,7 +500,6 @@ export default function ArchivePage() {
                 item={item}
                 imageClassName={i % 5 === 0 || i % 5 === 3 ? "aspect-[4/3]" : "aspect-[3/4]"}
                 className="break-inside-avoid mb-1"
-                delay={i * 0.04}
                 onOpen={() => lbIndex >= 0 ? openLightbox(lbIndex) : undefined}
               />
             );
@@ -546,12 +512,12 @@ export default function ArchivePage() {
         className="
           mx-5 sm:mx-8 md:mx-10 lg:mx-16 xl:mx-20
           mt-20 sm:mt-24 md:mt-32 lg:mt-40
-          border-t border-accent/20
+          border-t border-black/10
         "
       />
 
-      {/* ── Pull quote + CTA ─────────────────────────── */}
-      <motion.section
+      {/* ── Link to the collection ─────────────────────────── */}
+      <section
         className="
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           pt-12 sm:pt-14 md:pt-16
@@ -559,32 +525,8 @@ export default function ArchivePage() {
           max-w-[1440px] mx-auto
           flex flex-col md:flex-row md:items-end md:justify-between gap-12 md:gap-24
         "
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="max-w-[460px]">
-          <blockquote
-            className="
-              font-[family-name:var(--font-newsreader),Georgia,serif]
-              text-[clamp(0.95rem,2vw,1.25rem)]
-              leading-[1.7] text-black/80 italic
-            "
-          >
-            &ldquo;The tradition is unchanged. The materials are the same.
-            The intention to create something of lasting beauty and
-            significance has never wavered.&rdquo;
-          </blockquote>
-          <p className="text-[8px] tracking-[0.18em] uppercase text-black/52 mt-5 font-medium">
-            Copa + Glas
-          </p>
-        </div>
-
         <div className="md:text-right shrink-0">
-          <p className="text-[8px] tracking-[0.2em] uppercase text-accent/50 font-medium mb-3.5">
-            Related items
-          </p>
           <Link
             href="/collection"
             className="
@@ -594,10 +536,10 @@ export default function ArchivePage() {
               transition-all duration-200
             "
           >
-            View Collection →
+            View the collection
           </Link>
         </div>
-      </motion.section>
+      </section>
 
       <Footer />
 

@@ -22,8 +22,8 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL),
   title: {
-    default: "Copa + Glas — Mirrors and Lighting in Copper and Glass",
-    template: "%s — Copa + Glas",
+    default: "Copa + Glas | Mirrors and Lighting in Copper and Glass",
+    template: "%s | Copa + Glas",
   },
   description: "Mirrors and lighting in copper and hand-cut glass, made by hand in our East London workshop. A studio collection, editions of ten and bespoke commissions.",
   applicationName: SITE_NAME,

@@ -177,9 +177,7 @@
 
 .collectionName {
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   margin-bottom: 24px;
 }
@@ -205,7 +203,6 @@
 
 .sectionLabel {
   font-family: var(--font-newsreader), Georgia, serif;
-  font-style: italic;
   font-size: 1.2rem;
   color: #1a1a1a;
   margin-bottom: 14px;
@@ -213,9 +210,7 @@
 
 .activeColorName {
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--copper-accent);
   margin: 0 0 10px 0;
@@ -304,10 +299,8 @@
 .swatchLabel {
   margin-top: 11px;
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   line-height: 1.45;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
   color: var(--text-secondary);
   text-align: center;
   transition: color 0.3s ease;
@@ -327,9 +320,7 @@
 .toggleLabel {
   -webkit-tap-highlight-color: transparent;
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   cursor: pointer;
   touch-action: manipulation;
@@ -391,7 +382,7 @@
   justify-content: space-between;
   padding: 12px 0;
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: #1a1a1a;
   gap: 16px;
 }
@@ -406,7 +397,6 @@
 
 .colourNote {
   font-family: var(--font-newsreader), Georgia, serif;
-  font-style: italic;
   font-size: 0.8rem;
   line-height: 1.65;
   color: var(--text-secondary);
@@ -423,9 +413,7 @@
   border: none;
   cursor: pointer;
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   font-weight: 500;
   transition: background-color 0.2s ease;
 }
@@ -557,7 +545,6 @@
   }
 
   .swatchLabel {
-    font-size: 0.52rem;
-    letter-spacing: 0.07em;
+    font-size: 0.68rem;
   }
 }

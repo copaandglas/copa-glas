@@ -46,7 +46,7 @@ export default function Footer() {
         {/* Newsletter */}
         <div className="mb-10 md:mb-14 lg:mb-[4.5rem] pb-10 md:pb-14 lg:pb-[4.5rem] border-b border-white/[0.08]">
           <div className="max-w-full md:max-w-[400px]">
-            <p className="footer-heading mb-2">The Private List</p>
+            <p className="footer-heading mb-2">The private list</p>
             <p className="text-[12px] leading-[1.6] text-white/55 mb-4">
               First sight of new editions.{" "}
               <Link href="/private-list" className="text-white/75 underline underline-offset-[3px] decoration-white/25 hover:decoration-white/60 transition-colors duration-300">
@@ -87,7 +87,7 @@ export default function Footer() {
                 disabled={status === "sending"}
                 className="
                   py-3.5 px-6 bg-white text-dark border-none md:border md:border-white/20
-                  text-[10px] tracking-[0.15em] uppercase font-medium
+                  text-[13px]
                   cursor-pointer font-inherit transition-colors duration-200
                   shrink-0 w-full md:w-auto min-h-12
                   hover:bg-white/85 disabled:opacity-60 disabled:cursor-wait
@@ -106,7 +106,7 @@ export default function Footer() {
                 role={status === "error" ? "alert" : undefined}
                 className={`
                   mt-3 text-[11.5px] leading-[1.55]
-                  ${status === "error" ? "text-[#e09d9d]" : "text-white/55 italic"}
+                  ${status === "error" ? "text-[#e09d9d]" : "text-white/55"}
                 `}
               >
                 {status === "sent"
@@ -119,9 +119,9 @@ export default function Footer() {
 
         <p
           className="
-            text-center text-[9px] sm:text-[10px] md:text-[11px]
-            text-white/62 tracking-[0.12em] mb-9 md:mb-11 lg:mb-12
-            font-[family-name:var(--font-newsreader),Georgia,serif] italic
+            text-center text-[13px]
+            text-white/62 mb-9 md:mb-11 lg:mb-12
+            font-[family-name:var(--font-newsreader),Georgia,serif]
             max-w-3xl mx-auto leading-[1.6] px-2
           "
         >
@@ -156,7 +156,7 @@ export default function Footer() {
             <nav>
               <Link href="/configure" className="footer-link">
                 Make Your Own
-                <span className="text-white/40 normal-case tracking-normal text-[11px] ml-1.5">
+                <span className="text-white/55 ml-1.5">
                   (beta)
                 </span>
               </Link>
@@ -173,7 +173,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="footer-heading">Visit &amp; Contact</p>
+            <p className="footer-heading">Contact</p>
             <p className="text-white/75 text-[13px] md:text-sm leading-[1.8] mb-4">
               Copa + Glas Studio<br />
               East London<br />
@@ -190,7 +190,7 @@ export default function Footer() {
                 href="tel:+442080643753"
                 className="footer-link inline border-b border-white/20 pb-0.5 hover:border-white/50"
               >
-                Tel: +44 (0)20 8064 3753
+                +44 (0)20 8064 3753
               </a>
             </div>
 
@@ -211,7 +211,7 @@ export default function Footer() {
         max-w-[1400px] 3xl:max-w-[1680px] mx-auto
         flex flex-col items-start gap-4
         lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4
-        text-[10px] md:text-[11px] tracking-[0.08em] text-white/45
+        text-[12px] text-white/55
         pt-5 md:pt-6
         pb-[max(1.25rem,env(safe-area-inset-bottom))]
         md:pb-[max(1.5rem,env(safe-area-inset-bottom))]
@@ -227,12 +227,12 @@ export default function Footer() {
             href="https://www.acid.uk.com"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="ACID — Anti Copying in Design"
+            aria-label="ACID, Anti Copying in Design"
             className="opacity-40 hover:opacity-65 transition-opacity duration-300 shrink-0"
           >
             <Image
               src="/ACIDLOGO.png"
-              alt="ACID — Anti Copying in Design"
+              alt="ACID, Anti Copying in Design"
               width={96}
               height={36}
               style={{ display: "block" }}

@@ -8,7 +8,6 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import PencilFrame from "@/app/components/PencilFrame";
 import { getReferral } from "@/app/lib/referral";
-import { riseStyle } from "@/app/lib/motion";
 
 const luxuryEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -51,15 +50,15 @@ const TIMELINE_OPTIONS: { id: Timeline; label: string }[] = [
 ];
 
 const ENQUIRY_TYPES: { id: EnquiryType; label: string; hint: string }[] = [
-  { id: "general",    label: "General",    hint: "A question about the studio or a piece" },
-  { id: "commission", label: "Commission", hint: "A bespoke or made-to-order piece" },
+  { id: "general",    label: "General",    hint: "A question about the studio or a work" },
+  { id: "commission", label: "Commission", hint: "A bespoke or made-to-order work" },
   { id: "trade",      label: "Trade",      hint: "Architects, designers, specifiers" },
   { id: "pr",         label: "Press & PR", hint: "Editorial, features, press requests" },
 ];
 
 const MESSAGE_PLACEHOLDER: Record<EnquiryType, string> = {
   general:    "Tell us a little about what you have in mind.",
-  commission: "Tell us about the piece, the space, and anything you have in mind.",
+  commission: "Tell us about the work, the space, and anything you have in mind.",
   trade:      "Tell us about your practice and the project.",
   pr:         "Tell us about the publication, feature, or request.",
 };
@@ -68,11 +67,9 @@ type FieldKey = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FieldKey, string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const GRAIN_SVG = "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")";
-
 /* Field style constants */
-const LABEL    = "block text-[10px] tracking-[0.18em] uppercase font-medium mb-2.5 text-black/70";
-const OPTIONAL = "text-black/30 normal-case tracking-normal ml-2 text-[10px] italic";
+const LABEL    = "block text-[13px] mb-2.5 text-black/70";
+const OPTIONAL = "text-black/55 ml-2 text-[13px]";
 const INPUT    = "w-full py-3.5 px-4 bg-white border border-black/[0.16] text-[15px] leading-[1.4] font-[family-name:var(--font-newsreader),Georgia,serif] placeholder:text-black/30 focus:border-black focus:shadow-[0_0_0_1px_rgb(0_0_0)] transition-[border-color,box-shadow] duration-200 box-border outline-none";
 const INPUT_ERR = "border-[#8a1f1f]/60 focus:border-[#8a1f1f] focus:shadow-[0_0_0_1px_rgb(138_31_31)]";
 
@@ -102,7 +99,7 @@ export default function ContactPage() {
     if (!form.name.trim()) errs.name = "Please share your name.";
     if (!form.email.trim()) errs.email = "An email so we can reply.";
     else if (!EMAIL_RE.test(form.email.trim())) errs.email = "Please check the email address.";
-    if (!form.message.trim()) errs.message = "A short note — whatever's on your mind.";
+    if (!form.message.trim()) errs.message = "Please write a short note.";
     return errs;
   };
 
@@ -165,9 +162,8 @@ export default function ContactPage() {
 
           {/* Breadcrumb */}
           <nav
-            style={riseStyle(8, 1.1)}
             aria-label="Breadcrumb"
-            className="rise flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.18em] uppercase mb-12 md:mb-16 lg:mb-24"
+            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-12 md:mb-16 lg:mb-24"
           >
             <Link href="/" className="text-inherit no-underline opacity-50 hover:opacity-90 transition-opacity duration-500">Home</Link>
             <span className="opacity-25 mx-2">/</span>
@@ -178,15 +174,10 @@ export default function ContactPage() {
 
             {/* ===== LEFT ===== */}
             <div
-              style={riseStyle(16, 1.3, 0.08)}
-              className="rise lg:col-span-5 flex flex-col gap-10 md:gap-12"
+              className="lg:col-span-5 flex flex-col gap-10 md:gap-12"
             >
               {/* Heading */}
               <div>
-                <div className="flex items-center gap-4 mb-6">
-                  <span aria-hidden className="block h-px w-10 md:w-14 bg-black/25" />
-                  <p className="text-[10px] md:text-[11px] tracking-[0.32em] uppercase opacity-72">The Studio</p>
-                </div>
                 <h1
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -194,14 +185,14 @@ export default function ContactPage() {
                     leading-[1.02] -tracking-[0.012em] font-normal
                   "
                 >
-                  Get in <em className="italic">touch.</em>
+                  Get in touch
                 </h1>
               </div>
 
               {/* Email, telephone + Studio */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-8">
                 <div>
-                  <p className="text-[10px] tracking-[0.28em] uppercase opacity-62 mb-3">Email</p>
+                  <p className="text-[13px] opacity-62 mb-3">Email</p>
                   <a
                     href="mailto:studio@copaandglas.com"
                     className="
@@ -215,7 +206,7 @@ export default function ContactPage() {
                   </a>
                 </div>
                 <div>
-                  <p className="text-[10px] tracking-[0.28em] uppercase opacity-62 mb-3">Telephone</p>
+                  <p className="text-[13px] opacity-62 mb-3">Telephone</p>
                   <a
                     href="tel:+442080643753"
                     className="
@@ -225,11 +216,11 @@ export default function ContactPage() {
                       hover:border-black/70 transition-colors duration-500
                     "
                   >
-                    Tel: +44 (0)20 8064 3753
+                    +44 (0)20 8064 3753
                   </a>
                 </div>
                 <div>
-                  <p className="text-[10px] tracking-[0.28em] uppercase opacity-62 mb-3">Studio</p>
+                  <p className="text-[13px] opacity-62 mb-3">Studio</p>
                   <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[16px] md:text-[17px] opacity-80 leading-[1.6]">
                     East London<br />England
                   </p>
@@ -237,7 +228,7 @@ export default function ContactPage() {
               </div>
 
               {/* Response note */}
-              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[14px] md:text-[15px] opacity-72 leading-[1.7] italic max-w-[36ch]">
+              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[14px] md:text-[15px] opacity-72 leading-[1.7] max-w-[36ch]">
                 We reply to every enquiry personally, typically within two working days.
               </p>
 
@@ -252,20 +243,13 @@ export default function ContactPage() {
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-[0.15] mix-blend-overlay pointer-events-none"
-                  style={{ backgroundImage: GRAIN_SVG, backgroundSize: "240px 240px" }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none" />
               </div>
               </PencilFrame>
             </div>
 
             {/* ===== RIGHT — FORM ===== */}
             <div
-              style={riseStyle(20, 1.3, 0.18)}
-              className="rise lg:col-span-6 lg:col-start-7"
+              className="lg:col-span-6 lg:col-start-7"
             >
               <AnimatePresence mode="wait">
                 {submitState === "sent" ? (
@@ -275,7 +259,7 @@ export default function ContactPage() {
                     transition={{ duration: 0.9, ease: luxuryEase }}
                     className="pt-2"
                   >
-                    <p className="text-[10px] tracking-[0.28em] uppercase text-accent mb-5">Received</p>
+                    <p className="text-[13px] text-accent mb-5">Received</p>
                     <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[2rem] md:text-[2.5rem] leading-[1.1] -tracking-[0.005em] font-normal mb-6">
                       Thank you, {firstName}.
                     </h2>
@@ -285,7 +269,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={() => { setForm(initialState); setSubmitState("idle"); setFieldErrors({}); setSubmitError(null); }}
-                      className="text-[10px] tracking-[0.22em] uppercase bg-transparent border-none cursor-pointer border-b border-black/40 pb-0.5 text-black hover:border-black transition-colors duration-300"
+                      className="text-[13px] bg-transparent border-none cursor-pointer border-b border-black/40 pb-0.5 text-black hover:border-black transition-colors duration-300"
                     >
                       Send another
                     </button>
@@ -464,7 +448,7 @@ export default function ContactPage() {
                           </svg>
                         </span>
                         <span className="text-[13px] leading-[1.55] text-black/80 group-hover:text-black transition-colors">
-                          Keep me in mind for occasional studio news. Rare, considered.
+                          Send me occasional studio news.
                         </span>
                       </label>
                     </FormField>
@@ -496,23 +480,14 @@ export default function ContactPage() {
                         className="
                           inline-flex items-center justify-center gap-2.5
                           py-4 px-8 bg-dark text-white border-none
-                          text-[11px] tracking-[0.22em] uppercase
+                          text-[13px]
                           cursor-pointer disabled:opacity-65 disabled:cursor-wait
                           transition-colors duration-500 hover:bg-black
                           self-start
                         "
                       >
                         {submitState === "sending" ? "Sending…" : "Send to the studio"}
-                        {submitState !== "sending" && (
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        )}
                       </button>
-                      <p className="text-[11px] leading-[1.5] text-black/62 italic">
-                        Two working days, typically.
-                      </p>
                     </div>
                   </motion.form>
                 )}

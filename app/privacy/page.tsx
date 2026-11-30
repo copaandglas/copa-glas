@@ -15,7 +15,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     num: "01",
     title: "Who We Are",
     paragraphs: [
-      "Copa + Glas Studio is a maker of handcrafted glass mirrors and lighting, based in East London, England. We operate under the trading name Copa + Glas and are the data controller responsible for your personal information.",
+      "Copa + Glas Studio is a maker of handmade glass mirrors and lighting, based in East London, England. We operate under the trading name Copa + Glas and are the data controller responsible for your personal information.",
       "You can contact us at any time regarding this policy or your personal data by writing to us at studio@copaandglas.com.",
     ],
   },
@@ -57,7 +57,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     ],
     items: [
       "Contract: to fulfil orders and manage the commission process",
-      "Consent: to send our newsletter — you may withdraw this at any time",
+      "Consent: to send our newsletter. You may withdraw this at any time",
       "Legitimate interests: to respond to enquiries, manage trade relationships, and improve our services",
       "Legal obligation: to maintain records required by law, including for accounting and tax purposes",
     ],
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
         <div className="max-w-[1400px] 3xl:max-w-[1680px] mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.18em] uppercase mb-14 md:mb-20"
+            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-14 md:mb-20"
           >
             <Link
               href="/"
@@ -196,9 +196,6 @@ export default function PrivacyPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
             <header className="lg:col-span-5 lg:sticky lg:top-28">
-              <p className="text-[9px] tracking-[0.28em] uppercase text-black/62 font-medium mb-7">
-                Information
-              </p>
 
               <h1
                 className="
@@ -211,7 +208,6 @@ export default function PrivacyPage() {
                 Privacy Policy
               </h1>
 
-              <div className="w-10 h-px bg-black/15 mb-8" />
 
               <p className={`max-w-[32rem] ${BODY}`}>
                 We take the privacy of our clients and visitors seriously. This
@@ -240,7 +236,7 @@ export default function PrivacyPage() {
                       className="
                         font-[family-name:var(--font-newsreader),Georgia,serif]
                         text-[clamp(1.35rem,2vw,1.6rem)]
-                        text-accent/70 italic font-normal mb-4
+                        text-black/50 font-normal mb-4
                       "
                     >
                       {section.num}

@@ -28,7 +28,7 @@ export function pageMetadata({
       type: "website",
       siteName: SITE_NAME,
       locale: "en_GB",
-      title: `${shareTitle} — ${SITE_NAME}`,
+      title: `${shareTitle} | ${SITE_NAME}`,
       description,
       url: path,
       images: [image],

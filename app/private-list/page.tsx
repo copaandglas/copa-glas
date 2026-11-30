@@ -7,7 +7,6 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import { getReferral } from "@/app/lib/referral";
-import { riseStyle } from "@/app/lib/motion";
 
 const luxuryEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -20,8 +19,8 @@ const INTERESTS: { id: Interest; label: string }[] = [
 ];
 
 const BENEFITS = [
-  { n: "01", title: "First sight", body: "Every new edition, before it is announced publicly. Each is limited to ten." },
-  { n: "02", title: "Notes from the studio", body: "Occasional letters on new work and commissions, sent only when there is something to show." },
+  { title: "First sight", body: "Every new edition, before it is announced publicly. Each is limited to ten." },
+  { title: "Notes from the studio", body: "Occasional letters on new work and commissions." },
 ];
 
 interface FormState {
@@ -38,8 +37,8 @@ type FieldErrors = Partial<Record<"name" | "email", string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SERIF = "font-[family-name:var(--font-newsreader),Georgia,serif]";
-const LABEL = "block text-[10px] tracking-[0.18em] uppercase font-medium mb-2.5 text-black/70";
-const OPTIONAL = "text-black/30 normal-case tracking-normal ml-2 text-[10px] italic";
+const LABEL = "block text-[13px] mb-2.5 text-black/70";
+const OPTIONAL = "text-black/55 ml-2 text-[13px]";
 const INPUT = `w-full py-3.5 px-4 bg-white border border-black/[0.16] text-[15px] leading-[1.4] ${SERIF} placeholder:text-black/30 focus:border-black focus:shadow-[0_0_0_1px_rgb(0_0_0)] transition-[border-color,box-shadow] duration-200 box-border outline-none`;
 const INPUT_ERR = "border-[#8a1f1f]/60 focus:border-[#8a1f1f] focus:shadow-[0_0_0_1px_rgb(138_31_31)]";
 
@@ -141,9 +140,8 @@ export default function PrivateListPage() {
       >
         <div className="max-w-[1400px] 3xl:max-w-[1680px] mx-auto">
           <nav
-            style={riseStyle(8, 1.1)}
             aria-label="Breadcrumb"
-            className="rise flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.18em] uppercase mb-12 md:mb-16 lg:mb-24"
+            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-12 md:mb-16 lg:mb-24"
           >
             <Link href="/" className="text-inherit no-underline opacity-50 hover:opacity-90 transition-opacity duration-500">
               Home
@@ -155,14 +153,9 @@ export default function PrivateListPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 md:gap-16 lg:gap-x-20 lg:gap-y-12 items-start">
             {/* Left: the introduction */}
             <div
-              style={riseStyle(16, 1.3, 0.08)}
-              className="rise lg:col-span-5 lg:row-start-1"
+              className="lg:col-span-5 lg:row-start-1"
             >
               <div>
-                <div className="flex items-center gap-4 mb-6">
-                  <span aria-hidden className="block h-px w-10 md:w-14 bg-black/25" />
-                  <p className="text-[10px] md:text-[11px] tracking-[0.32em] uppercase opacity-72">Private list</p>
-                </div>
                 <h1
                   className={`
                     ${SERIF}
@@ -171,8 +164,7 @@ export default function PrivateListPage() {
                     mb-8 md:mb-10
                   `}
                 >
-                  First sight of<br />
-                  <em className="italic">new work.</em>
+                  First sight of new work
                 </h1>
                 <p className={`${SERIF} text-[15px] md:text-base lg:text-[17px] leading-[1.75] opacity-[0.88] max-w-[40ch] text-pretty`}>
                   Members hear of new editions before they are announced anywhere else.
@@ -184,8 +176,7 @@ export default function PrivateListPage() {
             {/* Right: the form */}
             <div
               ref={formColumnRef}
-              style={riseStyle(20, 1.3, 0.18)}
-              className="rise scroll-mt-28 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28"
+              className="scroll-mt-28 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-28"
             >
               <AnimatePresence mode="wait">
                 {state === "sent" ? (
@@ -198,7 +189,7 @@ export default function PrivateListPage() {
                     className="pt-2"
                     role="status"
                   >
-                    <p className="text-[10px] tracking-[0.28em] uppercase text-accent mb-5">Welcome</p>
+                    <p className="text-[13px] text-accent mb-5">Welcome</p>
                     <h2 className={`${SERIF} text-[2rem] md:text-[2.5rem] leading-[1.1] -tracking-[0.005em] font-normal mb-6`}>
                       Thank you{firstName ? `, ${firstName}` : ""}.
                     </h2>
@@ -208,7 +199,7 @@ export default function PrivateListPage() {
                     </p>
                     <Link
                       href="/limited-editions"
-                      className="text-[10px] tracking-[0.22em] uppercase text-black no-underline border-b border-black/40 pb-0.5 hover:border-black transition-colors duration-300"
+                      className="text-[13px] text-black no-underline border-b border-black/40 pb-0.5 hover:border-black transition-colors duration-300"
                     >
                       The current editions
                     </Link>
@@ -335,19 +326,13 @@ export default function PrivateListPage() {
                         className="
                           inline-flex items-center justify-center gap-2.5
                           py-4 px-8 bg-dark text-white border-none
-                          text-[11px] tracking-[0.22em] uppercase
+                          text-[13px]
                           cursor-pointer disabled:opacity-65 disabled:cursor-wait
                           transition-colors duration-500 hover:bg-black
                           self-start
                         "
                       >
                         {state === "sending" ? "Joining…" : "Join the private list"}
-                        {state !== "sending" && (
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        )}
                       </button>
                       <p className="text-[11.5px] leading-[1.6] text-black/60 max-w-[52ch]">
                         We write only about new work and the studio. You may leave the list at any
@@ -365,13 +350,11 @@ export default function PrivateListPage() {
 
             {/* What membership means */}
             <div
-              style={riseStyle(16, 1.3, 0.24)}
-              className="rise lg:col-span-5 lg:row-start-2 flex flex-col gap-10 md:gap-12"
+              className="lg:col-span-5 lg:row-start-2 flex flex-col gap-10 md:gap-12"
             >
-              <ol className="list-none m-0 p-0 border-t border-black/10">
+              <ul className="list-none m-0 p-0 border-t border-black/10">
                 {BENEFITS.map((b) => (
-                  <li key={b.n} className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-6 md:py-7 border-b border-black/10">
-                    <span className="text-[10px] tracking-[0.2em] text-accent/80 pt-[5px]">{b.n}</span>
+                  <li key={b.title} className="py-6 md:py-7 border-b border-black/10">
                     <div>
                       <p className={`${SERIF} text-[17px] md:text-lg leading-[1.3] mb-1.5`}>{b.title}</p>
                       <p className={`${SERIF} text-[14.5px] md:text-[15px] leading-[1.7] text-black/70 max-w-[42ch]`}>
@@ -380,7 +363,7 @@ export default function PrivateListPage() {
                     </div>
                   </li>
                 ))}
-              </ol>
+              </ul>
 
               <figure className="m-0">
                 <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f6f5f2]">
@@ -392,7 +375,7 @@ export default function PrivateListPage() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="mt-4 text-[9px] tracking-[0.22em] uppercase text-black/60 font-medium">
+                <figcaption className="mt-4 text-[13px] text-black/60">
                   The Prairie Mirror · Edition 1 of 10
                 </figcaption>
               </figure>

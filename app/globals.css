@@ -114,6 +114,11 @@ p, a, h1, h2, h3, h4, h5, h6, li {
   word-wrap: break-word;
 }
 
+/* ---- Headings break evenly ---- */
+h1, h2 {
+  text-wrap: balance;
+}
+
 /* ---- Scrollbar ---- */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -129,29 +134,6 @@ p, a, h1, h2, h3, h4, h5, h6, li {
 }
 .page-fade {
   animation: page-fade 0.22s ease-out;
-}
-
-/* ---- Entrance of headings and introductions ----
-   Timed per element by riseStyle() in app/lib/motion.ts. Like the page fade,
-   it starts a hair above zero so the content counts as painted from the
-   first frame. Once finished, the element returns to its own styles. */
-@keyframes rise {
-  from { opacity: 0.01; transform: translate3d(0, var(--rise-y, 12px), 0); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes rise-line {
-  from { opacity: 0.01; transform: scaleX(0); }
-  to   { opacity: 1; transform: scaleX(1); }
-}
-.rise {
-  animation: rise var(--rise-d, 0.7s) cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) backwards;
-}
-.rise-line {
-  transform-origin: left center;
-  animation: rise-line var(--rise-d, 1s) cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay, 0s) backwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .rise { --rise-y: 0px !important; }
 }
 
 /* ---- Image shimmer while loading ---- */
@@ -182,7 +164,7 @@ p, a, h1, h2, h3, h4, h5, h6, li {
   color: rgba(255,255,255,0.97);
 }
 .footer-heading {
-  @apply text-[10px] md:text-[11px] tracking-[0.15em] uppercase text-white/55 mb-4 md:mb-5 font-medium;
+  @apply text-[13px] md:text-sm text-white/55 mb-3 md:mb-4;
 }
 .social-icon {
   @apply text-white/62 transition-colors duration-200;

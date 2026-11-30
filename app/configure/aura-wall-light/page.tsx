@@ -14,7 +14,6 @@ import {
   auraEnquiryProduct,
   defaultAuraConfiguration,
 } from "@/app/lib/aura-wall-light-colors";
-import { riseStyle } from "@/app/lib/motion";
 
 export default function AuraWallLightConfigurePage() {
   const [config, setConfig] = useState<AuraConfiguration>(defaultAuraConfiguration);
@@ -41,11 +40,9 @@ export default function AuraWallLightConfigurePage() {
       <Header variant="dark" />
 
       <nav
-        style={riseStyle(8, 0.5)}
         aria-label="Breadcrumb"
-        className="rise
-          hidden md:flex flex-wrap items-center gap-y-1.5
-          text-[10px] md:text-[11px] tracking-[0.12em] uppercase
+        className="hidden md:flex flex-wrap items-center gap-y-1.5
+          text-[13px]
           pt-28 md:pt-32 px-[max(2.25rem,env(safe-area-inset-left))]
           lg:px-[max(3.5rem,env(safe-area-inset-left))]
           max-w-[1400px] 3xl:max-w-[1680px] mx-auto w-full
@@ -80,7 +77,7 @@ export default function AuraWallLightConfigurePage() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] leading-[1.7] opacity-85 max-w-xl">
-            When the glass feels right, send a note to the studio. Anthony will
+            When you have chosen, send a note to the studio. Anthony will
             reply personally, to hear about the room and the light you have in
             mind. If you are thinking of a particular colour, tell us and we will
             look into it.
@@ -91,7 +88,7 @@ export default function AuraWallLightConfigurePage() {
             aria-haspopup="dialog"
             className="
               shrink-0 py-[1.125rem] px-10 bg-black text-white border-none cursor-pointer
-              text-[11px] tracking-[0.18em] uppercase font-medium
+              text-[13px]
             "
             whileHover={{ backgroundColor: "#1a1a1a" }}
             whileTap={{ scale: 0.995 }}
@@ -108,7 +105,7 @@ export default function AuraWallLightConfigurePage() {
           bg-white/95 backdrop-blur-sm border-t border-black/[0.08]
         "
       >
-        <p className="text-[10px] tracking-[0.1em] uppercase text-black/45 mb-2 text-center truncate">
+        <p className="text-[13px] text-black/60 mb-2 text-center truncate">
           {config.colorName}
         </p>
         <button
@@ -116,7 +113,7 @@ export default function AuraWallLightConfigurePage() {
           onClick={() => openEnquiry(config)}
           className="
             w-full py-4 bg-black text-white border-none cursor-pointer
-            text-[11px] tracking-[0.18em] uppercase font-medium
+            text-[13px]
           "
         >
           Enquire about this light

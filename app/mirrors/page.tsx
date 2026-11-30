@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
-import { riseStyle } from "@/app/lib/motion";
 
 interface Mirror {
   slug: string;
@@ -51,7 +50,7 @@ const mirrors: Mirror[] = [
     image: "/mondrian-mirror.png",
     hoverImage: "/mondrian-mirror-close.png",
     tagline:
-      "A composition of rectilinear panes, held in a grid of hand-formed copper.",
+      "Rectilinear panes held in a grid of hand-formed copper.",
     leadTime: "Made to order",
   },
   {
@@ -63,7 +62,7 @@ const mirrors: Mirror[] = [
     image: "/fibonacci-mirror-mantel.png",
     hoverImage: "/fibonacci-mirror-close.png",
     tagline:
-      "A spiralling study in proportion, drawn from nature's own geometry.",
+      "Panes set out in the proportions of the Fibonacci sequence.",
     leadTime: "Made to order",
   },
 ];
@@ -86,9 +85,8 @@ export default function MirrorsPage() {
         "
       >
         <nav
-          style={riseStyle(8, 0.5)}
           aria-label="Breadcrumb"
-          className="rise flex flex-wrap items-center gap-y-1.5 text-[10px] md:text-[11px] tracking-[0.12em] uppercase mb-6 md:mb-8"
+          className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-6 md:mb-8"
         >
           <Link
             href="/"
@@ -107,37 +105,25 @@ export default function MirrorsPage() {
           <span className="opacity-90">Mirrors</span>
         </nav>
 
-        <p
-          style={riseStyle(12, 0.6, 0.05)}
-          className="rise text-[10px] md:text-[11px] tracking-[0.15em] uppercase mb-3 md:mb-4"
-        >
-          Collection, Mirrors
-        </p>
 
         <h1
-          style={riseStyle(16, 0.7, 0.1)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[2rem] md:text-[2.75rem] lg:text-[3.25rem] 3xl:text-[3.75rem]
             font-normal leading-[1.08] -tracking-[0.005em]
             max-w-3xl mb-5 md:mb-7 lg:mb-8
           "
         >
-          Refraction, framed in copper.
+          Copper and glass mirrors
         </h1>
 
         <p
-          style={riseStyle(16, 0.7, 0.18)}
-          className="rise
-            font-[family-name:var(--font-newsreader),Georgia,serif]
+          className="font-[family-name:var(--font-newsreader),Georgia,serif]
             text-[15px] md:text-base lg:text-lg 3xl:text-[19px]
             leading-[1.75] max-w-xl
           "
         >
-          A studio-led collection of mirrors in hand-cut silvered glass and
-          solid, hand-formed copper. Each piece is made to order in our East
-          London workshop, an object designed not only to reflect a space, but
-          to articulate the light within it.
+          Mirrors in hand-cut silvered glass and solid, hand-formed copper, each
+          made to order in our East London workshop.
         </p>
       </div>
 
@@ -160,9 +146,8 @@ export default function MirrorsPage() {
           "
         >
           {mirrors.map((mirror, i) => (
-            <div className="rise"
+            <div className=""
               key={mirror.slug}
-              style={riseStyle(24, 0.55, Math.min(i * 0.05, 0.3))}
             >
               <Link
                 href={`/product/${mirror.slug}`}
@@ -214,20 +199,6 @@ export default function MirrorsPage() {
                     "
                   />
 
-                  {mirror.edition && (
-                    <div
-                      className="
-                        absolute top-3 left-3 md:top-4 md:left-4
-                        text-[10px] tracking-[0.15em] uppercase
-                        text-white/95 px-2.5 py-1
-                        bg-white/[0.14] backdrop-blur-xl
-                        border border-white/25
-                      "
-                    >
-                      {mirror.edition}
-                    </div>
-                  )}
-
                   {/* Desktop hover overlay - tagline + cue */}
                   <div
                     className="
@@ -245,35 +216,12 @@ export default function MirrorsPage() {
                       className="
                         font-[family-name:var(--font-newsreader),Georgia,serif]
                         text-[13px] md:text-[14px] leading-[1.45]
-                        italic text-white/95 max-w-[24ch]
+                        text-white/95 max-w-[24ch]
                         [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]
                       "
                     >
                       {mirror.tagline}
                     </p>
-                    <span
-                      className="
-                        shrink-0 w-9 h-9 md:w-10 md:h-10
-                        flex items-center justify-center
-                        bg-white/[0.14] backdrop-blur-xl
-                        border border-white/25 text-white
-                      "
-                      aria-hidden
-                    >
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </span>
                   </div>
                 </div>
 
@@ -295,7 +243,7 @@ export default function MirrorsPage() {
                     className="
                       sm:hidden
                       font-[family-name:var(--font-newsreader),Georgia,serif]
-                      text-[15px] leading-[1.6] italic
+                      text-[15px] leading-[1.6]
                       opacity-[0.85] mb-3.5
                       max-w-[36ch]
                     "
@@ -310,7 +258,7 @@ export default function MirrorsPage() {
                       pt-3 sm:pt-0 border-t sm:border-t-0 border-black/[0.08]
                     "
                   >
-                    <span className="tracking-[0.08em] uppercase opacity-75">
+                    <span className="opacity-75">
                       {mirror.dimension}
                     </span>
                     <span
@@ -327,23 +275,10 @@ export default function MirrorsPage() {
                   <div
                     className="
                       sm:hidden mt-3.5 flex items-center gap-2
-                      text-[11px] tracking-[0.15em] uppercase opacity-85
+                      text-[13px] opacity-85
                     "
                   >
-                    <span>View Piece</span>
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
+                    <span>View the work</span>
                   </div>
                 </div>
               </Link>
@@ -355,7 +290,7 @@ export default function MirrorsPage() {
       {/* ---- Commission prompt ---- */}
       <section
         className="
-          bg-faint border-t border-black/[0.06]
+          border-t border-black/[0.06]
           py-16 md:py-20 lg:py-24
         "
       >
@@ -370,9 +305,6 @@ export default function MirrorsPage() {
           "
         >
           <div className="max-w-xl">
-            <p className="text-[10px] md:text-[11px] tracking-[0.15em] uppercase opacity-75 mb-3">
-              Bespoke
-            </p>
             <h2
               className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -380,7 +312,7 @@ export default function MirrorsPage() {
                 font-normal leading-[1.12] -tracking-[0.005em] mb-5 md:mb-6
               "
             >
-              Mirrors, by commission.
+              Mirrors by commission
             </h2>
             <p
               className="
@@ -389,9 +321,9 @@ export default function MirrorsPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Every mirror can be scaled, finished, or reconfigured to suit a
-              specific interior or architectural brief. We welcome conversations
-              with collectors, interior designers, and architects.
+              Any mirror can be made in another size or finish for a
+              particular room or project. We welcome enquiries from collectors,
+              interior designers and architects.
             </p>
           </div>
 
@@ -399,7 +331,7 @@ export default function MirrorsPage() {
             href="/bespoke"
             className="
               inline-flex items-center gap-2
-              text-[10px] md:text-[11px] tracking-[0.18em] uppercase
+              text-[13px]
               text-inherit no-underline
               py-4 px-6 md:py-[1.125rem] md:px-8
               bg-black text-white
@@ -409,20 +341,7 @@ export default function MirrorsPage() {
             "
             style={{ color: "#fff" }}
           >
-            <span>Enquire About a Commission</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
+            <span>Enquire about a commission</span>
           </Link>
         </div>
       </section>

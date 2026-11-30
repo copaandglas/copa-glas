@@ -85,16 +85,16 @@ const luxuryEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const fieldEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const LABEL_CLASS =
-  "block text-[10px] tracking-[0.18em] uppercase font-medium mb-2.5 text-black/70";
-const LABEL_OPTIONAL_CLASS = "text-black/30 normal-case tracking-normal ml-2 text-[10px] italic";
+  "block text-[13px] mb-2.5 text-black/70";
+const LABEL_OPTIONAL_CLASS = "text-black/55 ml-2 text-[13px]";
 const INPUT_CLASS =
   "w-full py-3.5 px-4 bg-white border border-black/[0.16] text-[15px] leading-[1.4] font-[family-name:var(--font-newsreader),Georgia,serif] placeholder:text-black/30 focus:border-black focus:shadow-[0_0_0_1px_rgb(0_0_0)] transition-[border-color,box-shadow] duration-200 box-border";
-const HELP_CLASS = "text-[11px] leading-[1.5] text-black/45 mt-2";
+const HELP_CLASS = "text-[12px] leading-[1.5] text-black/60 mt-2";
 const ERROR_INPUT_CLASS = "border-[#8a1f1f]/60 focus:border-[#8a1f1f] focus:shadow-[0_0_0_1px_rgb(138_31_31)]";
 
 /** Italic Playfair overhangs its box; padding prevents flex/overflow clipping the last glyph. */
 const PRODUCT_NAME_CLASS =
-  "font-[family-name:var(--font-newsreader),Georgia,serif] italic pr-[0.2em] overflow-visible";
+  "font-[family-name:var(--font-newsreader),Georgia,serif] pr-[0.2em] overflow-visible";
 
 type FieldKey = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FieldKey, string>>;
@@ -260,7 +260,7 @@ export default function EnquiryDrawer({
       errs.email = "Please check the email address.";
     }
     if (!isConfigurator && !form.message.trim()) {
-      errs.message = "A short note — whatever's on your mind.";
+      errs.message = "Please write a short note.";
     }
     return errs;
   };
@@ -383,7 +383,7 @@ export default function EnquiryDrawer({
               "
             >
               <div className="min-w-0">
-                <p className="text-[10px] tracking-[0.22em] uppercase text-black/45 mb-2">
+                <p className="text-[13px] text-black/60 mb-2">
                   {eyebrow}
                 </p>
                 {product ? (
@@ -398,7 +398,7 @@ export default function EnquiryDrawer({
                           {product.name}
                         </h2>
                         {product.finish && (
-                          <p className="text-[10px] tracking-[0.12em] uppercase text-black/50 mt-1 truncate">
+                          <p className="text-[13px] text-black/60 mt-1 truncate">
                             {product.finish}
                           </p>
                         )}
@@ -428,7 +428,7 @@ export default function EnquiryDrawer({
                 ) : (
                   <h2
                     id="enquiry-drawer-title"
-                    className="font-[family-name:var(--font-newsreader),Georgia,serif] italic text-[1.25rem] md:text-[1.375rem] leading-[1.2]"
+                    className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.25rem] md:text-[1.375rem] leading-[1.2]"
                   >
                     A note to the studio
                   </h2>
@@ -471,7 +471,7 @@ export default function EnquiryDrawer({
                     transition={{ duration: 0.6, ease: luxuryEase }}
                     className="pt-16 md:pt-20 lg:pt-24"
                   >
-                    <p className="text-[10px] tracking-[0.2em] uppercase text-black/45 mb-4">
+                    <p className="text-[13px] text-black/60 mb-4">
                       Received
                     </p>
                     <h3 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.75rem] md:text-[2rem] leading-[1.15] -tracking-[0.005em] mb-6">
@@ -486,7 +486,7 @@ export default function EnquiryDrawer({
                       onClick={onClose}
                       className="
                         inline-flex items-center gap-2
-                        text-[10px] tracking-[0.18em] uppercase font-medium
+                        text-[13px]
                         bg-transparent border-none text-black
                         cursor-pointer p-0
                         border-b border-black/80 pb-1
@@ -606,7 +606,7 @@ export default function EnquiryDrawer({
                                       {product.name}
                                     </span>
                                     {product.finish && (
-                                      <span className="block text-[10px] tracking-[0.1em] uppercase text-black/50 mt-1">
+                                      <span className="block text-[13px] text-black/60 mt-1">
                                         {product.finish}
                                       </span>
                                     )}
@@ -738,8 +738,8 @@ export default function EnquiryDrawer({
                         <label htmlFor="enq-custom-colour" className={LABEL_CLASS}>
                           Describe your centre pane
                         </label>
-                        <p className="text-[12px] leading-[1.7] text-black/55 mb-3 font-[family-name:var(--font-newsreader),Georgia,serif] italic">
-                          Tell us about the colour, texture, or quality of light you have in mind — we work with a much wider range of art glass than shown.
+                        <p className="text-[12px] leading-[1.7] text-black/55 mb-3 font-[family-name:var(--font-newsreader),Georgia,serif]">
+                          Tell us about the colour, texture, or quality of light you have in mind. We work with a much wider range of art glass than shown.
                         </p>
                         <textarea
                           id="enq-custom-colour"
@@ -747,7 +747,7 @@ export default function EnquiryDrawer({
                           rows={4}
                           value={form.customColourNote}
                           onChange={(e) => update("customColourNote", e.target.value)}
-                          placeholder="e.g. a warm amber, deep cobalt, something opalescent — any reference points help."
+                          placeholder="e.g. a warm amber, deep cobalt, something opalescent."
                           className={`${INPUT_CLASS} resize-y min-h-[5rem] leading-[1.6]`}
                         />
                       </Field>
@@ -757,7 +757,7 @@ export default function EnquiryDrawer({
                       <label htmlFor="enq-message" className={LABEL_CLASS}>
                         {isConfigurator ? "Anything else" : "Message"}
                         {isConfigurator && (
-                          <span className="text-black/35 normal-case tracking-normal ml-2 text-[10px] italic font-normal">optional</span>
+                          <span className="text-black/55 ml-2 text-[13px] font-normal">optional</span>
                         )}
                       </label>
                       <textarea
@@ -860,18 +860,12 @@ export default function EnquiryDrawer({
                         className="
                           inline-flex items-center justify-center gap-2.5
                           py-4 px-7 bg-black text-white border-none
-                          text-[11px] tracking-[0.18em] uppercase font-medium
+                          text-[13px]
                           cursor-pointer disabled:opacity-65 disabled:cursor-wait
                           transition-colors duration-200
                         "
                       >
                         {submitState === "sending" ? "Sending…" : "Send to the studio"}
-                        {submitState !== "sending" && (
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        )}
                       </motion.button>
                       <p className={HELP_CLASS + " sm:mt-0"}>
                         Typical reply within two working days.
@@ -891,7 +885,7 @@ export default function EnquiryDrawer({
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
     <h3 className="
-      text-[10px] tracking-[0.22em] uppercase text-black/40
+      text-[13px] text-black/60
       mt-2 mb-5
       pb-2.5 border-b border-black/[0.06]
     ">
