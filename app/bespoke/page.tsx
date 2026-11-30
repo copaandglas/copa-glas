@@ -411,7 +411,7 @@ export default function BespokePage() {
       </section>
 
       {/* ── Private commission ──────────────────────────────── */}
-      <section className="border-t border-black/[0.06]">
+      <section className="bg-[#ede9e2]">
         <div
           className="
             max-w-[1440px] mx-auto
@@ -815,7 +815,7 @@ export default function BespokePage() {
                     type="submit"
                     disabled={submitState === "sending"}
                     className="
-                      group inline-flex items-center justify-between gap-6
+                      group inline-flex items-center justify-center
                       py-4 px-9 md:py-[1.125rem] md:px-12
                       min-w-[18rem]
                       text-[13px]

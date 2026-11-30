@@ -244,7 +244,7 @@ export default function LightingPage() {
       {/* ---- Commission prompt ---- */}
       <section
         className="
-          border-t border-black/[0.06]
+          bg-faint border-t border-black/[0.06]
           py-16 md:py-20 lg:py-24
         "
       >

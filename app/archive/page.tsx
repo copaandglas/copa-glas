@@ -359,7 +359,7 @@ export default function ArchivePage() {
   }, [lightboxIndex]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#ede9e2]">
       <Header variant="dark" />
 
       {/* ── Header ──────────────────────────────────── */}

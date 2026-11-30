@@ -406,7 +406,9 @@ export default function ProductView({ product }: { product: ProductData }) {
 
             {/* Price & CTA */}
             <div className="
-              border-t border-black/[0.08] pt-7 md:pt-8
+              bg-faint p-7 md:p-8 lg:p-9 3xl:p-10
+              -mx-5 md:mx-0 border-none md:border md:border-black/[0.06]
+              border-b border-b-black/[0.06]
             ">
               <div className="mb-6 lg:mb-7 3xl:mb-8">
                 <p className="

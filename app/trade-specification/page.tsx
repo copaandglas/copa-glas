@@ -331,7 +331,7 @@ export default function TradeSpecificationPage() {
       </section>
 
       {/* ── What the Programme Includes ──────────────────────────────── */}
-      <section className="border-t border-black/[0.06]">
+      <section className="bg-[#ede9e2]">
         <div
           className="
             max-w-[1400px] 3xl:max-w-[1680px] mx-auto
@@ -647,7 +647,7 @@ export default function TradeSpecificationPage() {
       <section
         id="register"
         className="
-          border-t border-black/[0.06]
+          bg-[#ede9e2]
           py-20 md:py-28 lg:py-36
           px-[max(1.25rem,env(safe-area-inset-left))]
           md:px-[max(2.25rem,env(safe-area-inset-left))]
@@ -707,7 +707,7 @@ export default function TradeSpecificationPage() {
 
             {/* Right: form */}
             <div
-              className="lg:col-span-6 lg:col-start-7 bg-white"
+              className="lg:col-span-6 lg:col-start-7 bg-white p-8 md:p-10 lg:p-12"
             >
               <AnimatePresence mode="wait">
                 {submitState === "sent" ? (
@@ -942,7 +942,7 @@ export default function TradeSpecificationPage() {
                         type="submit"
                         disabled={submitState === "sending"}
                         className="
-                          group inline-flex items-center justify-between gap-6
+                          group inline-flex items-center justify-center
                           py-4 px-9 md:py-[1.125rem] md:px-11
                           text-[13px]
                           text-white no-underline bg-dark border-none cursor-pointer
