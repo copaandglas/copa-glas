@@ -99,6 +99,39 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 lg:gap-24">
 
+          {/* Bradley */}
+          <div
+          >
+            <h2
+              className="
+                font-[family-name:var(--font-newsreader),Georgia,serif]
+                text-[clamp(1.5rem,2.5vw,2rem)]
+                leading-[1.15] font-normal mb-1
+              "
+            >
+              Bradley McWhinney
+            </h2>
+            <p className="text-[13px] text-black/60 mb-6">
+              Creative Director
+            </p>
+            <div
+              className="
+                space-y-4
+                font-[family-name:var(--font-newsreader),Georgia,serif]
+                text-[15px] md:text-base leading-[1.85] text-black/78
+              "
+            >
+              <p>
+                Bradley&apos;s background is in design. He leads the creative side
+                of the studio: new ideas, the approach to commissions, and how
+                Copa + Glas presents its work.
+              </p>
+              <p>
+                He also oversees the day-to-day running of the business.
+              </p>
+            </div>
+          </div>
+
           {/* Anthony */}
           <div
           >
@@ -135,39 +168,6 @@ export default function AboutPage() {
               <p>
                 He specialises in reviving techniques that have been overlooked
                 or forgotten.
-              </p>
-            </div>
-          </div>
-
-          {/* Bradley */}
-          <div
-          >
-            <h2
-              className="
-                font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[clamp(1.5rem,2.5vw,2rem)]
-                leading-[1.15] font-normal mb-1
-              "
-            >
-              Bradley McWhinney
-            </h2>
-            <p className="text-[13px] text-black/60 mb-6">
-              Creative Director
-            </p>
-            <div
-              className="
-                space-y-4
-                font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[15px] md:text-base leading-[1.85] text-black/78
-              "
-            >
-              <p>
-                Bradley&apos;s background is in design. He leads the creative side
-                of the studio: new ideas, the approach to commissions, and how
-                Copa + Glas presents its work.
-              </p>
-              <p>
-                He also oversees the day-to-day running of the business.
               </p>
             </div>
           </div>

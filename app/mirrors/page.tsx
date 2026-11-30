@@ -278,7 +278,7 @@ export default function MirrorsPage() {
                       text-[13px] opacity-85
                     "
                   >
-                    <span>View the work</span>
+                    <span className="pb-1 border-b border-black/25">View the work</span>
                   </div>
                 </div>
               </Link>

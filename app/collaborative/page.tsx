@@ -123,13 +123,13 @@ export default function CollaborativePage() {
             <Link
               href="/product/three-geishas"
               className="
-                group mt-4 inline-flex items-center gap-2
-                text-[13px]
-                text-black/60 no-underline
-                transition-colors duration-400 hover:text-black/90
+                mt-5 inline-block pb-1
+                text-[13px] text-black no-underline
+                border-b border-black/25 hover:border-black/80
+                transition-colors duration-300
               "
             >
-              <span>View the work</span>
+              View the work
             </Link>
           </div>
         </div>

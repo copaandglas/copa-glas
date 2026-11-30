@@ -191,12 +191,12 @@ export default function HomeContent() {
                 <div className="relative w-full aspect-[3/4] overflow-hidden bg-stone-50">
                   <AutoplayVideo
                     src="/Annealing.MP4"
-                    aria-label="Annealing process in the C+G Workshop"
+                    aria-label="Annealing a copper section in the Copa + Glas workshop"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 </div>
                 <p className="mt-3 text-[13px] text-black/60">
-                  Annealing in the workshop
+                  Annealing a copper section in the workshop
                 </p>
               </div>
 
