@@ -147,7 +147,7 @@ export default function BespokePage() {
       <section
         className="
           pt-28 md:pt-36 lg:pt-44
-          pb-20 md:pb-28 lg:pb-32
+          pb-16 md:pb-20 lg:pb-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
@@ -167,10 +167,9 @@ export default function BespokePage() {
           <span className="opacity-85">Bespoke</span>
         </nav>
 
-        <div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_38%] gap-12 lg:gap-16 xl:gap-24 items-start">
           {/* Headline + body */}
           <div>
-
             <h1
               className="font-[family-name:var(--font-newsreader),Georgia,serif]
                 text-[clamp(2.5rem,6.4vw,5.25rem)]
@@ -207,6 +206,21 @@ export default function BespokePage() {
               </p>
             </div>
           </div>
+
+          {/* Workshop photograph */}
+          <figure className="m-0">
+            <div className="relative w-full aspect-[4/5] overflow-hidden bg-muted">
+              <Image
+                src="/workshopfilm.jpg"
+                alt="Working drawings pinned to the wall of the Copa + Glas workshop"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 38vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-[13px] text-black/60">Workshop, 2023</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -214,7 +228,7 @@ export default function BespokePage() {
       <section
         className="
           border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-32
+          py-16 md:py-20 lg:py-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
@@ -228,7 +242,7 @@ export default function BespokePage() {
           <p
             className="
               font-[family-name:var(--font-newsreader),Georgia,serif]
-              text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90
+              text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90
             "
           >
             Hotel Café Royal, London
@@ -281,7 +295,7 @@ export default function BespokePage() {
       <section
         className="
           border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-32
+          py-16 md:py-20 lg:py-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
@@ -289,7 +303,7 @@ export default function BespokePage() {
         <div
           className="mb-12 md:mb-16"
         >
-          <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90">
+          <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90">
             Private commissions
           </p>
         </div>
@@ -349,7 +363,7 @@ export default function BespokePage() {
             gap-10 md:gap-16 lg:gap-20
             items-stretch
             px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
-            py-20 md:py-28 lg:py-36
+            py-16 md:py-20 lg:py-24
           "
         >
           {/* Left: media placeholder */}
@@ -419,7 +433,7 @@ export default function BespokePage() {
             gap-10 md:gap-16 lg:gap-20
             items-center
             px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
-            py-20 md:py-28 lg:py-36
+            py-16 md:py-20 lg:py-24
           "
         >
           {/* Left: white-card placeholder */}
@@ -481,114 +495,118 @@ export default function BespokePage() {
         </div>
       </section>
 
-      {/* ── How a commission begins (3 steps) ───────────────────────── */}
+      {/* ── How a commission works ──────────────────────────────────── */}
       <section
         className="
-          border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
       >
-        <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90 mb-12 md:mb-16">
-          How a commission begins
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10 lg:gap-16">
-          {[
-            {
-              title: "Enquiry",
-              body: "Tell us about the project and the space. We reply to every enquiry personally, usually within two working days.",
-            },
-            {
-              title: "Samples and drawings",
-              body: "Material samples and drawings are prepared for your project, and Anthony takes you through the glass, the copper finish, the scale and the proportions.",
-            },
-            {
-              title: "Making",
-              body: "Once the design is agreed, the work is made under Anthony's direction. We share progress at the midpoint, and deliver or install the work on completion. Terms are confirmed in writing before any work begins.",
-            },
-          ].map((step) => (
-            <div
-              key={step.title}
-              className="flex flex-col"
-            >
-              <h3
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[clamp(1.25rem,2vw,1.5rem)]
-                  leading-[1.2] font-normal text-black/90 mb-5
-                "
-              >
-                {step.title}
-              </h3>
-
-
-              <p
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[14.5px] md:text-[15px]
-                  leading-[1.85] text-black/75
-                "
-              >
-                {step.body}
-              </p>
+        <div className="grid grid-cols-1 lg:grid-cols-[42%_1fr] gap-10 md:gap-14 lg:gap-16 xl:gap-20 items-start">
+          <figure className="m-0 lg:sticky lg:top-28">
+            <div className="relative w-full aspect-[4/3] lg:aspect-square overflow-hidden bg-muted">
+              <Image
+                src="/heroimage.png"
+                alt="Finishing a copper mirror frame at the workshop bench"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-center"
+              />
             </div>
-          ))}
+          </figure>
+
+          <div>
+            <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(2rem,4vw,3rem)] leading-[1.1] -tracking-[0.005em] font-normal text-black/90 mb-8 md:mb-10">
+              How a commission works
+            </h2>
+
+            <ol className="list-none m-0 p-0">
+              {[
+                {
+                  title: "Enquiry",
+                  body: "Tell us about the project and the space. We reply to every enquiry personally, usually within two working days.",
+                },
+                {
+                  title: "Samples and drawings",
+                  body: "Material samples and drawings are prepared for your project, and Anthony takes you through the glass, the copper finish, the scale and the proportions. Terms are confirmed in writing before any work begins.",
+                },
+                {
+                  title: "Making",
+                  body: "The work is made under Anthony's direction. We share progress at the midpoint, and deliver or install the work on completion.",
+                },
+              ].map((step, i) => (
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[2.25rem_1fr] md:grid-cols-[3.5rem_1fr] border-t border-accent/45 py-6 md:py-7 last:pb-0"
+                >
+                  <span
+                    aria-hidden
+                    className="
+                      font-[family-name:var(--font-newsreader),Georgia,serif]
+                      text-[1.4rem] md:text-[1.6rem] leading-[1.2] text-accent
+                    "
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3
+                      className="
+                        font-[family-name:var(--font-newsreader),Georgia,serif]
+                        text-[1.35rem] md:text-[1.6rem]
+                        leading-[1.2] font-normal text-black/90 mb-2.5
+                      "
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className="
+                        font-[family-name:var(--font-newsreader),Georgia,serif]
+                        text-[15.5px] md:text-[17px]
+                        leading-[1.65] text-black/75 max-w-[54ch]
+                      "
+                    >
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
-      {/* ── CTA (dark) ──────────────────────────────────────────────── */}
-      <section className="relative bg-dark text-white overflow-hidden">
-        {/* Subtle film grain */}
-
-        <div
-          className="
-            relative
-            max-w-[1440px] mx-auto
-            px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
-            py-24 md:py-32 lg:py-40
-          "
-        >
-          {/* Headline */}
-          <div className="max-w-[640px] mx-auto text-center">
-
+      {/* ── Enquiry ─────────────────────────────────────────────────── */}
+      <section
+        className="
+          bg-[#ede9e2]
+          py-16 md:py-20 lg:py-24
+          px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
+        "
+      >
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
             <h2
               className="
                 font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[clamp(2.25rem,5vw,3.75rem)]
-                leading-[1.05] -tracking-[0.005em] font-normal
-                mb-8 text-white/95
+                text-[clamp(2rem,4vw,3rem)]
+                leading-[1.1] -tracking-[0.005em] font-normal
+                mb-5 text-black/90
               "
             >
               Tell us about your project
             </h2>
-
             <p
               className="
-                max-w-[480px] mx-auto
                 font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[15px] md:text-base lg:text-[17px]
-                leading-[1.85] text-white/85
+                text-[15.5px] md:text-[17px] leading-[1.65] text-black/75
               "
             >
               We reply to every enquiry personally.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* ── Form (white) ─────────────────────────────────────────────── */}
-      <section
-        className="
-          bg-white
-          py-20 md:py-28 lg:py-32
-          px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
-        "
-      >
-        <div
-          className="max-w-[680px] mx-auto"
-        >
+          <div className="lg:col-span-7 bg-white p-6 sm:p-8 md:p-10 lg:p-12">
           <AnimatePresence mode="wait">
             {submitState === "sent" ? (
               <motion.div
@@ -817,7 +835,7 @@ export default function BespokePage() {
                     className="
                       group inline-flex items-center justify-center
                       py-4 px-9 md:py-[1.125rem] md:px-12
-                      min-w-[18rem]
+                      sm:min-w-[14rem]
                       text-[13px]
                       text-white no-underline bg-dark border-none cursor-pointer
                       hover:bg-dark/90 transition-colors duration-300
@@ -842,6 +860,7 @@ export default function BespokePage() {
               </motion.form>
             )}
           </AnimatePresence>
+          </div>
         </div>
       </section>
 
