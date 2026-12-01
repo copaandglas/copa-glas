@@ -448,7 +448,7 @@ export default function ContactPage() {
                           </svg>
                         </span>
                         <span className="text-[13px] leading-[1.55] text-black/80 group-hover:text-black transition-colors">
-                          Send me occasional studio news.
+                          Keep me in mind for occasional studio news.
                         </span>
                       </label>
                     </FormField>

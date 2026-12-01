@@ -78,7 +78,7 @@ export default function LightingPage() {
             max-w-3xl mb-5 md:mb-7 lg:mb-8
           "
         >
-          Copper and glass lighting
+          Lighting in copper and art glass
         </h1>
 
         <p
@@ -87,8 +87,10 @@ export default function LightingPage() {
             leading-[1.75] max-w-xl
           "
         >
-          Lighting in hand-formed copper and art glass, made to order in our East
-          London workshop.
+          A small, growing body of sculptural lighting. Each work is made by hand,
+          to order, in our East London workshop, in the same copper and glass as our
+          mirrors. By day each stands as a composition in its own right;
+          illuminated, it reveals the depth and colour of the art glass.
         </p>
       </div>
 
@@ -173,7 +175,8 @@ export default function LightingPage() {
                   <h2
                     className="
                       font-[family-name:var(--font-newsreader),Georgia,serif]
-                      text-[1.375rem] sm:text-[1.125rem] md:text-[1.25rem] lg:text-[1.375rem] 3xl:text-[1.5rem]
+                      text-[1.375rem] sm:text-[1.125rem] md:text-[1.25rem]
+                      lg:text-[1.375rem] 3xl:text-[1.5rem]
                       font-normal leading-[1.2] tracking-[0.01em]
                       mb-2 sm:mb-1.5 md:mb-2
                     "
@@ -275,9 +278,10 @@ export default function LightingPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Any light can be made in another size or finish for a
-              particular room or project. We welcome enquiries from collectors,
-              interior designers and architects.
+              Every light can be scaled, finished or reconfigured to suit a
+              particular place or an architectural brief. We welcome conversations
+              with
+              collectors, interior designers and architects.
             </p>
           </div>
 

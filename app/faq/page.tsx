@@ -50,13 +50,12 @@ export default function FaqPage() {
                   mb-8 md:mb-10
                 "
               >
-                Questions
+                Matters of detail
               </h1>
 
 
               <p className={`max-w-[32rem] ${BODY}`}>
-                How the work is made, acquired and cared for. For anything further,
-                write to the studio at{" "}
+                A few notes for collectors, designers, and those acquiring a work for the first time: how the work is made, how it is acquired, and how it is cared for. For anything further, write to the studio at{" "}
                 <a href={`mailto:${CONTACT.email}`} className={LINK}>
                   {CONTACT.email}
                 </a>

@@ -50,7 +50,7 @@ const mirrors: Mirror[] = [
     image: "/mondrian-mirror.png",
     hoverImage: "/mondrian-mirror-close.png",
     tagline:
-      "Rectilinear panes held in a grid of hand-formed copper.",
+      "A composition of rectilinear panes, held in a grid of hand-formed copper.",
     leadTime: "Made to order",
   },
   {
@@ -62,7 +62,7 @@ const mirrors: Mirror[] = [
     image: "/fibonacci-mirror-mantel.png",
     hoverImage: "/fibonacci-mirror-close.png",
     tagline:
-      "Panes set out in the proportions of the Fibonacci sequence.",
+      "A spiral of panes, set out in the proportions of the Fibonacci sequence.",
     leadTime: "Made to order",
   },
 ];
@@ -113,7 +113,7 @@ export default function MirrorsPage() {
             max-w-3xl mb-5 md:mb-7 lg:mb-8
           "
         >
-          Copper and glass mirrors
+          Mirrors made as works of art
         </h1>
 
         <p
@@ -122,8 +122,11 @@ export default function MirrorsPage() {
             leading-[1.75] max-w-xl
           "
         >
-          Mirrors in hand-cut silvered glass and solid, hand-formed copper, each
-          made to order in our East London workshop.
+          Our mirrors are made to invite curiosity and conversation. Each is
+          composed in hand-cut silvered glass and solid, hand-formed copper, and
+          made to order in our East London workshop. Divided by the copper, the
+          reflection becomes a composition of its own, altered by every vantage
+          point.
         </p>
       </div>
 
@@ -185,7 +188,8 @@ export default function MirrorsPage() {
                         hidden sm:block object-cover will-change-[transform,opacity]
                         opacity-0
                         transition-[transform,opacity] duration-0 ease-[cubic-bezier(0.37,0,0.63,1)]
-                        group-hover:opacity-100 group-hover:scale-[1.03] group-hover:duration-[1500ms]
+                        group-hover:opacity-100 group-hover:scale-[1.03]
+                        group-hover:duration-[1500ms]
                         pointer-events-none
                       "
                     />
@@ -230,7 +234,8 @@ export default function MirrorsPage() {
                   <h2
                     className="
                       font-[family-name:var(--font-newsreader),Georgia,serif]
-                      text-[1.375rem] sm:text-[1.125rem] md:text-[1.25rem] lg:text-[1.375rem] 3xl:text-[1.5rem]
+                      text-[1.375rem] sm:text-[1.125rem] md:text-[1.25rem]
+                      lg:text-[1.375rem] 3xl:text-[1.5rem]
                       font-normal leading-[1.2] tracking-[0.01em]
                       mb-2 sm:mb-1.5 md:mb-2
                     "
@@ -321,9 +326,9 @@ export default function MirrorsPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Any mirror can be made in another size or finish for a
-              particular room or project. We welcome enquiries from collectors,
-              interior designers and architects.
+              Every mirror can be scaled, finished or reconfigured to suit a
+              particular place or an architectural brief. We welcome conversations
+              with collectors, interior designers and architects.
             </p>
           </div>
 

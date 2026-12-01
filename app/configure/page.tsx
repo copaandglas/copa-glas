@@ -55,8 +55,8 @@ export default function ConfigurePage() {
             max-w-2xl mb-14 md:mb-16 lg:mb-20
           "
         >
-          Choose the glass, see it lit and unlit, and send your choice to the
-          studio.
+          Each work is copper and glass, shaped by hand in East London. Choose the
+          glass for your room, see it lit and unlit, and write to the studio with your choice.
         </p>
 
         <article
@@ -80,7 +80,8 @@ export default function ConfigurePage() {
               Aura Wall Light
             </h2>
             <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] leading-[1.7] opacity-80 mb-3">
-              A single pane of art glass, held in hand-formed copper.
+              A single pane of luminous art glass, held in hand-formed copper.
+              Choose the glass, and see it lit and unlit.
             </p>
             <p className="text-[13px] opacity-45 mb-4">
               Bespoke, made to order

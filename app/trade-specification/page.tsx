@@ -68,15 +68,15 @@ const PROGRAMME_ITEMS = [
   },
   {
     title: "A named studio contact",
-    body: "Every registered practice has a named person at the studio who can answer questions, progress commissions and support your specification work.",
+    body: "Every registered practice has a direct line to a named person at the studio, who will oversee your enquiries, commissions and specification work.",
   },
   {
     title: "Bespoke specification support",
-    body: "Custom dimensions, materials and design development, led by Anthony McCarty, our Master Craftsman.",
+    body: "Custom dimensions, materials and design development, led by Anthony McCarty, our Master Craftsman, whose four decades of architectural glazing experience is available to every trade partner.",
   },
   {
     title: "Full image library",
-    body: "Every work at print resolution, with dimensions and material specifications. Available immediately on approval.",
+    body: "Every work at print resolution, with dimensions and material specifications, ready for client presentations and project proposals. Available immediately on approval.",
   },
   {
     title: "Project invoicing",
@@ -84,23 +84,59 @@ const PROGRAMME_ITEMS = [
   },
   {
     title: "Samples by appointment",
-    body: "Material samples and studio drawings are available for all trade enquiries. We can meet at your office or on site to discuss a specification.",
+    body: "Material samples and studio drawings are available for all trade enquiries. Meetings to discuss a specification in detail can be arranged at your office or on site.",
   },
+];
+
+/* ── The studio in practice ──────────────────────────────────────────────── */
+const CASE_ROWS = [
+  [
+    {
+      title: "Hotel Café Royal, London",
+      body: "Copper and glass screens for the lightwell of one of London’s most celebrated hotels, made in close collaboration with the building’s architectural team, David Chipperfield Architects, and completed in 2012.",
+      src: "/cafe-royal-lightwell-1.jpg",
+      alt: "Hotel Café Royal lightwell, Copa + Glas architectural commission",
+      wide: true,
+    },
+    {
+      title: "Aura Wall Light, private client",
+      body: "Developed for a private client who wanted a wall light that did not yet exist, in copper and glass, to change the quality of light in a room. It has since joined the Studio Collection, and can be specified in a choice of art glass.",
+      src: "/aura-green-client.png",
+      alt: "Aura Wall Light, Copa + Glas private commission",
+      wide: false,
+    },
+  ],
+  [
+    {
+      title: "Art Mirror, private residence",
+      body: "A bespoke mirror commissioned for a private London residence, in copper and hand-cut glass, its format shaped around the room and the art already within it.",
+      src: "/art-mirror-commission.png",
+      alt: "Art Mirror, Copa + Glas private commission, London residence",
+      wide: false,
+    },
+    {
+      title: "Aureole Mirror, private residence",
+      body: "A copper edge around softly tinted glass.",
+      src: "/aureole-mirror-commission.png",
+      alt: "Aureole Mirror, Copa + Glas private residential commission",
+      wide: false,
+    },
+  ],
 ];
 
 /* ── Who we work with ────────────────────────────────────────────────────── */
 const WHO_WE_WORK_WITH = [
   {
     title: "Interior Designers",
-    body: "Practices specifying for residential, hospitality and commercial projects. The collection is available on preferential terms, and any work can be made to a different specification.",
+    body: "Design practices specifying for residential, hospitality and commercial projects. Our collection is available on preferential terms, and any work can be made to a different specification, so a brief need not be limited by what is already in production.",
   },
   {
     title: "Architects",
-    body: "For architectural copper and glass at scale, we work directly from technical drawings and site specifications. Our Master Craftsman has worked on landmark buildings for four decades.",
+    body: "For architectural projects requiring bespoke copper and glass at scale, we work directly from technical drawings and site specifications. Our Master Craftsman has four decades of experience on landmark buildings across the world.",
   },
   {
     title: "Hospitality & Developers",
-    body: "Hotels, restaurants and mixed-use developments. The lightwell at Hotel Café Royal comprises more than one thousand handmade copper and glass screens.",
+    body: "Hotels, restaurants and mixed-use developments need a studio that can deliver at scale without compromising on craft. The lightwell at Hotel Café Royal, with more than one thousand handmade screens, shows what is possible for a landmark property.",
   },
 ];
 
@@ -108,15 +144,15 @@ const WHO_WE_WORK_WITH = [
 const HOW_IT_WORKS = [
   {
     title: "Register",
-    body: "Submit your practice details below. We review every application personally and reply within two working days.",
+    body: "Submit your practice details below. We review every application personally and respond within two working days.",
   },
   {
     title: "Approval",
-    body: "Your named contact will send trade pricing and the full image library.",
+    body: "On approval, your named studio contact will be in touch with trade pricing, the full image library, and everything you need to begin specifying.",
   },
   {
     title: "Specify",
-    body: "Order from the collection or send us a bespoke brief. Your contact manages the commission through to delivery and installation.",
+    body: "Order from the collection or bring us a bespoke brief. Your contact manages the commission from specification through to delivery and installation.",
   },
   {
     title: "Deliver",
@@ -254,7 +290,7 @@ export default function TradeSpecificationPage() {
         className="
           bg-white
           pt-28 md:pt-36 lg:pt-44 3xl:pt-48
-          pb-20 md:pb-28 lg:pb-32
+          pb-16 md:pb-20 lg:pb-24
           px-[max(1.25rem,env(safe-area-inset-left))]
           md:px-[max(2.25rem,env(safe-area-inset-left))]
           lg:px-[max(3.5rem,env(safe-area-inset-left))]
@@ -266,7 +302,7 @@ export default function TradeSpecificationPage() {
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-14 md:mb-20 lg:mb-24"
+            className="flex flex-wrap items-center gap-y-1.5 text-[13px] mb-10 md:mb-14"
           >
             <Link
               href="/"
@@ -280,7 +316,7 @@ export default function TradeSpecificationPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
 
-            {/* Left: eyebrow + headline + body + CTA */}
+            {/* Left: headline + body + link */}
             <div className="lg:col-span-7">
 
               <h1
@@ -303,9 +339,10 @@ export default function TradeSpecificationPage() {
                 "
               >
                 Copa + Glas works directly with interior designers, architects and
-                hospitality practices, on projects from a single residential
-                commission to an architectural installation. Registered practices
-                receive preferential terms and a named contact at the studio.
+                hospitality practices. Registered practices receive preferential
+                terms, dedicated studio support and bespoke specification, for
+                projects of any scale, from a single residential commission to a
+                full architectural installation.
               </p>
 
               <div className=""
@@ -326,6 +363,22 @@ export default function TradeSpecificationPage() {
               </div>
             </div>
 
+            {/* Right: workshop photograph */}
+            <figure className="m-0 lg:col-span-5">
+              <div className="relative w-full aspect-[4/5] overflow-hidden bg-muted">
+                <Image
+                  src="/ammastercraftsman.jpg"
+                  alt="Anthony McCarty working on a glass panel, Walthamstow workshop, 2003"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover object-[40%_center] scale-[1.05]"
+                />
+              </div>
+              <figcaption className="mt-3 text-[13px] text-black/60">
+                Anthony McCarty, Walthamstow Workshop, 2003
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -339,25 +392,25 @@ export default function TradeSpecificationPage() {
             md:px-[max(2.25rem,env(safe-area-inset-left))]
             lg:px-[max(3.5rem,env(safe-area-inset-left))]
             3xl:px-[max(5rem,env(safe-area-inset-left))]
-            py-20 md:py-28 lg:py-36
+            py-16 md:py-20 lg:py-24
           "
         >
-          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90 mb-12 md:mb-16">
+          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90 mb-8 md:mb-10">
             What the programme includes
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-16 gap-y-12 md:gap-y-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-16">
             {PROGRAMME_ITEMS.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col"
+                className="border-t border-accent/45 py-6 md:py-7"
               >
                 <h3
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
-                    text-[clamp(1.1rem,1.6vw,1.3rem)]
-                    leading-[1.25] font-normal text-black/90
-                    mb-4
+                    text-[1.35rem] md:text-[1.5rem]
+                    leading-[1.2] font-normal text-black/90
+                    mb-2.5
                   "
                 >
                   {item.title}
@@ -367,8 +420,8 @@ export default function TradeSpecificationPage() {
                 <p
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
-                    text-[14px] md:text-[15px]
-                    leading-[1.85] text-black/75
+                    text-[15.5px] md:text-[16.5px]
+                    leading-[1.65] text-black/75 max-w-[54ch]
                   "
                 >
                   {item.body}
@@ -383,7 +436,7 @@ export default function TradeSpecificationPage() {
       <section
         className="
           border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-[max(1.25rem,env(safe-area-inset-left))]
           md:px-[max(2.25rem,env(safe-area-inset-left))]
           lg:px-[max(3.5rem,env(safe-area-inset-left))]
@@ -392,154 +445,37 @@ export default function TradeSpecificationPage() {
       >
         <div className="max-w-[1400px] 3xl:max-w-[1680px] mx-auto">
 
-          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90 mb-12 md:mb-16">
+          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90 mb-8 md:mb-10">
             The studio in practice
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 xl:gap-20">
-
-            {/* Case 1: Hotel Café Royal */}
-            <div
-            >
-              <h3
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[clamp(1.4rem,2.2vw,1.85rem)]
-                  leading-[1.2] font-normal text-black/90
-                  mb-6
-                "
-              >
-                Hotel Café Royal, London
-              </h3>
-              <p
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[14.5px] md:text-[15px]
-                  leading-[1.85] text-black/75
-                  mb-8 max-w-[44ch]
-                "
-              >
-                Copper and glass screens for the hotel&rsquo;s lightwell, commissioned by
-                David Chipperfield Architects and completed in 2012.
-              </p>
-              <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
-                <Image
-                  src="/cafe-royal-lightwell-1.jpg"
-                  alt="Hotel Café Royal lightwell, Copa + Glas architectural commission"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
+          {/* Rows set close together, as on the Archive page */}
+          <div className="flex flex-col gap-10 lg:gap-12">
+            {CASE_ROWS.map((row) => (
+              <div key={row[0].title} className="flex flex-col md:flex-row gap-10 md:gap-1">
+                {row.map((item) => (
+                  <div key={item.title} className={item.wide ? "md:flex-[2] min-w-0" : "md:flex-1 min-w-0"}>
+                    <div className="relative w-full aspect-[3/2] md:aspect-auto md:h-[34vw] md:max-h-[480px] overflow-hidden bg-muted">
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        sizes={item.wide ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 50vw"}
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="pt-4 md:pr-6">
+                      <h3 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.35rem] md:text-[1.5rem] leading-[1.2] font-normal text-black/90 mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15.5px] md:text-[16.5px] leading-[1.65] text-black/75 max-w-[50ch]">
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-
-            {/* Case 2: Aura Wall Light */}
-            <div
-            >
-              <h3
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[clamp(1.4rem,2.2vw,1.85rem)]
-                  leading-[1.2] font-normal text-black/90
-                  mb-6
-                "
-              >
-                Aura Wall Light, private client
-              </h3>
-              <p
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[14.5px] md:text-[15px]
-                  leading-[1.85] text-black/75
-                  mb-8 max-w-[44ch]
-                "
-              >
-                Developed for a private client who wanted a wall light in copper and
-                glass that would change the quality of light in the room. It has
-                since joined the Studio Collection, and can be specified in a
-                choice of art glass.
-              </p>
-              <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
-                <Image
-                  src="/aura-green-client.png"
-                  alt="Aura Wall Light, Copa + Glas private commission"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-
-            {/* Case 3: Art mirror private commission */}
-            <div
-            >
-              <h3
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[clamp(1.4rem,2.2vw,1.85rem)]
-                  leading-[1.2] font-normal text-black/90
-                  mb-6
-                "
-              >
-                Art Mirror, private residence
-              </h3>
-              <p
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[14.5px] md:text-[15px]
-                  leading-[1.85] text-black/75
-                  mb-8 max-w-[44ch]
-                "
-              >
-                A mirror commissioned for a private London residence, in copper and
-                hand-cut glass, made for the room and the art already in it.
-              </p>
-              <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
-                <Image
-                  src="/art-mirror-commission.png"
-                  alt="Art Mirror, Copa + Glas private commission, London residence"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-
-
-            {/* Case 6: Aureole Mirror private residential */}
-            <div
-            >
-              <h3
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[clamp(1.4rem,2.2vw,1.85rem)]
-                  leading-[1.2] font-normal text-black/90
-                  mb-6
-                "
-              >
-                Aureole Mirror, private residence
-              </h3>
-              <p
-                className="
-                  font-[family-name:var(--font-newsreader),Georgia,serif]
-                  text-[14.5px] md:text-[15px]
-                  leading-[1.85] text-black/75
-                  mb-8 max-w-[44ch]
-                "
-              >
-                A copper-edged mirror in softly tinted glass.
-              </p>
-              <div className="relative w-full aspect-[3/2] overflow-hidden bg-muted">
-                <Image
-                  src="/aureole-mirror-commission.png"
-                  alt="Aureole Mirror, Copa + Glas private residential commission"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
@@ -553,10 +489,10 @@ export default function TradeSpecificationPage() {
             md:px-[max(2.25rem,env(safe-area-inset-left))]
             lg:px-[max(3.5rem,env(safe-area-inset-left))]
             3xl:px-[max(5rem,env(safe-area-inset-left))]
-            py-20 md:py-28 lg:py-36
+            py-16 md:py-20 lg:py-24
           "
         >
-          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-white/95 mb-12 md:mb-16">
+          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-white/95 mb-8 md:mb-10">
             Who we work with
           </h2>
 
@@ -564,7 +500,7 @@ export default function TradeSpecificationPage() {
             {WHO_WE_WORK_WITH.map((item) => (
               <div
                 key={item.title}
-                className="flex flex-col"
+                className="border-t border-white/25 pt-6"
               >
                 <h3
                   className="
@@ -581,8 +517,8 @@ export default function TradeSpecificationPage() {
                 <p
                   className="
                     font-[family-name:var(--font-newsreader),Georgia,serif]
-                    text-[14.5px] md:text-[15px]
-                    leading-[1.85] text-white/75
+                    text-[15.5px] md:text-[16.5px]
+                    leading-[1.65] text-white/75
                   "
                 >
                   {item.body}
@@ -597,7 +533,7 @@ export default function TradeSpecificationPage() {
       <section
         className="
           border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-[max(1.25rem,env(safe-area-inset-left))]
           md:px-[max(2.25rem,env(safe-area-inset-left))]
           lg:px-[max(3.5rem,env(safe-area-inset-left))]
@@ -606,39 +542,34 @@ export default function TradeSpecificationPage() {
       >
         <div className="max-w-[1400px] 3xl:max-w-[1680px] mx-auto">
 
-          <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.2] font-normal text-black/90 mb-12 md:mb-16">
-            How it works
-          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20 items-start">
+            <h2 className="lg:col-span-4 font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90">
+              How it works
+            </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-10 lg:gap-8">
-            {HOW_IT_WORKS.map((step) => (
-              <div
-                key={step.title}
-                className="flex flex-col"
-              >
-                <h3
-                  className="
-                    font-[family-name:var(--font-newsreader),Georgia,serif]
-                    text-[clamp(1.1rem,1.6vw,1.3rem)]
-                    leading-[1.25] font-normal text-black/90
-                    mb-4
-                  "
+            <ol className="lg:col-span-8 list-none m-0 p-0">
+              {HOW_IT_WORKS.map((step, i) => (
+                <li
+                  key={step.title}
+                  className="grid grid-cols-[2.25rem_1fr] md:grid-cols-[3.5rem_1fr] border-t border-accent/45 py-6 md:py-7 last:pb-0"
                 >
-                  {step.title}
-                </h3>
-
-
-                <p
-                  className="
-                    font-[family-name:var(--font-newsreader),Georgia,serif]
-                    text-[14px] md:text-[15px]
-                    leading-[1.85] text-black/75
-                  "
-                >
-                  {step.body}
-                </p>
-              </div>
-            ))}
+                  <span
+                    aria-hidden
+                    className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.4rem] md:text-[1.6rem] leading-[1.2] text-accent"
+                  >
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.35rem] md:text-[1.6rem] leading-[1.2] font-normal text-black/90 mb-2.5">
+                      {step.title}
+                    </h3>
+                    <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15.5px] md:text-[17px] leading-[1.65] text-black/75 max-w-[54ch]">
+                      {step.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -648,7 +579,7 @@ export default function TradeSpecificationPage() {
         id="register"
         className="
           bg-[#ede9e2]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-[max(1.25rem,env(safe-area-inset-left))]
           md:px-[max(2.25rem,env(safe-area-inset-left))]
           lg:px-[max(3.5rem,env(safe-area-inset-left))]
@@ -677,12 +608,15 @@ export default function TradeSpecificationPage() {
 
                 <div className="space-y-5 font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] leading-[1.85] text-black/78">
                   <p>
-                    The trade programme is small, and every commission is given the same
-                    attention, whatever its size.
+                    We keep our trade programme deliberately small. The practices we
+                    work with become long-term partners, and every commission,
+                    however large or small, is given the same level of attention
+                    from the studio.
                   </p>
                   <p>
-                    Registration takes two minutes. We review every application
-                    personally and reply within two working days.
+                    Every application is reviewed personally by the studio and
+                    answered within two working days. Terms are agreed with each
+                    practice individually.
                   </p>
                 </div>
               </div>

@@ -17,7 +17,7 @@ export default function AboutPage() {
       <section
         className="
           pt-28 md:pt-36 lg:pt-44
-          pb-20 md:pb-28 lg:pb-36
+          pb-16 md:pb-20 lg:pb-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
@@ -35,10 +35,10 @@ export default function AboutPage() {
         </nav>
 
         {/* Two-column: text left, founders image right */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_45%] gap-12 lg:gap-16 xl:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_42%] gap-12 lg:gap-16 xl:gap-20 items-stretch">
 
-          {/* Left: headline + copy */}
-          <div>
+          {/* Left: headline at the top, copy level with the foot of the photograph */}
+          <div className="lg:flex lg:flex-col lg:justify-between lg:pb-10">
 
             <h1
               className="font-[family-name:var(--font-newsreader),Georgia,serif]
@@ -54,14 +54,15 @@ export default function AboutPage() {
             <div
               className="space-y-5
                 font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[15px] md:text-base lg:text-[17px]
-                leading-[1.85] text-black/80
+                text-[17px] md:text-[19px] lg:text-[22px]
+                leading-[1.55] text-black/85 max-w-[32ch]
               "
             >
               <p>
-                Copa + Glas was founded in 2021 by Anthony McCarty and Bradley McWhinney. It is a small
-                studio of skilled craftspeople, working in two materials above
-                all others: copper and glass.
+                Copa + Glas was founded in 2021 by Anthony McCarty and Bradley
+                McWhinney. What began as a conversation in the workshop has grown
+                into a small studio of skilled craftspeople, working with two
+                materials above all others: copper and glass.
               </p>
             </div>
           </div>
@@ -91,7 +92,7 @@ export default function AboutPage() {
       <section
         className="
           border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
@@ -122,12 +123,14 @@ export default function AboutPage() {
               "
             >
               <p>
-                Bradley&apos;s background is in design. He leads the creative side
-                of the studio: new ideas, the approach to commissions, and how
-                Copa + Glas presents its work.
+                Bradley&apos;s background is in design, and that sensibility runs
+                through the creative side of the studio: how new ideas develop, how
+                commissions are approached, and how Copa + Glas presents its work.
               </p>
               <p>
-                He also oversees the day-to-day running of the business.
+                He also oversees the day-to-day running of the business, and
+                believes the commercial and the craft should never be at odds. A
+                well-run studio makes better work.
               </p>
             </div>
           </div>
@@ -155,19 +158,22 @@ export default function AboutPage() {
               "
             >
               <p>
-                At sixteen, Anthony was apprenticed to a world-renowned stained
-                glass studio in Shoreditch, East London. He has worked in glass
-                for more than four decades.
+                Anthony found his calling at sixteen. Captivated by glass, its
+                structure and the precision it demands, he was apprenticed to a
+                world-renowned stained glass studio in Shoreditch, East London. He
+                learned early that the material asks for patience above all else.
               </p>
               <p>
-                His past commissions include conservation work on Big Ben and an
-                installation at the Grade II listed Hotel Café Royal on Regent
-                Street, where over a thousand handmade copper screens line the
-                four floors of the hotel&apos;s lightwell.
+                Four decades later, that discipline is the foundation of everything
+                the studio makes. His past commissions include conservation work on
+                Big Ben and an extensive installation at the Grade II listed Hotel
+                Café Royal on Regent Street, where over a thousand handmade copper
+                screens line the four floors of the hotel&apos;s celebrated
+                lightwell.
               </p>
               <p>
-                He specialises in reviving techniques that have been overlooked
-                or forgotten.
+                He specialises in reviving techniques that have been overlooked or
+                forgotten, and in bringing them forward without compromise.
               </p>
             </div>
           </div>
@@ -178,7 +184,7 @@ export default function AboutPage() {
       <section
         className="
           border-t border-black/[0.06]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
           max-w-[1440px] mx-auto
         "
@@ -219,17 +225,20 @@ export default function AboutPage() {
               className="
                 space-y-5
                 font-[family-name:var(--font-newsreader),Georgia,serif]
-                text-[15px] md:text-base lg:text-[16px]
-                leading-[1.85] text-black/75
+                text-[16px] md:text-[17px]
+                leading-[1.7] text-black/75
               "
             >
               <p>
-                Every work is composed of hand-cut panes, set one at a time in a
-                framework of solid copper.
+                Every work is composed of hand-cut panes, set one at a time within a
+                framework of pure, solid copper.
               </p>
               <p>
-                Scale, shape, type of glass and composition can all be changed for
-                a commission. Everything is made by hand, from start to finish.
+                The technique is precise but flexible. Scale, shape, glass and
+                composition are all adapted to the commission, whether that is a
+                work from the collection, an architectural brief or a private work.
+                What does not change is how it is made: by hand, with full
+                attention, from start to finish.
               </p>
             </div>
           </div>
@@ -241,7 +250,7 @@ export default function AboutPage() {
         className="
           border-t border-black/[0.06]
           bg-[#ede9e2]
-          py-20 md:py-28 lg:py-36
+          py-16 md:py-20 lg:py-24
           px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20
         "
       >
@@ -264,8 +273,8 @@ export default function AboutPage() {
                 text-[15px] leading-[1.8] text-black/72
               "
             >
-              We welcome enquiries from collectors, interior designers and
-              architects.
+              We welcome enquiries from collectors, interior designers, architects
+              and partners exploring new spaces and new materials.
             </p>
           </div>
 

@@ -37,7 +37,7 @@ const editions: Edition[] = [
     image: "/prairie-mirror-wallpaper.webp",
     aspectRatio: "1027/1532",
     tagline:
-      "After the Prairie School windows of Frank Lloyd Wright.",
+      "An architectural homage: prairie geometries in silvered glass and copper.",
     leadTime: "Made to order",
     edition: "Edition of ten",
   },
@@ -49,7 +49,7 @@ const editions: Edition[] = [
     price: "Price on request",
     image: "/rotation-confetti-mirror.png",
     tagline:
-      "The Rotation, in coloured art glass.",
+      "A celebratory version of the Rotation, in coloured art glass.",
     leadTime: "Made to order",
     edition: "Edition of ten",
   },
@@ -109,7 +109,9 @@ export default function LimitedEditionsPage() {
             leading-[1.75] max-w-xl
           "
         >
-          Each work is made in a single edition of ten, numbered and signed by hand, with a certificate on cotton rag paper and a copper provenance plate. Once complete, an edition is closed.
+          Each work is made in a single edition of ten, numbered and signed by hand,
+          with a certificate on cotton rag paper and a copper provenance plate. Once
+          complete, an edition is closed.
         </p>
       </div>
 
@@ -171,7 +173,8 @@ export default function LimitedEditionsPage() {
                         hidden sm:block object-cover will-change-[transform,opacity]
                         opacity-0
                         transition-[transform,opacity] duration-0 ease-[cubic-bezier(0.37,0,0.63,1)]
-                        group-hover:opacity-100 group-hover:scale-[1.03] group-hover:duration-[1500ms]
+                        group-hover:opacity-100 group-hover:scale-[1.03]
+                        group-hover:duration-[1500ms]
                         pointer-events-none
                       "
                     />
@@ -216,7 +219,8 @@ export default function LimitedEditionsPage() {
                   <h2
                     className="
                       font-[family-name:var(--font-newsreader),Georgia,serif]
-                      text-[1.375rem] sm:text-[1.25rem] md:text-[1.5rem] lg:text-[1.625rem] 3xl:text-[1.75rem]
+                      text-[1.375rem] sm:text-[1.25rem] md:text-[1.5rem]
+                      lg:text-[1.625rem] 3xl:text-[1.75rem]
                       font-normal leading-[1.2] tracking-[0.01em]
                       mb-2 sm:mb-1.5 md:mb-2
                     "
@@ -354,15 +358,16 @@ export default function LimitedEditionsPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Collectors on our{" "}
+              Editions are released quietly, and collectors on our{" "}
               <Link
                 href="/private-list"
                 className="text-inherit underline underline-offset-[3px] decoration-black/25 hover:decoration-black/60 transition-colors duration-300"
               >
                 private list
               </Link>{" "}
-              hear of new works first. To enquire about a work in an open
-              edition, or a forthcoming one, please write to us.
+              hear of new works first. To enquire about a work within an open
+              edition, or to be introduced to a forthcoming work, please write to us
+              directly.
             </p>
           </div>
 

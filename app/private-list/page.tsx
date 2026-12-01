@@ -20,7 +20,7 @@ const INTERESTS: { id: Interest; label: string }[] = [
 
 const BENEFITS = [
   { title: "First sight", body: "Every new edition, before it is announced publicly. Each is limited to ten." },
-  { title: "Notes from the studio", body: "Occasional letters on new work and commissions." },
+  { title: "Notes from the studio", body: "Occasional letters on new work and commissions, sent only when there is something to show." },
 ];
 
 interface FormState {

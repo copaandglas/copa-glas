@@ -24,7 +24,7 @@ const categories: CollectionCategory[] = [
     name: "Mirrors",
     tagline: "In silvered glass and copper.",
     description:
-      "Hand-cut silvered glass held in solid, hand-formed copper.",
+      "Compositions in hand-cut silvered glass, held within solid, hand-formed copper.",
     image: "/mondrian-mirror.png",
     hoverImage: "/mondrian-mirror-close.png",
   },
@@ -51,7 +51,7 @@ const categories: CollectionCategory[] = [
     name: "Lighting",
     tagline: "In copper and art glass.",
     description:
-      "Wall lights in copper and art glass, made in the studio.",
+      "Sculptural wall lights made in the studio, in the same copper and glass as our mirrors.",
     image: "/aura-wall-light-interior.webp",
     desktopImage: "/aura-wall-light-interior-off.webp",
   },
@@ -95,7 +95,7 @@ export default function CollectionPage() {
             max-w-3xl mb-5 md:mb-7 lg:mb-8
           "
         >
-          The collection
+          Works of art in copper and glass
         </h1>
 
         <p
@@ -180,7 +180,8 @@ export default function CollectionPage() {
                         hidden sm:block object-cover will-change-[transform,opacity]
                         opacity-0
                         transition-[transform,opacity] duration-0 ease-[cubic-bezier(0.37,0,0.63,1)]
-                        group-hover:opacity-100 group-hover:scale-[1.035] group-hover:duration-[900ms]
+                        group-hover:opacity-100 group-hover:scale-[1.035]
+                        group-hover:duration-[900ms]
                         pointer-events-none
                       "
                     />
@@ -235,7 +236,8 @@ export default function CollectionPage() {
                       whitespace-nowrap
                       pb-1 border-b border-black/25
                       text-[13px] 2 md:
-                      transition-[border-color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
+                      transition-[border-color,transform] duration-500
+                      ease-[cubic-bezier(0.16,1,0.3,1)]
                       group-hover:border-black/80
                     "
                   >

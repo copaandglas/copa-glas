@@ -80,7 +80,7 @@ export default function AuraWallLightConfigurePage() {
             When you have chosen, send a note to the studio. Anthony will
             reply personally, to hear about the room and the light you have in
             mind. If you are thinking of a particular colour, tell us and we will
-            look into it.
+            advise on what is available.
           </p>
           <motion.button
             type="button"

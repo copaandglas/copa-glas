@@ -28,7 +28,7 @@ const chapters: TimelineChapter[] = [
     yearDisplay: "1897",
     title: "Luxfer Prism Company formed",
     body:
-      "The Luxfer Prism Company introduced a new approach to architectural glazing: decorative, multi-paned fireproof windows held together by slim copper sections. Buildings could be designed around the control of light through glass.",
+      "In 1897, the Luxfer Prism Company introduced a new approach to architectural glazing: decorative, multi-paned fireproof windows held together by slim copper sections, a technique as precise as it was beautiful. For the first time, buildings could be designed around the controlled movement of light through structured glass.",
     imageSrc: "/luxferdoors.jpeg",
     align: "right",
   },
@@ -37,7 +37,7 @@ const chapters: TimelineChapter[] = [
     yearDisplay: "1897",
     title: "A patented manufacturing process",
     body:
-      "Luxfer patented its manufacturing process in the year the company was founded. Copper sections held individual panes of glass in precise geometric arrangements.",
+      "Luxfer's manufacturing process was protected by patent in the same year as the company's founding. Copper sections held individual panes of glass in precise geometric formations, a method both technically innovative and visually refined. It became the foundation upon which an entire tradition of architectural glazing would be built.",
     imageSrc: "/luxferprocess.webp",
     align: "left",
   },
@@ -46,7 +46,7 @@ const chapters: TimelineChapter[] = [
     yearDisplay: "Early 1900s",
     title: "Specified around the world",
     body:
-      "The technique spread quickly. Architects and designers specified it from Shanghai to the ocean liners crossing the Atlantic, for its structure and for the way it carried light through a building.",
+      "The Luxfer technique spread with remarkable speed. From Shanghai to ocean liners crossing the Atlantic, architects and designers specified this glazing for its structural elegance and for the way it changed how light moved through a building. A technique born in one workshop became part of a global architectural movement.",
     imageSrc: "/shanghai.webp",
     align: "right",
   },
@@ -55,7 +55,7 @@ const chapters: TimelineChapter[] = [
     yearDisplay: "1904 onwards",
     title: "Frank Lloyd Wright",
     body:
-      "Frank Lloyd Wright treated copper-section glazing as an architectural language in its own right. He developed new geometric compositions and introduced art glass for its colour. His Prairie Style windows, most notably at the Cheney House, Oak Park, 1903, remain among the most significant examples of the technique.",
+      "Frank Lloyd Wright saw something in the Luxfer technique that others had not. He understood copper-section glazing as an architectural language in its own right, developing entirely new geometric compositions and introducing art glass for its colour. His Prairie Style windows, most notably at the Cheney House, Oak Park, 1903, remain among the most significant examples of the technique ever realised.",
     imageSrc: "/flwartglass.webp",
     align: "left",
   },
@@ -154,7 +154,7 @@ export default function OriginsPage() {
                 mb-8 md:mb-10 lg:mb-12
               "
             >
-              A technique from 1897
+              A lineage over a century in the making
             </h1>
 
             {/* Thin copper rule */}
@@ -166,9 +166,10 @@ export default function OriginsPage() {
                 leading-[1.75] text-white/82 max-w-[48ch]
               "
             >
-              The copper-section glazing behind our work was introduced by the
-              Luxfer Prism Company in 1897, and later developed by Frank Lloyd
-              Wright.
+              The glazing tradition behind Copa + Glas began in 1897, in the
+              workshops of a company that changed how buildings related to light.
+              The technique was later transformed by Frank Lloyd Wright, one of
+              architecture&rsquo;s great visionaries.
             </p>
           </div>
 
@@ -211,7 +212,7 @@ export default function OriginsPage() {
             <div className="relative h-[60vh] w-px bg-black/[0.08] overflow-hidden">
               <motion.div
                 style={{ scaleY: railScaleY, originY: 0 }}
-                className="absolute inset-0 bg-black/60"
+                className="absolute inset-0 bg-accent"
               />
             </div>
           </div>
@@ -240,7 +241,7 @@ export default function OriginsPage() {
       {/* ========== PRESENT DAY (2024) ========== */}
       <section
         id="present"
-        className="relative bg-white border-t border-black/10"
+        className="relative bg-white border-t border-accent/25"
       >
         <div
           className="
@@ -277,7 +278,7 @@ export default function OriginsPage() {
                 className="
                   font-[family-name:var(--font-newsreader),Georgia,serif]
                   text-[clamp(3.5rem,8vw,6rem)]
-                  leading-none tracking-[-0.01em] font-normal text-black
+                  leading-none tracking-[-0.01em] font-normal text-accent
                 "
               >
                 2021
@@ -304,13 +305,17 @@ export default function OriginsPage() {
               "
             >
               <p>
-                Copa + Glas works in the same technique, with hand-cut and ground
-                mirror. Where the glass once brought daylight into a building,
-                it now reflects light within a room.
+                Honouring more than a century of innovation in glass, Copa + Glas
+                carries this lineage forward through hand-cut and ground mirrored
+                panes. The purpose of the glass has shifted, from bringing daylight
+                into buildings to reflecting the room around it.
               </p>
               <p>
                 Every work is made by hand in our East London studio, using the
-                slim, solid copper sections first used by Luxfer in 1897.
+                slim, solid copper sections first used by Luxfer in 1897. The
+                tradition and the materials are unchanged, and the intention to
+                create something of lasting beauty and significance has never
+                wavered.
               </p>
             </div>
 
@@ -395,7 +400,7 @@ function ChapterBlock({
             text-[clamp(3.5rem,9vw,7rem)]
             leading-[0.92] -tracking-[0.015em] font-normal
             mb-6 md:mb-8 lg:mb-10
-            text-black
+            text-accent
           "
         >
           {chapter.yearDisplay}

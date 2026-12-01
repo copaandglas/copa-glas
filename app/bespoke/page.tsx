@@ -37,7 +37,7 @@ const initialForm: BespokeFormState = {
 };
 
 const COMMISSION_TYPES: { id: CommissionType; label: string; hint: string }[] = [
-  { id: "private",       label: "Private commission", hint: "A work for your home" },
+  { id: "private",       label: "Private commission", hint: "A work for your home or personal space" },
   { id: "architectural", label: "Architectural",      hint: "Hospitality, retail, or large-scale installation" },
   { id: "trade",         label: "Interior / Trade",   hint: "Architects, designers, and specifiers" },
   { id: "other",         label: "Something else",     hint: "Anything else you have in mind" },
@@ -190,19 +190,21 @@ export default function BespokePage() {
               "
             >
               <p>
-                Every commission begins with a conversation about the space, its
-                light and what you have in mind.
+                Every Copa + Glas commission begins with a conversation about the
+                space, the light, and what you are hoping to achieve.
               </p>
               <p>
-                We work with private clients, interior designers and architects.
-                Each commission is led by Anthony McCarty, our Master Craftsman,
-                who has four decades of experience in architectural glazing.
+                We work with interior designers, architects and private clients to
+                design and make work that could not exist anywhere else. Each
+                commission is led by Anthony McCarty, our Master Craftsman, who
+                brings four decades of architectural glazing experience to every
+                project.
               </p>
               <p>
-                We can begin from your specification or develop a design in the
-                studio. Drawings and material samples are provided throughout,
-                and everything is made by hand in our East London workshop. A
-                standard commission takes six to eight weeks.
+                We can begin from your specification or develop a design entirely in
+                the studio. Detailed drawings and material samples are provided
+                throughout, and everything is made by hand in our East London
+                workshop. A standard commission takes six to eight weeks.
               </p>
             </div>
           </div>
@@ -242,7 +244,8 @@ export default function BespokePage() {
           <p
             className="
               font-[family-name:var(--font-newsreader),Georgia,serif]
-              text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90
+              text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em]
+              font-normal text-black/90
             "
           >
             Hotel Café Royal, London
@@ -279,13 +282,14 @@ export default function BespokePage() {
             className="
               max-w-xl
               font-[family-name:var(--font-newsreader),Georgia,serif]
-              text-[13px] md:text-sm leading-[1.8] text-black/70
+              text-[15.5px] md:text-[17px] leading-[1.65] text-black/75
               mb-8 md:mb-10
             "
           >
             More than one thousand handmade copper and glass screens, installed
-            across the four floors of the lightwell and commissioned by David
-            Chipperfield Architects.
+            across four floors of the lightwell at Hotel Café Royal and commissioned
+            by David Chipperfield Architects. It is one of the capital&rsquo;s most
+            storied addresses, and one of our most demanding commissions to date.
           </p>
 
         </div>
@@ -304,7 +308,7 @@ export default function BespokePage() {
           className="mb-12 md:mb-16"
         >
           <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[clamp(1.75rem,3.4vw,2.6rem)] leading-[1.15] -tracking-[0.005em] font-normal text-black/90">
-            Private commissions
+            Shaped by the room
           </p>
         </div>
 
@@ -324,8 +328,9 @@ export default function BespokePage() {
               <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.1rem] font-normal text-black/88 mb-2">
                 Art Mirror, private residence
               </p>
-              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[13px] leading-[1.75] text-black/60 max-w-[38ch]">
-                A copper-framed mirror, made for the room and the art already in it.
+              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] md:text-[16px] leading-[1.6] text-black/70 max-w-[42ch]">
+                A bespoke copper-framed mirror, shaped around the room and the art
+                already within it.
               </p>
             </div>
           </div>
@@ -346,8 +351,8 @@ export default function BespokePage() {
               <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[1.1rem] font-normal text-black/88 mb-2">
                 Aureole Mirror, private residence
               </p>
-              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[13px] leading-[1.75] text-black/60 max-w-[38ch]">
-                A copper-edged mirror in softly tinted glass.
+              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] md:text-[16px] leading-[1.6] text-black/70 max-w-[42ch]">
+                A copper edge around softly tinted glass.
               </p>
             </div>
           </div>
@@ -416,8 +421,9 @@ export default function BespokePage() {
                 the Natural History Museum, and a glass dome in Saudi Arabia.
               </p>
               <p>
-                He leads every Copa + Glas commission, from the first sketch to the
-                installation, with our team of skilled craftspeople.
+                He leads every Copa + Glas commission from the first sketch through
+                to final installation, working alongside our team of skilled
+                craftspeople.
               </p>
             </div>
           </div>
@@ -467,7 +473,7 @@ export default function BespokePage() {
                 mb-9 text-black/90
               "
             >
-              Working with a private client
+              Made for one client, one space
             </h2>
 
 
@@ -481,14 +487,17 @@ export default function BespokePage() {
               "
             >
               <p>
-                You tell us about the space, and Anthony sends material samples and
-                drawings. Most clients know what they want after a single
-                exchange.
+                Our private commissions begin with a conversation. You tell us about
+                the space, its light, and what you want the room to feel like.
+                Anthony sends material samples and drawings, and most clients know
+                exactly what they want after a single exchange.
               </p>
               <p>
-                The Aura Wall Light was developed for a private client who wanted a
-                wall light in copper and glass that would change the quality of
-                light in the room. It has since joined the Studio Collection.
+                The Aura Wall Light was developed for a private client who wanted
+                something that did not yet exist: a wall light in copper and glass
+                that changed the quality of light in a room. That is the kind of
+                brief we welcome, and the Aura has since joined the Studio
+                Collection.
               </p>
             </div>
           </div>
@@ -525,15 +534,15 @@ export default function BespokePage() {
               {[
                 {
                   title: "Enquiry",
-                  body: "Tell us about the project and the space. We reply to every enquiry personally, usually within two working days.",
+                  body: "Tell us about the project, the space, and what you are hoping to achieve. We respond to every enquiry personally, usually within two working days.",
                 },
                 {
                   title: "Samples and drawings",
-                  body: "Material samples and drawings are prepared for your project, and Anthony takes you through the glass, the copper finish, the scale and the proportions. Terms are confirmed in writing before any work begins.",
+                  body: "Material samples and drawings are prepared for your project, and Anthony advises on each decision, from the glass and the copper finish to scale and proportion. Most briefs are resolved in a single exchange. Terms are confirmed in writing before any work begins.",
                 },
                 {
                   title: "Making",
-                  body: "The work is made under Anthony's direction. We share progress at the midpoint, and deliver or install the work on completion.",
+                  body: "Once the brief is agreed, the studio begins making under Anthony's direction. We share progress at the midpoint, and the work is delivered or installed on completion.",
                 },
               ].map((step, i) => (
                 <li
@@ -602,7 +611,8 @@ export default function BespokePage() {
                 text-[15.5px] md:text-[17px] leading-[1.65] text-black/75
               "
             >
-              We reply to every enquiry personally.
+              Every bespoke enquiry receives a personal reply from the studio, and
+              each commission is priced individually.
             </p>
           </div>
 
@@ -622,7 +632,8 @@ export default function BespokePage() {
                   Thank you, {firstName}.
                 </h3>
                 <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] md:text-base leading-[1.75] text-black/80 max-w-[42ch] mx-auto mb-10">
-                  Your enquiry has reached the studio. We&rsquo;ll be in touch personally, usually within two working days.
+                  Your enquiry has reached the studio. We&rsquo;ll be in touch
+                  personally, usually within two working days.
                 </p>
                 <button
                   type="button"

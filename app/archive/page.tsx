@@ -395,8 +395,9 @@ export default function ArchivePage() {
               max-w-[310px] md:text-right md:pb-0.5
             "
           >
-            Workshop photographs and historic commissions from the career of
-            our master craftsman, Anthony McCarty.
+            A visual record of the studio: workshop processes, historic commissions,
+            and the craft that has shaped our practice since the beginning, led by
+            master craftsman Anthony McCarty.
           </p>
         </div>
       </section>
