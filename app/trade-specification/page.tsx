@@ -83,7 +83,7 @@ const PROGRAMME_ITEMS = [
     body: "Project-specific invoicing and documentation are available for larger commissions and hospitality developments.",
   },
   {
-    title: "Samples by appointment",
+    title: "Samples and drawings",
     body: "Material samples and studio drawings are available for all trade enquiries. Meetings to discuss a specification in detail can be arranged at your office or on site.",
   },
 ];
@@ -163,7 +163,7 @@ const HOW_IT_WORKS = [
 /* ── Spec table ──────────────────────────────────────────────────────────── */
 const SPEC_TABLE = [
   { label: "Minimum order", value: "No minimum" },
-  { label: "Meetings", value: "By appointment" },
+  { label: "Meetings", value: "At your office or on site" },
   { label: "Response time", value: "Within 2 working days" },
   { label: "Worldwide delivery", value: "Available on all commissions" },
 ];
