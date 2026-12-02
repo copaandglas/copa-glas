@@ -122,11 +122,7 @@ export default function MirrorsPage() {
             leading-[1.75] max-w-xl
           "
         >
-          Our mirrors are made to invite curiosity and conversation. Each is
-          composed in hand-cut silvered glass and solid, hand-formed copper, and
-          made to order in our East London workshop. Divided by the copper, the
-          reflection becomes a composition of its own, altered by every vantage
-          point.
+          Our mirrors are cut from glass that is silvered, tinted or coloured, and set in copper formed in the studio. Divided by the copper, the reflection takes on a geometry of its own.
         </p>
       </div>
 
@@ -326,9 +322,7 @@ export default function MirrorsPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Every mirror can be scaled, finished or reconfigured to suit a
-              particular place or an architectural brief. We welcome conversations
-              with collectors, interior designers and architects.
+              Any mirror can be made at another scale, in another finish or to a new design, for a particular room or an architectural brief.
             </p>
           </div>
 

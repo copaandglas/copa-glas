@@ -87,9 +87,7 @@ export default function LightingPage() {
             leading-[1.75] max-w-xl
           "
         >
-          A small, growing body of sculptural lighting. Each work is made by hand,
-          to order, in our East London workshop, in the same copper and glass as our
-          mirrors. By day each stands as a composition in its own right;
+          A small, growing body of sculptural lighting, in the same copper and glass as our mirrors. By day each light stands as a composition in its own right;
           illuminated, it reveals the depth and colour of the art glass.
         </p>
       </div>
@@ -278,10 +276,7 @@ export default function LightingPage() {
                 leading-[1.75] opacity-[0.88]
               "
             >
-              Every light can be scaled, finished or reconfigured to suit a
-              particular place or an architectural brief. We welcome conversations
-              with
-              collectors, interior designers and architects.
+              Each light can be resized, or made in another art glass, to suit the room it is made for.
             </p>
           </div>
 

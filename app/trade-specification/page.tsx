@@ -64,7 +64,7 @@ const INPUT_ERR =
 const PROGRAMME_ITEMS = [
   {
     title: "Preferential trade pricing",
-    body: "Registered practices receive preferential pricing across the full collection. Rates are confirmed personally on approval.",
+    body: "Registered practices receive preferential pricing across the full collection. Rates are confirmed on approval.",
   },
   {
     title: "A named studio contact",
@@ -72,7 +72,7 @@ const PROGRAMME_ITEMS = [
   },
   {
     title: "Bespoke specification support",
-    body: "Custom dimensions, materials and design development, led by Anthony McCarty, our Master Craftsman, whose four decades of architectural glazing experience is available to every trade partner.",
+    body: "Custom dimensions, materials and design development, led by Anthony McCarty, our Master Craftsman.",
   },
   {
     title: "Full image library",
@@ -614,9 +614,7 @@ export default function TradeSpecificationPage() {
                     from the studio.
                   </p>
                   <p>
-                    Every application is reviewed personally by the studio and
-                    answered within two working days. Terms are agreed with each
-                    practice individually.
+                    Terms are agreed with each practice individually.
                   </p>
                 </div>
               </div>

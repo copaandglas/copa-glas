@@ -43,10 +43,10 @@ export const products: ProductData[] = [
     name: "Rotation Mirror",
     size: "",
     tagline: "Twenty-six hand-cut facets set in solid copper.",
-    description: `The Rotation is the foundational work of the studio, exploring the tension between strict geometry and a fragmented reflection. It comprises twenty-six hand-cut glass facets, each set within a slender frame of solid, hand-formed copper.
+    description: `The Rotation is the foundational work of the studio, exploring the tension between strict geometry and a fragmented reflection. Twenty-six facets of glass are cut by hand, each held in a slender frame of copper.
 
-Its facets divide the reflection, composing the room in fragments that alter with every vantage point.`,
-    provenance: `Made to order in our East London workshop, where each facet is cut and each copper joint formed by hand.`,
+Together they divide the reflection, composing the room in fragments that alter with every vantage point.`,
+    provenance: ``,
     material: "Solid copper; hand-cut silvered glass; birch ply backing board",
     dimensions: { cm: "97cm Diameter", inches: "38.2in Diameter" },
     finish: "Copper hand-finished in the studio",
@@ -77,10 +77,10 @@ Its facets divide the reflection, composing the room in fragments that alter wit
     name: "Rotation Mirror in Copper Tone",
     size: "",
     tagline: "The Rotation, in copper tone glass.",
-    description: `The Rotation in copper tone glass. Twenty-six facets are cut by hand and set within a frame of solid copper, itself formed by hand.
+    description: `The Rotation in copper tone glass, with the same twenty-six facets and copper frame as the original.
 
-The glass is silvered with a copper tint, so reflections take on the warmth of the frame, and metal and glass read as one material. The form is identical to the original Rotation; the difference is one of colour.`,
-    provenance: `Made to order in our East London workshop, alongside the original Rotation. Each facet is cut and each copper joint formed by hand.`,
+The glass is silvered with a copper tint, so reflections take on the warmth of the frame, and metal and glass read as one material. The difference is one of colour alone.`,
+    provenance: ``,
     material: "Solid copper; hand-cut copper tone silvered glass; birch ply backing board",
     dimensions: { cm: "97cm Diameter", inches: "38.2in Diameter" },
     finish: "Copper hand-finished in the studio",
@@ -126,10 +126,10 @@ The glass is silvered with a copper tint, so reflections take on the warmth of t
     name: "The Mondrian Mirror",
     size: "",
     tagline: "A composition of rectilinear panes, held in a grid of hand-formed copper.",
-    description: `The Mondrian is a tall vertical composition of hand-cut silvered glass, divided by a slender grid of solid, hand-formed copper. It is an homage to rectilinear abstraction, brought into three dimensions for the wall.
+    description: `The Mondrian is a tall mirror of hand-cut silvered glass, divided by a narrow grid of copper. It is an homage to rectilinear abstraction, brought into three dimensions for the wall.
 
 Each pane sits within its own frame, and the interplay of line and reflection reads differently from every angle in the room.`,
-    provenance: `Made to order in our East London workshop, where each joint is formed and fitted by hand.`,
+    provenance: ``,
     material: "Solid copper; hand-cut silvered glass; birch ply backing board",
     dimensions: { cm: "69.5 × 100.5cm", inches: "27.4 × 39.6in" },
     finish: "Copper hand-finished in the studio",
@@ -160,10 +160,10 @@ Each pane sits within its own frame, and the interplay of line and reflection re
     name: "Fibonacci Mirror",
     size: "",
     tagline: "A spiral of panes, set out in the proportions of the Fibonacci sequence.",
-    description: `The Fibonacci explores proportion through nested squares, a spiralling geometry drawn from the golden ratio and resolved in hand-cut silvered glass and slender lines of solid, hand-formed copper.
+    description: `The Fibonacci explores proportion through nested squares, a spiralling geometry drawn from the golden ratio, set out in silvered glass and fine lines of copper.
 
-Each panel holds the light differently, and the composition alters with the position of the viewer.`,
-    provenance: `Made to order in our East London workshop, where each joint is cut by hand.`,
+Each panel holds the light differently, and the arrangement alters with the position of the viewer.`,
+    provenance: ``,
     material: "Solid copper; hand-cut silvered glass; birch ply backing board",
     dimensions: { cm: "65 × 90cm", inches: "25.6 × 35.4in" },
     finish: "Copper hand-finished in the studio",
@@ -193,9 +193,9 @@ Each panel holds the light differently, and the composition alters with the posi
     designer: "Copa + Glas Studio",
     name: "The Prairie Mirror",
     size: "",
-    tagline: "An architectural homage: prairie geometries in silvered glass and copper.",
+    tagline: "An architectural homage: prairie geometries in copper, silvered glass and art glass.",
     description: `A tall vertical mirror in the spirit of the Prairie School art glass windows of Frank Lloyd Wright. A disciplined grid of hand-formed copper holds clear silvered glass alongside panels of coloured and iridescent art glass, with a broad central field of mirror.`,
-    provenance: `Limited to ten worldwide. Each mirror is assembled and finished by hand in our East London workshop.`,
+    provenance: `An edition of ten, each numbered on a copper plate.`,
     material: "Solid copper; hand-cut silvered and art glass; birch ply backing board",
     dimensions: { cm: "31.5 × 91cm", inches: "12.4 × 35.8in" },
     finish: "Copper hand-finished in the studio",
@@ -225,10 +225,8 @@ Each panel holds the light differently, and the composition alters with the posi
     name: "The Rotation Confetti Mirror",
     size: "",
     tagline: "A celebratory version of the Rotation, in coloured art glass.",
-    description: `A celebratory version of the Rotation: twenty-six hand-cut facets of silvered and coloured art glass, set within solid, hand-formed copper.
-
-Assembled and finished to order in our East London workshop.`,
-    provenance: `Limited to ten worldwide. Each mirror is finished by hand in our East London workshop.`,
+    description: `The Rotation in silvered and coloured art glass. The glass for each of the twenty-six facets is chosen by hand, and no two works share a sequence.`,
+    provenance: `An edition of ten, each numbered on a copper plate.`,
     material: "Solid copper; hand-cut silvered and art glass; birch ply backing board",
     dimensions: { cm: "97cm Diameter", inches: "38.2in Diameter" },
     finish: "Copper hand-finished in the studio",
@@ -258,12 +256,10 @@ Assembled and finished to order in our East London workshop.`,
     name: "Aura Wall Light",
     size: "",
     tagline: "Copper and art glass, made to commission.",
-    description: `The Aura is a composition of hand-formed copper and hand-finished glass, made as a work for the wall. Scale, proportion, glass and colour are shaped to the space it lives in.
+    description: `The Aura is a light made as a work for the wall, in hand-formed copper and glass. Scale, proportion, glass and colour are shaped to the space it lives in.
 
-The work shown was made for a private commission: a solid copper frame with tinted glass, 50 × 65cm. At its centre is a single pane of vibrant coloured art glass, in harmony with the brushed copper of the frame.
-
-Each Aura is made to commission. Scale, finish and configuration are agreed with the studio.`,
-    provenance: `Made to order in our East London workshop, each Aura is assembled and finished by hand before leaving the studio.`,
+The work shown was made for a private commission: a solid copper frame with tinted glass, 50 × 65cm. At its centre is a single pane of vibrant coloured art glass, in harmony with the brushed copper of the frame.`,
+    provenance: ``,
     material: "Solid copper frame; hand-finished glass",
     dimensions: { cm: "50 × 65cm (work shown)", inches: "19.7 × 25.6in (work shown)" },
     finish: "Copper hand-finished in the studio. Glass specified to commission.",
@@ -290,7 +286,7 @@ Each Aura is made to commission. Scale, finish and configuration are agreed with
 Lucy uses a unique photographic print process, producing limited-edition works with subtle, nostalgic imagery through naturally occurring bleeds and chemical reactions.
 
 In place of traditional mirror and art glass, we worked with Welsh slate. Lucy has Welsh heritage; her parents were from Wales, and the slate symbolises that connection for her. The result is distinctive and full of character.`,
-    provenance: `In collaboration with Lucy Williams. Features a limited-edition photographic print and is assembled and finished by hand in our East London workshop.`,
+    provenance: ``,
     material: "Solid copper; Welsh slate; limited-edition photographic print",
     dimensions: { cm: "41 × 45.5cm", inches: "16.1 × 17.9in" },
     finish: "Copper hand-finished in the studio",

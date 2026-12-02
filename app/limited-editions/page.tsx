@@ -37,7 +37,7 @@ const editions: Edition[] = [
     image: "/prairie-mirror-wallpaper.webp",
     aspectRatio: "1027/1532",
     tagline:
-      "An architectural homage: prairie geometries in silvered glass and copper.",
+      "An architectural homage: prairie geometries in copper, silvered glass and art glass.",
     leadTime: "Made to order",
     edition: "Edition of ten",
   },

@@ -338,9 +338,11 @@ export default function ProductView({ product }: { product: ProductData }) {
               <h2 className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] lg:text-base 3xl:text-lg font-normal mb-3.5 lg:mb-4 3xl:mb-5">
                 Details
               </h2>
-              <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] 3xl:text-base leading-[1.8] opacity-[0.90] mb-5 lg:mb-6">
-                {product.provenance}
-              </p>
+              {product.provenance && (
+                <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] 3xl:text-base leading-[1.8] opacity-[0.90] mb-5 lg:mb-6">
+                  {product.provenance}
+                </p>
+              )}
 
               {product.onView && (
                 <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[15px] 3xl:text-base leading-[1.8] opacity-[0.90] mb-5 lg:mb-6">

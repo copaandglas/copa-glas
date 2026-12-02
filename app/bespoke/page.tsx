@@ -195,10 +195,7 @@ export default function BespokePage() {
               </p>
               <p>
                 We work with interior designers, architects and private clients to
-                design and make work that could not exist anywhere else. Each
-                commission is led by Anthony McCarty, our Master Craftsman, who
-                brings four decades of architectural glazing experience to every
-                project.
+                design and make work that could not exist anywhere else. Each commission is led by Anthony McCarty, our Master Craftsman.
               </p>
               <p>
                 We can begin from your specification or develop a design entirely in
@@ -487,8 +484,7 @@ export default function BespokePage() {
               "
             >
               <p>
-                Our private commissions begin with a conversation. You tell us about
-                the space, its light, and what you want the room to feel like.
+                For a private commission, you tell us about the space, its light, and what you want the room to feel like.
                 Anthony sends material samples and drawings, and most clients know
                 exactly what they want after a single exchange.
               </p>

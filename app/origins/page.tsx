@@ -37,7 +37,7 @@ const chapters: TimelineChapter[] = [
     yearDisplay: "1897",
     title: "A patented manufacturing process",
     body:
-      "Luxfer's manufacturing process was protected by patent in the same year as the company's founding. Copper sections held individual panes of glass in precise geometric formations, a method both technically innovative and visually refined. It became the foundation upon which an entire tradition of architectural glazing would be built.",
+      "Luxfer's manufacturing process was protected by patent in the same year as the company's founding. Copper sections held individual panes of glass in exact geometric formations, a method both technically innovative and visually refined. It became the foundation upon which an entire tradition of architectural glazing would be built.",
     imageSrc: "/luxferprocess.webp",
     align: "left",
   },
@@ -305,8 +305,7 @@ export default function OriginsPage() {
               "
             >
               <p>
-                Honouring more than a century of innovation in glass, Copa + Glas
-                carries this lineage forward through hand-cut and ground mirrored
+                Honouring more than a century of innovation in glass, Copa + Glas carries this technique forward through hand-cut and ground mirrored
                 panes. The purpose of the glass has shifted, from bringing daylight
                 into buildings to reflecting the room around it.
               </p>

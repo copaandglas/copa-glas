@@ -89,7 +89,7 @@ const TERMS_SECTIONS: TermsSection[] = [
     num: "06",
     title: "Mirrors & Glass",
     paragraphs: [
-      "All Copa + Glas mirrors use hand-cut and hand-ground silvered glass. Due to the nature of hand craftsmanship, each piece will carry slight tonal and surface variation. This is not a defect but an inherent characteristic of the making process and a mark of its authenticity.",
+      "All Copa + Glas mirrors use hand-cut and hand-ground glass: silvered glass, and in many works tinted or coloured art glass. Due to the nature of hand craftsmanship, each work will carry slight tonal and surface variation. This is not a defect but an inherent characteristic of the making process and a mark of its authenticity.",
       "All mirrors are inspected prior to dispatch to ensure they meet our quality standards. Inspection is carried out viewing vertically from a distance of two metres under normal daylight, not under direct or artificial spotlighting. Faults not visible under these conditions are considered within tolerance.",
     ],
     lists: [

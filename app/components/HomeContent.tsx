@@ -212,10 +212,7 @@ export default function HomeContent() {
                 className="mt-12 w-full"
               >
                 <p className="font-[family-name:var(--font-newsreader),Georgia,serif] text-[16px] md:text-[17px] leading-[1.75] text-black/70 max-w-[36ch]">
-                  Working in copper and hand-cut glass, Copa + Glas makes mirrors
-                  and lighting that are works of art in their own right, made to
-                  invite curiosity and conversation. Each is drawn, cut and
-                  assembled in our East London workshop.
+                  Copa + Glas makes mirrors and lighting as works of art in their own right, made to invite curiosity and conversation. Each is drawn, cut and assembled in our workshop.
                 </p>
               </div>
             </div>
@@ -310,8 +307,7 @@ export default function HomeContent() {
                 >
                   Any work in the collection can be scaled, refinished or wholly
                   reconceived. We can also begin with a blank page, for a private
-                  residence, an architectural brief or a single work. We welcome
-                  collectors, designers and architects.
+                  residence, an architectural brief or a single work.
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10">
@@ -415,8 +411,7 @@ export default function HomeContent() {
                 >
                   Our glazing tradition begins with the Luxfer Prism Company and the
                   copper-section technique later transformed by Frank Lloyd Wright.
-                  We carry that lineage forward by hand, in the same materials and
-                  with the same intention.
+                  We carry it forward in the same materials, with the same intention.
                 </p>
                 <Link
                   href="/origins"

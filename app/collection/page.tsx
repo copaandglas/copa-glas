@@ -22,9 +22,9 @@ const categories: CollectionCategory[] = [
   {
     slug: "mirrors",
     name: "Mirrors",
-    tagline: "In silvered glass and copper.",
+    tagline: "In copper and glass.",
     description:
-      "Compositions in hand-cut silvered glass, held within solid, hand-formed copper.",
+      "Silvered, tinted and coloured glass, divided by copper into compositions for the wall.",
     image: "/mondrian-mirror.png",
     hoverImage: "/mondrian-mirror-close.png",
   },
@@ -42,7 +42,7 @@ const categories: CollectionCategory[] = [
     name: "Bespoke",
     tagline: "By commission.",
     description:
-      "For private collectors, designers, and architects. Each is drawn for its client and made by hand in the studio.",
+      "For private collectors, designers and architects, from a blank page or a work in the collection.",
     image: "/aureole-mirror-commission.png",
     cta: "Begin a commission",
   },
@@ -106,8 +106,7 @@ export default function CollectionPage() {
         >
           Our mirrors and lighting take three forms: the Studio Collection,
           made to order; editions, each limited to ten; and bespoke works,
-          designed for a single client. Everything is made by hand in our East
-          London workshop.
+          designed for a single client.
         </p>
       </div>
 
